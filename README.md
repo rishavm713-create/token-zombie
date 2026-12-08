@@ -31,7 +31,7 @@ warns before a chat gets expensive, and saves your place for the next chat.
 
 ## Why
 
-Every message re-sends the whole chat to Claude. A long test log, a big file read or a noisy build output is paid for again on every step after it, and it pushes your chat towards its plan limit.
+Every message re-sends the whole chat to Claude. You pay again for a long test log, a big file read or a noisy build output on every step after it, and it pushes your chat towards its plan limit.
 
 TOKEN ZOMBIE trims that output as it happens, keeps the error lines it finds, and saves the full text so you can recall it.
 
@@ -72,7 +72,7 @@ Long logs shrink to a short version. Failing lines stay in view. TZ saves the fu
 <td width="50%" valign="top">
 
 ### Warns early
-Tells you when a chat is getting large. Also tells you when Claude's prompt cache is about to go cold, so the next message would cost full price.
+Tells you when a chat is getting large, and when Claude's prompt cache is about to go cold and the next message would cost full price.
 
 </td>
 </tr>
