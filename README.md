@@ -33,9 +33,7 @@ warns before a chat gets expensive, and saves your place for the next chat.
 
 Every message re-sends the whole chat to Claude. A long test log, a big file read or a noisy build output is paid for again on every step after it, and it pushes your chat towards its plan limit.
 
-TOKEN ZOMBIE sits quietly in the background of Claude Code and keeps that waste out, **without ever hiding an error**.
-
-**No risk to try:** if it doesn't help you, remove it with one command: `/plugin uninstall token-zombie`.
+TOKEN ZOMBIE trims that output as it happens, keeps the error lines it finds, and saves the full text so it can be recalled.
 
 <br>
 
@@ -56,7 +54,7 @@ claude plugin marketplace add rishavm713-create/token-zombie && claude plugin in
 ```
 </details>
 
-**Needs:** Claude Code and Python 3.8+. No Python? Claude offers to install it with one command (`sh bin/tzpy --install`). On Windows, Git for Windows, which Claude Code already requires.
+**Needs:** Claude Code and Python 3.8+. If Python is missing, Claude offers to install it (`sh bin/tzpy --install`). On Windows you also need Git for Windows, which Claude Code already requires.
 **Remove:** `/plugin uninstall token-zombie` &nbsp;·&nbsp; **Check it works:** `/token-zombie:tz status`
 
 <br>
@@ -67,42 +65,42 @@ claude plugin marketplace add rishavm713-create/token-zombie && claude plugin in
 <tr>
 <td width="50%" valign="top">
 
-### ✂️ Trims noise, keeps the proof
-Long logs shrink to a short version. Failing lines stay in view, and the full text is saved so it can be recalled with one command.
+### Trims noise, keeps the errors
+Long logs shrink to a short version. Failing lines stay in view. The full text is saved and can be recalled with one command.
 
 </td>
 <td width="50%" valign="top">
 
-### 📏 Warns early
-Tells you when a chat is getting large, and when Claude's prompt cache is about to go cold and the next message will cost full price.
+### Warns early
+Tells you when a chat is getting large. Also tells you when Claude's prompt cache is about to go cold, so the next message would cost full price.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-### 🔖 Saves your place
-A short handoff note lets a fresh chat continue the task without re-explaining it: what is done, what is left, the next step.
+### Saves your place
+A short handoff note (done, left, next step) lets a fresh chat continue without re-explaining the task.
 
 </td>
 <td valign="top">
 
-### 🛡️ Blocks the dangerous
-Risky commands and reads of secret files (`.env`, SSH keys) are stopped; everything else is advice. It can't catch everything, so keep backups.
+### Blocks risky commands
+Risky commands and reads of secret files (`.env`, SSH keys) are stopped. Everything else is advice. It can't catch everything, so keep backups.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-### 🗺️ Maps your project
+### Maps your project
 Find code and notes without reading whole files into the chat.
 
 </td>
 <td valign="top">
 
-### 📊 Shows the numbers
-A small bar in Claude Code: chat size, tokens used and tokens saved. Measured values are always kept apart from estimates.
+### Shows the numbers
+A small bar in Claude Code shows chat size, tokens used and tokens saved. Measured values are kept apart from estimates.
 
 </td>
 </tr>
@@ -132,7 +130,7 @@ Everything runs on your computer through Claude Code's plugin hooks. Nothing is 
 
 ## Automatic vs optional
 
-**You don't need to run anything.** Once installed, TOKEN ZOMBIE works on its own through Claude Code's hooks:
+There is nothing to run. After install, these happen through Claude Code's hooks:
 
 | Happens automatically | When |
 |---|---|
@@ -144,7 +142,7 @@ Everything runs on your computer through Claude Code's plugin hooks. Nothing is 
 | Note for the next chat if this one ended unfinished | When a new chat starts in the same folder |
 | Your yes/no decisions saved to project memory | When Claude finishes a reply |
 
-**Optional commands**, for when you (or Claude) want something specific:
+**Optional commands:**
 
 | Command | What it does |
 |---|---|
@@ -178,7 +176,7 @@ Full list: [All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.m
 
 ## Measured, not promised
 
-TOKEN ZOMBIE also has to keep its **own** notices small. Replayed offline on real chats with no model calls (`tz hooktext --after`):
+TOKEN ZOMBIE's **own** notices cost tokens too. This was replayed offline on real chats, with no model calls (`tz hooktext --after`):
 
 | Period | TZ's own text before | After | Saved |
 |---|---:|---:|---:|
@@ -188,7 +186,7 @@ TOKEN ZOMBIE also has to keep its **own** notices small. Replayed offline on rea
 > [!NOTE]
 > This measures only the text TOKEN ZOMBIE adds, not the total saving of a chat. End-to-end savings (same task with and without TZ) are not measured yet, so no total percentage is claimed. Tokens are estimated as characters ÷ 4. [How we measure](docs/BENCHMARK-METHOD.md) · [Test evidence](docs/TEST_EVIDENCE.md)
 
-**Rerun it yourself:** the [public benchmark](docs/BENCHMARK.md) runs the same local logs with and without the TZ hooks (size, errors kept, exact recall, hook time, CPU and memory) with one command, no model and no account. Raw results are in [`bench/results/`](bench/results/).
+**Rerun it yourself:** the [public benchmark](docs/BENCHMARK.md) runs the same local logs with and without the TZ hooks. It compares size, errors kept, exact recall, hook time, CPU and memory. It is one command and needs no model or account. Raw results are in [`bench/results/`](bench/results/).
 
 <br>
 
@@ -206,7 +204,7 @@ TOKEN ZOMBIE also has to keep its **own** notices small. Replayed offline on rea
 
 ## Privacy
 
-TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no analytics to its author. The weekly check of GitHub for tool updates is off unless you turn it on; some commands you run yourself use the internet. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and where.
+TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no analytics to its author. The weekly check of GitHub for tool updates is off unless you turn it on. Some commands you run yourself use the internet. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and where.
 
 ## Licence
 
@@ -214,9 +212,9 @@ Open source under the **Apache License 2.0**. The design and glue that make its 
 
 ## Contributing
 
-If TOKEN ZOMBIE saved you tokens, a ⭐ star helps other Claude Code users find it.
+If TOKEN ZOMBIE saved you tokens, a GitHub star helps other Claude Code users find it.
 
-Issues and pull requests are welcome: read [CONTRIBUTING](.github/CONTRIBUTING.md) first. Security problems go to the private channel in [SECURITY](.github/SECURITY.md), not to public issues.
+For issues and pull requests, read [CONTRIBUTING](.github/CONTRIBUTING.md) first. Security problems go to the private channel in [SECURITY](.github/SECURITY.md), not to public issues.
 
 New here? Start with the [tutorial](docs/TUTORIAL.md), the [roadmap](docs/ROADMAP.md) (with a help-wanted column) and the [good first issues](https://github.com/rishavm713-create/token-zombie/labels/good%20first%20issue). Compatibility reports and savings numbers go in [Discussions](https://github.com/rishavm713-create/token-zombie/discussions).
 
