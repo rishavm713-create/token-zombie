@@ -332,21 +332,6 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 <div class="card rv" style="--i:3"><h3>Easy to undo</h3><p>Remove it any time with one command.</p></div>
 </div></div></section>
 
-<section id="faq"><div class="wrap">
-<div class="head rv"><p class="eyebrow">Questions</p><h2>Common questions</h2></div>
-<div class="grid g2 faq">
-<div class="card rv"><h3>What is TOKEN ZOMBIE?</h3><p>A free, open-source plugin for Claude Code that cuts wasted tokens. It trims noisy tool output (logs, builds, big file reads) while keeping the full text for recall, warns before a chat gets expensive, and saves a handoff note so a fresh chat continues where you stopped.</p></div>
-<div class="card rv" style="--i:1"><h3>Is it made by Anthropic?</h3><p>No. It is an independent open-source project by Rishav Mishra (SUTRA INTELLIGENCE). It installs through the normal Claude Code plugin marketplace.</p></div>
-<div class="card rv"><h3>How much does it cost?</h3><p>Nothing. TOKEN ZOMBIE is open source under the Apache 2.0 licence. Third-party parts keep their own licences.</p></div>
-<div class="card rv" style="--i:1"><h3>Does it send my data anywhere?</h3><p>No analytics. It reads your Claude Code chats on your own computer. The weekly check of GitHub for tool updates is off unless you turn it on; some commands you run yourself use the internet.</p></div>
-<div class="card rv"><h3>Will it break my chats?</h3><p>No. It mostly gives advice, and only blocks harmful actions. Anything trimmed can be brought back.</p></div>
-<div class="card rv" style="--i:1"><h3>How much will I save?</h3><p>It depends on how you work. Type <code>tz gain</code> to see your own number.</p></div>
-<div class="card rv"><h3>How do I reduce Claude Code token usage?</h3><p>Most waste is long tool output (test logs, builds, big file reads) that is re-sent on every later step. TOKEN ZOMBIE trims it as it happens, keeps the error lines it finds, and lets you recall the full text with <code>tz recall</code>.</p></div>
-<div class="card rv" style="--i:1"><h3>What is tz recall?</h3><p>Every time TOKEN ZOMBIE trims output it stores the original on your computer and prints a short id. Claude runs <code>tz recall</code> with that id when it needs the full text, so nothing is lost.</p></div>
-<div class="card rv"><h3>Does it work with Codex, Cursor or Gemini?</h3><p>Claude Code is the tested target. Codex, Cursor, Gemini CLI and OpenCode get a rules file only and are marked experimental until tested in a live session.</p></div>
-<div class="card rv" style="--i:1"><h3>How do I remove it?</h3><p>Run <code>/plugin uninstall token-zombie</code> inside Claude Code.</p></div>
-</div></div></section>
-
 <section id="install" style="padding-top:0"><div class="wrap">
 <div class="install rv">
 <div><p class="eyebrow">Get started · free</p><h2>Install it in 30 seconds.</h2><p class="lead">Paste the two lines into Claude Code. It then works on its own. Needs Python 3.8+; if it is missing, Claude offers to install it with one command.</p><p class="lead" style="font-size:15px">Tested on Claude Code on macOS, Linux and Windows (full test suite in CI on all three). Other agents get a rules file only and are experimental. <a href="https://github.com/rishavm713-create/token-zombie/blob/main/docs/COMPAT.md">Compatibility</a> · <a href="https://github.com/rishavm713-create/token-zombie/blob/main/docs/BENCHMARK-METHOD.md">Benchmark method</a> · <a href="https://github.com/rishavm713-create/token-zombie/blob/main/docs/TEST_EVIDENCE.md">Test evidence</a></p></div>
@@ -361,6 +346,22 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 <p class="lede-c">Built by Rishav Mishra to make AI coding helpers waste fewer tokens. It runs on your own computer, inside Claude Code.</p>
 <div class="who">RISHAV MISHRA, CREATOR</div>
 <div class="sites"><a href="https://rishavm713-create.github.io/">Portfolio ↗</a><a href="https://editsutra.github.io/">EditSutra ↗</a><a href="https://rishavm713-create.github.io/sutra-intelligence-site/">SŪTRA INTELLIGENCE ↗</a></div></div>
+</div></div></section>
+
+<style>.faq .card{cursor:pointer}.faq .card h3::after{content:" +";color:var(--green)}.faq .card:hover h3::after,.faq .card:focus-within h3::after{content:" \2212"}.faq .card p{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .35s ease,opacity .25s ease,margin-top .25s ease}.faq .card:hover p,.faq .card:focus p,.faq .card:focus-within p{max-height:420px;opacity:1;margin-top:10px}@media(prefers-reduced-motion:reduce){.faq .card p{transition:none}}</style>
+<section id="faq"><div class="wrap">
+<div class="head rv"><p class="eyebrow">Questions</p><h2>Common questions</h2></div>
+<div class="grid g2 faq">
+<div class="card rv" tabindex="0"><h3>What is TOKEN ZOMBIE?</h3><p>A free, open-source plugin for Claude Code that cuts wasted tokens. It trims noisy tool output (logs, builds, big file reads) while keeping the full text for recall, warns before a chat gets expensive, and saves a handoff note so a fresh chat continues where you stopped.</p></div>
+<div class="card rv" tabindex="0" style="--i:1"><h3>Is it made by Anthropic?</h3><p>No. It is an independent open-source project by Rishav Mishra (SUTRA INTELLIGENCE). It installs through the normal Claude Code plugin marketplace.</p></div>
+<div class="card rv" tabindex="0"><h3>How much does it cost?</h3><p>Nothing. TOKEN ZOMBIE is open source under the Apache 2.0 licence. Third-party parts keep their own licences.</p></div>
+<div class="card rv" tabindex="0" style="--i:1"><h3>Does it send my data anywhere?</h3><p>No analytics. It reads your Claude Code chats on your own computer. The weekly check of GitHub for tool updates is off unless you turn it on; some commands you run yourself use the internet.</p></div>
+<div class="card rv" tabindex="0"><h3>Will it break my chats?</h3><p>No. It mostly gives advice, and only blocks harmful actions. Anything trimmed can be brought back.</p></div>
+<div class="card rv" tabindex="0" style="--i:1"><h3>How much will I save?</h3><p>It depends on how you work. Type <code>tz gain</code> to see your own number.</p></div>
+<div class="card rv" tabindex="0"><h3>How do I reduce Claude Code token usage?</h3><p>Most waste is long tool output (test logs, builds, big file reads) that is re-sent on every later step. TOKEN ZOMBIE trims it as it happens, keeps the error lines it finds, and lets you recall the full text with <code>tz recall</code>.</p></div>
+<div class="card rv" tabindex="0" style="--i:1"><h3>What is tz recall?</h3><p>Every time TOKEN ZOMBIE trims output it stores the original on your computer and prints a short id. Claude runs <code>tz recall</code> with that id when it needs the full text, so nothing is lost.</p></div>
+<div class="card rv" tabindex="0"><h3>Does it work with Codex, Cursor or Gemini?</h3><p>Claude Code is the tested target. Codex, Cursor, Gemini CLI and OpenCode get a rules file only and are marked experimental until tested in a live session.</p></div>
+<div class="card rv" tabindex="0" style="--i:1"><h3>How do I remove it?</h3><p>Run <code>/plugin uninstall token-zombie</code> inside Claude Code.</p></div>
 </div></div></section>
 
 <footer><div class="wrap">
