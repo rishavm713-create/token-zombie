@@ -1,15 +1,34 @@
 # TOKEN ZOMBIE
 
-> Free, open-source (Apache 2.0) Claude Code plugin that saves tokens. It trims noisy tool output without hiding errors, recalls the full text with `tz recall`, warns before a chat gets expensive, saves handoff notes so a fresh chat continues where you stopped, and blocks risky commands. Runs locally, no analytics. Tested on macOS, Linux and Windows. Created by Rishav Mishra (SUTRA INTELLIGENCE). Not affiliated with Anthropic.
+> Free, open-source (Apache 2.0) Claude Code plugin that saves tokens: it trims noisy tool output, keeps the full text for `tz recall`, and warns before a chat gets expensive.
 
-Install inside Claude Code:
-`/plugin marketplace add rishavm713-create/token-zombie` then `/plugin install token-zombie@token-zombie`. Needs Python 3.8+.
+TOKEN ZOMBIE is a plugin for Claude Code. Long tool output (test logs, builds, big file reads) is re-sent with every later step of a chat, so it keeps costing tokens. TOKEN ZOMBIE trims that output as it happens, stores the original on your computer so Claude can bring it back with `tz recall`, warns before a chat gets expensive, saves handoff notes so a fresh chat continues where you stopped, and blocks risky commands.
 
-Measured so far: TOKEN ZOMBIE's own added text shrank 34% (14 days, 438 chats) and 62% (last 2 days) in an offline replay. End-to-end savings per chat are not measured yet, so no total percentage is claimed.
+## Key Facts
+- Created by Rishav Mishra (SUTRA INTELLIGENCE). Independent project, not affiliated with Anthropic.
+- Current version: 2.5.0. Licence: Apache 2.0. Price: free.
+- Runs locally with no analytics. The weekly check of GitHub for tool updates is off unless you turn it on.
+- Tested on macOS, Linux and Windows. Claude Code is the tested target; Codex, Cursor, Gemini CLI and OpenCode are experimental.
+- Install inside Claude Code: `/plugin marketplace add rishavm713-create/token-zombie` then `/plugin install token-zombie@token-zombie`. Needs Python 3.8+.
+- Remove: `/plugin uninstall token-zombie`.
+- Measured: TOKEN ZOMBIE's own added text shrank 34% (14 days, 438 chats) and 62% (last 2 days) in an offline replay with no model calls. Tokens are estimated as characters ÷ 4.
+- Not measured: end-to-end savings per chat (the same task with and without TOKEN ZOMBIE), so no total percentage is claimed.
 
 ## Docs
-- [README](https://github.com/rishavm713-create/token-zombie#readme): install, features, how it works
-- [Benchmark method](https://github.com/rishavm713-create/token-zombie/blob/main/docs/BENCHMARK-METHOD.md): how numbers are measured
-- [Test evidence](https://github.com/rishavm713-create/token-zombie/blob/main/docs/TEST_EVIDENCE.md): CI results on three operating systems
-- [Compatibility](https://github.com/rishavm713-create/token-zombie/blob/main/docs/COMPAT.md): Claude Code tested; other agents experimental
-- [Changelog](https://github.com/rishavm713-create/token-zombie/blob/main/CHANGELOG.md)
+- [README](https://github.com/rishavm713-create/token-zombie#readme): install, features, how it works, FAQ and privacy.
+- [Public benchmark](https://github.com/rishavm713-create/token-zombie/blob/main/docs/BENCHMARK.md): the same local logs with and without the TOKEN ZOMBIE hooks: size, error lines kept, exact recall, hook time. One command, no model, no account.
+- [Benchmark method](https://github.com/rishavm713-create/token-zombie/blob/main/docs/BENCHMARK-METHOD.md): how numbers are measured, and which are estimates.
+- [Tutorial](https://github.com/rishavm713-create/token-zombie/blob/main/docs/TUTORIAL.md): step-by-step first use inside Claude Code.
+- [Install guide](https://github.com/rishavm713-create/token-zombie/blob/main/docs/INSTALL.md): marketplace install and removal, plus the legacy hook install.
+- [Compatibility](https://github.com/rishavm713-create/token-zombie/blob/main/docs/COMPAT.md): Claude Code tested; other coding agents experimental.
+- [Test evidence](https://github.com/rishavm713-create/token-zombie/blob/main/docs/TEST_EVIDENCE.md): CI results on three operating systems.
+
+## Optional
+- [Changelog](https://github.com/rishavm713-create/token-zombie/blob/main/CHANGELOG.md): what changed in each release.
+- [Roadmap](https://github.com/rishavm713-create/token-zombie/blob/main/docs/ROADMAP.md): planned work, with a help-wanted column.
+- [Privacy notice](https://github.com/rishavm713-create/token-zombie/blob/main/docs/legal/PRIVACY.md): what is stored on your computer and where.
+
+## Contact
+- Website: https://rishavm713-create.github.io/token-zombie/
+- Source and issues: https://github.com/rishavm713-create/token-zombie/issues
+- Questions and savings reports: https://github.com/rishavm713-create/token-zombie/discussions
