@@ -33,7 +33,7 @@ warns before a chat gets expensive, and saves your place for the next chat.
 
 Every message re-sends the whole chat to Claude. A long test log, a big file read or a noisy build output is paid for again on every step after it, and it pushes your chat towards its plan limit.
 
-TOKEN ZOMBIE trims that output as it happens, keeps the error lines it finds, and saves the full text so it can be recalled.
+TOKEN ZOMBIE trims that output as it happens, keeps the error lines it finds, and saves the full text so you can recall it.
 
 <br>
 
@@ -66,7 +66,7 @@ claude plugin marketplace add rishavm713-create/token-zombie && claude plugin in
 <td width="50%" valign="top">
 
 ### Trims noise, keeps the errors
-Long logs shrink to a short version. Failing lines stay in view. The full text is saved and can be recalled with one command.
+Long logs shrink to a short version. Failing lines stay in view. TZ saves the full text, and one command brings it back.
 
 </td>
 <td width="50%" valign="top">
@@ -86,7 +86,7 @@ A short handoff note (done, left, next step) lets a fresh chat continue without 
 <td valign="top">
 
 ### Blocks risky commands
-Risky commands and reads of secret files (`.env`, SSH keys) are stopped. Everything else is advice. It can't catch everything, so keep backups.
+TZ stops risky commands and reads of secret files (`.env`, SSH keys). Everything else is advice. It can't catch everything, so keep backups.
 
 </td>
 </tr>
@@ -100,7 +100,7 @@ Find code and notes without reading whole files into the chat.
 <td valign="top">
 
 ### Shows the numbers
-A small bar in Claude Code shows chat size, tokens used and tokens saved. Measured values are kept apart from estimates.
+A small bar in Claude Code shows chat size, tokens used and tokens saved. It keeps measured values apart from estimates.
 
 </td>
 </tr>
@@ -176,7 +176,7 @@ Full list: [All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.m
 
 ## Measured, not promised
 
-TOKEN ZOMBIE's **own** notices cost tokens too. This was replayed offline on real chats, with no model calls (`tz hooktext --after`):
+TOKEN ZOMBIE's **own** notices cost tokens too. I replayed real chats offline to measure them, with no model calls (`tz hooktext --after`):
 
 | Period | TZ's own text before | After | Saved |
 |---|---:|---:|---:|
