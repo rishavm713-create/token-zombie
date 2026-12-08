@@ -33,3 +33,19 @@ Run `tz help` for the full list. Exit codes: 0 ok; 1 failure; 2 usage; 3 `status
 | `tz impact NAME` | Callers by depth, importing files, tests to run |
 | `tz condense` | Condense history: keep first and last events, shrink old bulky results |
 | `tz sym NAME` | Where NAME is defined (file:line) and files that use it |
+
+## Reading usage and estimate labels
+
+These labels describe the source of a value, not whether it is a bill.
+
+| State | Example | What it means |
+|---|---|---|
+| Recorded usage | `tz status` (with a transcript): `tokens [actual]` | The input, output, and cache token counts come from usage records in the local chat log. |
+| Estimated | `tz status`: `burn [est]` | The forecast is calculated from recent timed replies. It is not a token count reported by the provider. If there are too few timed replies, no burn forecast is given. |
+| Both in one report | `tz ccusage daily`: `tokens [actual]` and `cost [est]` | The same report can contain recorded token usage and a cost estimate based on the tool's list prices. The estimate is not the provider's invoice. This is not a separate `Mixed` label in the CLI. |
+| Unavailable | `tz ccusage daily`: `no Claude Code log folder found (UNAVAILABLE)` | A missing log directory is not a measured zero. If the directory exists but the selected period has no matching entries, the report instead prints `no usage found for this selection`. |
+
+For the implementation, see the [status formatter](../bin/tzusage.py) and the
+[offline usage report](../bin/tzccu.py). The [status tests](../tests/test_usage.sh)
+and [offline report tests](../tests/v21/test_g01_ccusage.py) cover these distinctions
+with fixture data.
