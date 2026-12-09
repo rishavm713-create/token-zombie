@@ -12,4 +12,4 @@ def capabilities():
 
 
 def generate_rules():
-    return rules_text() if RULES_FILE else ''
+    return rules_text(NAME) if RULES_FILE else ''

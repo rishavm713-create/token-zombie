@@ -9,7 +9,7 @@ def load(name):
     return importlib.import_module(f'adapters.{name}')
 
 
-def rules_text():
+def rules_text(host=None):
     root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     for p in (os.path.join(root, 'skills', 'token-zombie', 'SKILL.md'), os.path.join(root, 'SKILL.md')):
         try:
@@ -21,7 +21,12 @@ def rules_text():
         return ''
     t = re.sub(r'^---.*?---\s*', '', t, count=1, flags=re.S)
     parts = re.split(r'(?m)^(?=## )', t)
-    return '\n'.join(parts[:6]).strip()  # intro + first 5 sections
+    text = '\n'.join(parts[:6]).strip()  # intro + first 5 sections
+    if host != 'claude':
+        # These paths and slash commands exist only in the Claude Code plugin.
+        claude_only = re.compile(r'\$\{CLAUDE_PLUGIN_ROOT\}|~/\.claude(?:/|$)|/(?:token-zombie:)?compact\b')
+        text = '\n'.join(line for line in text.splitlines() if not claude_only.search(line))
+    return text
 
 
 def make(name, **caps):
