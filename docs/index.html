@@ -81,7 +81,7 @@ section{padding:52px 0;position:relative}
 .hero{position:relative;overflow:hidden}.hero:before{content:"";position:absolute;width:760px;height:760px;right:-220px;top:-260px;background:radial-gradient(circle,#7cfc0022,transparent 65%);animation:drift 16s ease-in-out infinite alternate;pointer-events:none}
 @keyframes drift{to{transform:translate(-80px,90px) scale(1.12)}}
 .hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;max-width:100%;border:1px solid #3a6a45;background:#0e2014;color:var(--green);font-size:clamp(10px,1.05vw,13px);font-weight:800;letter-spacing:.1em;padding:8px 14px;border-radius:99px;margin-bottom:26px}
+.pill{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;max-width:100%;border:1px solid #3a6a45;background:#0e2014;color:var(--green);font-size:clamp(10px,1.05vw,13px);font-weight:800;letter-spacing:.1em;padding:8px 14px;border-radius:99px;margin-bottom:26px}.version{color:var(--green);font-weight:900;letter-spacing:.08em}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 #7cfc0088;animation:pl 2s infinite}
 @keyframes pl{70%{box-shadow:0 0 0 10px #7cfc0000}100%{box-shadow:0 0 0 0 #7cfc0000}}
 .hero h1{font-size:clamp(36px,4.6vw,64px)}
@@ -243,7 +243,7 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 
 <header class="hero" id="top"><div class="wrap">
 <div>
-<div class="pill rv"><span class="dot"></span>OPEN SOURCE · APACHE 2.0</div>
+<div class="pill rv"><span class="version">v2.5.0</span><span class="dot"></span>OPEN SOURCE · APACHE 2.0</div>
 <h1 class="rv" style="--i:1">Stop paying for tokens<span>Claude Code wastes.</span></h1>
 <p class="lead rv" style="--i:2"><b style="color:var(--green)">TOKEN ZOMBIE</b> is a free, open-source Claude Code plugin built to reduce wasted tokens. It trims noisy tool output, keeps the original text available for recall, warns before a chat gets expensive and saves your place for the next chat. <b style="color:var(--green);white-space:nowrap">Free and open source (Apache 2.0).</b></p>
 </div>
@@ -376,7 +376,9 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 <div class="sites"><a href="https://rishavm713-create.github.io/">Portfolio ↗</a><a href="https://editsutra.github.io/">EditSutra ↗</a><a href="https://rishavm713-create.github.io/sutra-intelligence-site/">SŪTRA INTELLIGENCE ↗</a></div></div>
 </div></div></section>
 
-<style>.grid.faq{align-items:start}.faq .card{cursor:pointer}.faq .card h3::after{content:" +";color:var(--green)}.faq .card:hover h3::after,.faq .card:focus-within h3::after{content:" \2212"}.faq .card p{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .35s ease,opacity .25s ease,margin-top .25s ease}.faq .card:hover p,.faq .card:focus p,.faq .card:focus-within p{max-height:420px;opacity:1;margin-top:10px}@media(prefers-reduced-motion:reduce){.faq .card p{transition:none}}</style>
+<style>.grid.faq{align-items:start}.faq .card{cursor:pointer}.faq .card h3::after{content:" +";color:var(--green)}.faq .card:hover h3::after,.faq .card:focus-within h3::after{content:" \2212"}.faq .card p{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .35s ease,opacity .25s ease,margin-top .25s ease}.faq .card:hover p,.faq .card:focus p,.faq .card:focus-within p{max-height:420px;opacity:1;margin-top:10px}@media(prefers-reduced-motion:reduce){.faq .card p{transition:none}}
+@media(max-width:640px){.hero h1{font-size:clamp(23px,7.2vw,31px);line-height:1.08;letter-spacing:-.045em;white-space:nowrap}.hero h1 span{display:block}}
+</style>
 <section id="faq"><div class="wrap">
 <div class="head rv"><p class="eyebrow">Questions</p><h2>Common questions</h2></div>
 <div class="grid g2 faq">
