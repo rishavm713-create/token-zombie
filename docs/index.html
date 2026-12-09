@@ -204,6 +204,30 @@ h1,h2,h3,.price{text-wrap:balance}p,li,.lead{text-wrap:pretty}</style>
 <style>.total{text-align:center}.total .btn{display:table;margin:22px auto 0}.install .copy{display:table;margin-left:auto;margin-right:auto}</style>
 <style>.cta{justify-content:center}</style>
 <style>footer a,.pill a,.links a,.install a,.lead a{display:inline-block;padding:4px 0;min-height:24px;box-sizing:border-box}</style>
+
+<style>
+/* Mobile fix: keep the release badge fully inside the viewport. */
+@media (max-width: 640px) {
+  .hero .pill {
+    display: flex;
+    width: fit-content;
+    max-width: 100%;
+    margin-inline: auto;
+    white-space: normal;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    padding: 10px 14px;
+  }
+  .hero .pill a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+</style>
+
 </head>
 <body>
 <div id="prog"></div>
