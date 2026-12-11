@@ -46,6 +46,29 @@ def pack_idle_off(data):
         return ''
 
 
+def repo_find_hint(data):
+    """Building something new -> check GitHub for an existing open-source solution first (reuse beats reinventing). Once per chat. Advice only."""
+    import re
+    if os.environ.get('TZ_AUTOREPO') == '0':
+        return ''
+    try:
+        text = own_words(data)
+        if len(text) < 40 or not re.search(r'\b(build|create|make|write|implement|develop|add a|new feature|new tool)\b', text):
+            return ''
+        state = os.path.expanduser(f"~/.claude/token-zombie/packs-{data.get('session_id', 'x')}")
+        seen = open(state, encoding='utf-8').read().split() if os.path.exists(state) else []
+        if 'repofind' in seen:
+            return ''
+        os.makedirs(os.path.dirname(state), exist_ok=True)
+        open(state, 'a', encoding='utf-8').write('repofind ')
+        return ('TOKEN ZOMBIE: before building something new, check for an existing open-source solution: '
+                '`gh search repos "<2-3 key words>" --sort stars --limit 8` (skip if the task is small). '
+                'Reuse code only if its licence allows it (MIT/Apache/BSD) and add a NOTICE entry; otherwise learn the idea and write our own. '
+                'Say in one line what you found or that nothing fit.')
+    except Exception:
+        return ''
+
+
 def skill_find_hint(data):
     """No installed pack matches a real task -> tell the model to use find-skills and install a trusted skill. Once per chat."""
     import re
@@ -677,7 +700,7 @@ try:
             emit({'hookSpecificOutput': {'hookEventName': ev, 'additionalContext': cont}})
             sys.exit(0)
         if used < LIMIT:
-            hint = ' '.join(x for x in (pack_idle_off(data), pack_hint(data) if advice('pack_hints') else '', skill_find_hint(data)) if x)
+            hint = ' '.join(x for x in (pack_idle_off(data), pack_hint(data) if advice('pack_hints') else '', skill_find_hint(data), repo_find_hint(data) if advice('pack_hints') else '') if x)
             try:  # on-demand: optional capability the prompt needs is off
                 import tzondemand
                 w = tzondemand.want(data.get('prompt')) if advice('pack_hints') else []
