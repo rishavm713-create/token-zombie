@@ -15,7 +15,7 @@
     "with_local_license_marker": 58,
     "with_explicit_provenance_record": 13,
     "with_upstream_commit_pin": 8,
-    "with_upstream_url": 61
+    "with_upstream_url": 62
   },
   "policy": {
     "unknown_upstream_commits": "null means no immutable upstream commit was found in the directory's local UPSTREAM/PROVENANCE record. Do not infer from local tree SHA.",
@@ -369,10 +369,11 @@
       "licence_marker_present": true,
       "provenance_record_present": false,
       "provenance_record_files": [],
-      "upstream_url": null,
+      "upstream_url": "https://github.com/mksglu/context-mode",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review"
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
       "path": "third_party/context7",
