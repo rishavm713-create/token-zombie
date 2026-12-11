@@ -13,7 +13,7 @@
     "third_party_files": 1606,
     "with_local_license_marker": 58,
     "with_explicit_provenance_record": 13,
-    "with_upstream_commit_pin": 1
+    "with_upstream_commit_pin": 8
   },
   "policy": {
     "unknown_upstream_commits": "null means no immutable upstream commit was found in the directory's local UPSTREAM/PROVENANCE record. Do not infer from local tree SHA.",
@@ -272,9 +272,9 @@
         "third_party/claude-mem/UPSTREAM.md"
       ],
       "upstream_url": "https://github.com/thedotmack/claude-mem",
-      "upstream_commit": null,
-      "upstream_commit_status": "not_recorded",
-      "relationship": "provenance_needs_review"
+      "upstream_commit": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream"
     },
     {
       "path": "third_party/claude-squad",
@@ -404,9 +404,9 @@
         "third_party/ecc/UPSTREAM.md"
       ],
       "upstream_url": "https://github.com/affaan-m/ECC",
-      "upstream_commit": null,
-      "upstream_commit_status": "not_recorded",
-      "relationship": "provenance_needs_review"
+      "upstream_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream"
     },
     {
       "path": "third_party/elephant-goldfish-model",
@@ -471,9 +471,9 @@
         "third_party/gortex/UPSTREAM.md"
       ],
       "upstream_url": "https://github.com/zzet/gortex",
-      "upstream_commit": null,
-      "upstream_commit_status": "not_recorded",
-      "relationship": "provenance_needs_review"
+      "upstream_commit": "7fb34814f2a084799b9006c096eea77fc4b91d6d",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream"
     },
     {
       "path": "third_party/graphify",
@@ -491,9 +491,9 @@
         "third_party/graphify/UPSTREAM.md"
       ],
       "upstream_url": "https://github.com/Graphify-Labs/graphify",
-      "upstream_commit": null,
-      "upstream_commit_status": "not_recorded",
-      "relationship": "provenance_needs_review"
+      "upstream_commit": "da1245e367935c31d41d6ec99d9d9b6f6f213134",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream"
     },
     {
       "path": "third_party/harbor",
@@ -803,9 +803,9 @@
         "third_party/planning-with-files/UPSTREAM.md"
       ],
       "upstream_url": "https://github.com/OthmanAdi/planning-with-files",
-      "upstream_commit": null,
-      "upstream_commit_status": "not_recorded",
-      "relationship": "provenance_needs_review"
+      "upstream_commit": "33994b7ba5cbf4cd6c8c2dd5ef8d5b6c78846793",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream"
     },
     {
       "path": "third_party/ponytail",
@@ -891,9 +891,9 @@
         "third_party/ripwire/UPSTREAM.md"
       ],
       "upstream_url": "https://github.com/redhat-et/ripwire",
-      "upstream_commit": null,
-      "upstream_commit_status": "not_recorded",
-      "relationship": "provenance_needs_review"
+      "upstream_commit": "d0d7aabfa8251b7c3dba4806d5b1a162a3c24fbf",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream"
     },
     {
       "path": "third_party/rtk",
@@ -1042,9 +1042,9 @@
         "third_party/tokensave/UPSTREAM.md"
       ],
       "upstream_url": "https://github.com/tokensave-dev/tokensave-cli",
-      "upstream_commit": null,
-      "upstream_commit_status": "not_recorded",
-      "relationship": "provenance_needs_review"
+      "upstream_commit": "90f8107f1ef5d428cc9de3e36503b605ac6cc55d",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream"
     },
     {
       "path": "third_party/tree-sitter",
