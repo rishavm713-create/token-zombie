@@ -201,7 +201,7 @@ async function poll($: any) {
     // MEASURED tokens used, last 24 h: real per-reply input/output/cache usage from the chat logs (bin/tzusage.py record); shown only if < 25 h old
     const uj = obj(us)
     const [ui, uo, ur, uw] = ['inp', 'out', 'cr', 'cw'].map(k => num(uj?.[k]) ?? 0)
-    const used = uj && now - (num(uj.ts) ?? 0) <= 90000 && num(uj.inp) !== undefined ? { tot: ui + uo + ur + uw, inp: ui, out: uo, cr: ur, cw: uw, n: num(uj.turns) ?? 0 } : null
+    const used = uj && now - (num(uj.ts) ?? 0) <= 90000 && num(uj.inp) !== undefined ? { tot: ui + uo + ur + uw, inp: ui, out: uo, cr: ur, cw: uw, n: num(uj.turns) ?? 0, carry: Math.max(0, num(uj.carry) ?? 0) } : null
     const b = { agents, skills, ...ledger(lg, now), fresh, econ, day, coding, used }
     const bsig = JSON.stringify(b)
     if (bsig !== (await read($, bar)).sig) await update($, bar, () => ({ sig: bsig, ...b }))
@@ -386,7 +386,7 @@ export const register: Register = on => {
     const MC = MODE_COLOR[f.mode] ?? G
     const dot = vs === 'alert' ? 'yellow' : isOff || f.isStale ? 'gray' : G
     // one saved figure, so WITHOUT TZ - USED = SAVED on screen. USED is measured; the other two are estimates (~)
-    const saved = (b.hasLedger ? b.saved : 0) + (b.fresh?.tok ?? 0) + dropped(stt.drops, now * 1000)
+    const saved = (b.hasLedger ? b.saved : 0) + (b.fresh?.tok ?? 0) + dropped(stt.drops, now * 1000) + (b.used?.carry ?? 0)
     const used = b.used?.tot
     const nums: [string, string, string, boolean][] = [
       ['ctx', cs > 0 ? big(cs) : '—', 'CHAT SIZE', false], // owner 2026-11-27: the live chat size, coloured below

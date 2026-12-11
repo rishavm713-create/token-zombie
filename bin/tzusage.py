@@ -278,6 +278,30 @@ def report(path, rl=None, now=None):
     return '\n'.join(L), dict(state=st, ctx_pct=pct, rate=rate, mins=mins, limits=lims, totals={k: v for k, v in t.items() if k not in ('pts', 'ents')})
 
 
+def carry(root, since):
+    """[EST] Extra saving the ledger misses: a cut (or hook overhead) stays in the chat, so every LATER reply of that chat re-sends
+    it (cache read, counted raw like USED). carry = sum(+-tok x later replies in the same chat); overhead counts negative.
+    Later replies are MEASURED from the log; the ledger books each cut once, this adds the repeats."""
+    try:
+        led = json.load(open(os.path.expanduser('~/.claude/token-zombie/ledger.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return 0
+    cache, tot = {}, 0
+    for e in led if isinstance(led, list) else []:
+        if not isinstance(e, dict) or e.get('basis') != 'measured' or not isinstance(e.get('t'), (int, float)) or e['t'] < since:
+            continue
+        sid = e.get('s')
+        if not sid or not isinstance(e.get('tok'), (int, float)):
+            continue
+        if sid not in cache:
+            hit = glob.glob(os.path.join(root, '*', str(sid) + '.jsonl'))
+            cache[sid] = [ts for ts, _ in totals(hit[0])['pts']] if hit else []
+        later = sum(1 for ts in cache[sid] if ts > e['t'])
+        sign = -1 if str(e.get('kind', '')).startswith('overhead') else 1
+        tot += sign * e['tok'] * later
+    return int(tot)
+
+
 def record(root=None, now=None, hours=24, out=None):
     """MEASURED tokens used in the last `hours` across every chat log: real input/output/cache_read/cache_write per reply
     (message.usage), deduped per reply id. Writes ~/.claude/token-zombie/usage.json for the panel; returns the dict."""
@@ -285,7 +309,7 @@ def record(root=None, now=None, hours=24, out=None):
     now = now or time.time()
     since = now - hours * 3600
     root = root or os.path.expanduser('~/.claude/projects')
-    r = dict(ts=now, hours=hours, inp=0, out=0, cr=0, cw=0, turns=0, basis='measured')
+    r = dict(ts=now, hours=hours, inp=0, out=0, cr=0, cw=0, turns=0, basis='measured', carry=0)
     for p in glob.glob(os.path.join(root, '**', '*.jsonl'), recursive=True):
         try:
             if os.path.getmtime(p) < since:
@@ -295,6 +319,7 @@ def record(root=None, now=None, hours=24, out=None):
         t = totals(p, since=since)
         for k, k2 in (('inp', 'inp'), ('out', 'out'), ('cr', 'cr'), ('cw', 'cw'), ('turns', 'turns')):
             r[k] += t[k2]
+    r['carry'] = carry(root, since)
     out = out or os.path.expanduser('~/.claude/token-zombie/usage.json')
     try:
         os.makedirs(os.path.dirname(out), exist_ok=True)

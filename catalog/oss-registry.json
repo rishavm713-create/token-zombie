@@ -17,7 +17,8 @@
       "licence": "MIT",
       "third_party": "third_party/ponytail",
       "group": "trimmer",
-      "note": "rules text + codebase map"
+      "note": "rules text + codebase map",
+      "default": "on"
     },
     {
       "name": "llmlingua",
@@ -33,7 +34,8 @@
       "licence": "MIT",
       "third_party": "third_party/repomix",
       "group": "pack",
-      "note": "local dirs only"
+      "note": "local dirs only",
+      "default": "on"
     },
     {
       "name": "markitdown",
@@ -41,7 +43,8 @@
       "licence": "MIT",
       "third_party": "third_party/markitdown",
       "group": "convert",
-      "note": "local file to markdown"
+      "note": "local file to markdown",
+      "default": "on"
     },
     {
       "name": "loopkit",
@@ -49,7 +52,8 @@
       "licence": "Apache-2.0",
       "third_party": "third_party/single-agent-loop-kit",
       "group": "eval",
-      "note": "offline smoke only"
+      "note": "offline smoke only",
+      "default": "on"
     },
     {
       "name": "graph",
@@ -57,7 +61,8 @@
       "licence": "Apache-2.0/MIT",
       "third_party": "third_party/graphify",
       "group": "graph",
-      "note": "Graphify/gortex/tokensave/ripwire allow-listed; telemetry forced off"
+      "note": "Graphify/gortex/tokensave/ripwire allow-listed; telemetry forced off",
+      "default": "on"
     },
     {
       "name": "mem",
@@ -65,7 +70,8 @@
       "licence": "MIT",
       "third_party": "third_party/planning-with-files",
       "group": "mem",
-      "note": "plan trio + gate; claude-mem not wired"
+      "note": "plan trio + gate; claude-mem not wired",
+      "default": "on"
     },
     {
       "name": "ctx",
@@ -73,7 +79,8 @@
       "licence": "clean-room",
       "third_party": "",
       "group": "output",
-      "note": "large output out of chat, search later"
+      "note": "large output out of chat, search later",
+      "default": "on"
     },
     {
       "name": "sym",
@@ -81,7 +88,8 @@
       "licence": "clean-room",
       "third_party": "",
       "group": "symbols",
-      "note": "symbol-level outline/find/body/replace"
+      "note": "symbol-level outline/find/body/replace",
+      "default": "on"
     },
     {
       "name": "cachetax",
@@ -89,7 +97,8 @@
       "licence": "MIT",
       "third_party": "third_party/cache-tax",
       "group": "cache",
-      "note": "plan only, keep-warm off"
+      "note": "plan only, keep-warm off",
+      "default": "on"
     },
     {
       "name": "hud",
