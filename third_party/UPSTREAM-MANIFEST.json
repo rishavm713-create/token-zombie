@@ -15,7 +15,9 @@
     "with_local_license_marker": 58,
     "with_explicit_provenance_record": 13,
     "with_upstream_commit_pin": 8,
-    "with_upstream_url": 62
+    "with_upstream_url": 62,
+    "with_upstream_latest_head": 61,
+    "with_upstream_head_lookup_unresolved": 1
   },
   "policy": {
     "unknown_upstream_commits": "null means no immutable upstream commit was found in the directory's local UPSTREAM/PROVENANCE record. Do not infer from local tree SHA.",
@@ -41,7 +43,10 @@
       "upstream_url": "https://github.com/vercel-labs/agent-skills",
       "upstream_commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "upstream_commit_status": "pinned_in_local_provenance",
-      "relationship": "idea_or_provenance_only"
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/ai-maestro",
@@ -57,7 +62,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "3682686a14e3c16f7824dc2a5028da0731fc6f4b",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/aider",
@@ -73,7 +81,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/anthropic-skills",
@@ -89,7 +100,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/askills",
@@ -105,7 +119,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/ast-grep",
@@ -121,7 +138,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "4a2f300d27b47a3bf2bf84acc4a8386d44485af9",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/beads",
@@ -137,7 +157,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "fe6d3ca86ee1e9094861287a89946509d819f38d",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/bughunter",
@@ -153,7 +176,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "552974dfb47a9bc7f2911be581e79cb48ef43130",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/cache-tax",
@@ -170,7 +196,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "e9446e02127edb7bd038faa8247ac6e1af5bba14",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/caveman",
@@ -206,7 +235,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/cc-safety-net",
@@ -222,7 +254,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "02f8007344edf62bd464944c8c6bf746168b30bd",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/ccstatusline",
@@ -238,7 +273,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "0c94df755665ed7794f082863821fd5f428cdf60",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/ccusage",
@@ -254,7 +292,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": null,
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "lookup_unresolved"
     },
     {
       "path": "third_party/claude-hud",
@@ -271,7 +312,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "4669accbf2e8530a2dd80bd992787146cc43c987",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/claude-mem",
@@ -291,7 +335,10 @@
       "upstream_url": "https://github.com/thedotmack/claude-mem",
       "upstream_commit": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
       "upstream_commit_status": "pinned_in_local_provenance",
-      "relationship": "explicitly_pinned_upstream"
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "d29bfbbadd2b78a901b95b6b0ff1fe184c3b8a85",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/claude-squad",
@@ -308,7 +355,10 @@
       "upstream_url": "https://github.com/smtg-ai/claude-squad",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "idea_or_provenance_only"
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "070eb9387cda2be2e64aa1a32ee81be160c457a1",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/claw-code",
@@ -324,7 +374,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "584e554fce03aa95299ae2491b8cef1fbfc02ae0",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/cli-anything",
@@ -340,7 +393,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/compound-engineering",
@@ -356,7 +412,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "6e78c80ad2dfeb225c4a22ddaa1eb77ee14840d2",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/context-mode",
@@ -373,7 +432,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "46924fac6703d6169e9268184703e59f4b52550b",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/context7",
@@ -391,7 +453,10 @@
       "upstream_url": "https://github.com/upstash/context7",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "idea_or_provenance_only"
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "bd79dd99ee929d0dacd0265d69255c8955529b11",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/continuous-claude",
@@ -408,7 +473,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "d07ff4b06b62f43771bc0c927d0211b734d6149e",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/ecc",
@@ -428,7 +496,10 @@
       "upstream_url": "https://github.com/affaan-m/ECC",
       "upstream_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "upstream_commit_status": "pinned_in_local_provenance",
-      "relationship": "explicitly_pinned_upstream"
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/elephant-goldfish-model",
@@ -446,7 +517,10 @@
       "upstream_url": "https://github.com/google/elephant-goldfish-model",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "idea_or_provenance_only"
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "239a763c596f45c9365de702320c29ddf9ab71fd",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/everything-claude-code",
@@ -462,7 +536,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/fast-anything",
@@ -478,7 +555,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "27cb75353acedd90265336cb78297d2052f60275",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/gortex",
@@ -497,7 +577,10 @@
       "upstream_url": "https://github.com/zzet/gortex",
       "upstream_commit": "7fb34814f2a084799b9006c096eea77fc4b91d6d",
       "upstream_commit_status": "pinned_in_local_provenance",
-      "relationship": "explicitly_pinned_upstream"
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "e7ebcfeda4ee9aa535f1490bc7e668639d46fa82",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/graphify",
@@ -517,7 +600,10 @@
       "upstream_url": "https://github.com/Graphify-Labs/graphify",
       "upstream_commit": "da1245e367935c31d41d6ec99d9d9b6f6f213134",
       "upstream_commit_status": "pinned_in_local_provenance",
-      "relationship": "explicitly_pinned_upstream"
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "10e7522ede1b4ddd1421bdc6c710988dfe9bc35a",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/harbor",
@@ -534,7 +620,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "77a3a305cda7b78305caf605c9ef21a883695344",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/harness2",
@@ -551,7 +640,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "6868817518876de8fd170c6a8354daca273b6191",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/harper",
@@ -569,7 +661,10 @@
       "upstream_url": "https://github.com/Automattic/harper",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "idea_or_provenance_only"
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "a08c1db84af25b524fe7737b4ae02f6eb297a83d",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/headroom",
@@ -586,7 +681,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "b3efcc954d55287763bdae3a826624ae883e7d95",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/humanlayer",
@@ -602,7 +700,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "08f6748f390ce95281da36eb2e568ae04f55b09f",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/karpathy",
@@ -618,7 +719,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "55b9f0a9e5f08e94e5ad1b7c2cd5fbd3fe6fa0e3",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/langfuse",
@@ -634,7 +738,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "11019d90c26e378da924f9f91557aba193d62fe1",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/lean-ctx",
@@ -651,7 +758,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "0c60f094dc3e0d165f1b088804ab7e4e7881f792",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/liteparse",
@@ -669,7 +779,10 @@
       "upstream_url": "https://github.com/run-llama/liteparse",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "idea_or_provenance_only"
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "cb4ae524cdc1235226fb2e0e4b7002560ef05f57",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/llama.cpp",
@@ -686,7 +799,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "e43fe3ba5c48839c749b328a44ea35cd85ce93df",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/llmlingua",
@@ -706,7 +822,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/markitdown",
@@ -729,7 +848,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "06dd724d5ea980f03a25de87a02f5d25c68addd3",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/mattpocock-skills",
@@ -746,7 +868,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "5bcbabacf49c8158152a05ce361e0b5b846dd888",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/memsearch",
@@ -762,7 +887,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "e40301d10f668249a1a3c8b350d94c46a10348bd",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/mini-swe-agent",
@@ -778,7 +906,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "04d809ceab9df28f9adaed044884180159172930",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/oh-my-claudecode",
@@ -794,7 +925,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/openhands",
@@ -810,7 +944,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "6b9d1f4b05f77eab229b1b8decdeb80bb29aa1ee",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/openspec",
@@ -826,7 +963,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "e6dd0c847fca55c3569f7c95a814fc7933ea4c0d",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/planning-with-files",
@@ -845,7 +985,10 @@
       "upstream_url": "https://github.com/OthmanAdi/planning-with-files",
       "upstream_commit": "33994b7ba5cbf4cd6c8c2dd5ef8d5b6c78846793",
       "upstream_commit_status": "pinned_in_local_provenance",
-      "relationship": "explicitly_pinned_upstream"
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "e400c9c974a2c955d3b50ec00e3b5025ecd670ec",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/ponytail",
@@ -863,7 +1006,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "14f133a35df6c6e629faaec19135c0aa79d05665",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/rea",
@@ -880,7 +1026,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "0b1760d30b9f272c4e674f518f029c8022db4551",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/repomap",
@@ -896,7 +1045,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "cbf7f4b5f15ebb37b35b7370630c9d7cd3d456cd",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/repomix",
@@ -918,7 +1070,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "597d8773d6e8dd21203df1da02b9f17b957a4dd9",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/ripwire",
@@ -937,7 +1092,10 @@
       "upstream_url": "https://github.com/redhat-et/ripwire",
       "upstream_commit": "d0d7aabfa8251b7c3dba4806d5b1a162a3c24fbf",
       "upstream_commit_status": "pinned_in_local_provenance",
-      "relationship": "explicitly_pinned_upstream"
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "633c6927f24d4a27d085e97ba2cc7245d9b0c1c3",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/rtk",
@@ -953,7 +1111,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "771733e79b5c1b654554a9344cabd14c75f32db1",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/ruflo",
@@ -969,7 +1130,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "cff6df2693016e87e055058e05f3f622d87a37f2",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/security-audit-skill",
@@ -986,7 +1150,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/serena",
@@ -1004,7 +1171,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "1ec1a711125928cdcc6bbb92acaac5b5893399bc",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/single-agent-loop-kit",
@@ -1024,7 +1194,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "c43796287b83bec847db923f07131d1cc8de750d",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/superpowers",
@@ -1040,7 +1213,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/swe-bench",
@@ -1056,7 +1232,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/tokeneconomizer",
@@ -1077,7 +1256,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "7993da53b42288263e2837c96707a2fc30f90066",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/tokensave",
@@ -1096,7 +1278,10 @@
       "upstream_url": "https://github.com/tokensave-dev/tokensave-cli",
       "upstream_commit": "90f8107f1ef5d428cc9de3e36503b605ac6cc55d",
       "upstream_commit_status": "pinned_in_local_provenance",
-      "relationship": "explicitly_pinned_upstream"
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "18d90ca92efa4959a4b611caaf8f67b479198bfb",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/tree-sitter",
@@ -1112,7 +1297,10 @@
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
-      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "da65989db879090f13ef4dc46fa77b5ea81a7d63",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
     }
   ]
 }
