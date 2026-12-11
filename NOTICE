@@ -91,9 +91,9 @@ Used in: bin/tzusage.py blocks() (5-hour block rules) and usable() (auto-compact
 
 skills/tz-craft: ideas from superpowers (MIT, Jesse Vincent), mattpocock/skills (MIT), karpathy-skills (MIT), compound-engineering-plugin (MIT, Every Inc), fast-anything (MIT); vercel-labs/agent-skills react guidance (no licence file: rewritten in our own words, no text copied). All reference text is original.
 
-everything-claude-code (https://github.com/affaan-m/everything-claude-code), MIT licence
+Everything Claude Code / ECC (https://github.com/affaan-m/ECC), MIT licence
 Copyright (c) 2026 Affaan Mustafa
-Used in: bin/tzbudget.py (response-depth table and 25/50/75/100% options from skills/token-budget-advisor; stdlib rebuild, no code vendored). Licence: third_party/everything-claude-code/LICENSE
+Optional adapter reference: third_party/ecc/UPSTREAM.md. No local core file has been verified as a port of the token-budget-advisor skill; the earlier bin/tzbudget.py attribution was incorrect and is under review. Licence: third_party/ecc/LICENSE
 repomap (https://github.com/SylphxAI/repomap), MIT. Used in: bin/tzimpact.py (idea of the `impact` output only; independent code). Licence: third_party/repomap/LICENSE
 OpenHands software-agent-sdk (https://github.com/OpenHands/software-agent-sdk), MIT. Used in: bin/tzcondense.py (keep-first/keep-last history condensing idea; independent code). Licence: third_party/openhands/LICENSE
 mini-swe-agent (https://github.com/SWE-agent/mini-swe-agent), MIT. Used in: bin/tzcondense.py `cut` (head+tail output cut idea; independent code). Licence: third_party/mini-swe-agent/LICENSE
