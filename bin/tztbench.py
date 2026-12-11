@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tz tbench: check, run and score LOCAL Terminal-Bench style task dirs (task.yaml, run-tests.sh, solution.sh, tests/).
 Parsing, resolve rule, pass@k and defaults adapted from terminal-bench terminal_bench/{parsers,harness,handlers}
-(Apache-2.0, laude-institute/terminal-bench contributors), ported to stdlib Python and changed, see NOTICE.
+(Apache-2.0, harbor-framework/terminal-bench-1 contributors), ported to stdlib Python and changed, see NOTICE.
 `run` is NOT Docker and NOT isolation: the task's scripts run as you, with your files, network and environment.
 Do not allow-list `tz tbench run` in Claude Code permissions. Nothing is installed or downloaded here."""
 import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
