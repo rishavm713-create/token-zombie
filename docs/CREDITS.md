@@ -2,6 +2,8 @@
 
 Token Zombie stands on open-source work. This page lists every project credited in [NOTICE](../NOTICE), with its licence and what TZ takes from it. NOTICE is the legal source of truth (licence texts are kept in `third_party/`); where it says "idea only" or "no source copied", the TZ code is our own.
 
+For the broader 62-directory inventory, audit findings and follow-up priorities, see [the upstream audit](UPSTREAM-AUDIT-2026-12-11.md) and [the upstream inventory](UPSTREAM-INVENTORY.md).
+
 If a maintainer would like the credit worded differently, please open an issue and it will be changed.
 
 | Project | Licence | What TZ takes |
