@@ -86,7 +86,7 @@ memsearch (https://github.com/zilliztech/memsearch), MIT licence
 Copyright Zilliz
 Used in: bin/tzmem.py (chunker: 1500 chars, 2-line overlap, sha256[:16] ids; own code, SQLite FTS5 instead of Milvus).
 
-ccusage (https://github.com/ryoppippi/ccusage), MIT licence; ccstatusline (https://github.com/sirmalloc/ccstatusline), MIT licence
+ccusage (https://github.com/ccusage/ccusage), MIT licence; ccstatusline (https://github.com/sirmalloc/ccstatusline), MIT licence
 Used in: bin/tzusage.py blocks() (5-hour block rules) and usable() (auto-compact usable-context share); behaviour rebuilt, no code copied.
 
 skills/tz-craft: ideas from superpowers (MIT, Jesse Vincent), mattpocock/skills (MIT), karpathy-skills (MIT), compound-engineering-plugin (MIT, Every Inc), fast-anything (MIT OR Apache-2.0; TZ retains MIT); vercel-labs/agent-skills react guidance (no licence file: rewritten in our own words, no text copied). All reference text is original.
@@ -119,7 +119,7 @@ ast-grep (https://github.com/ast-grep/ast-grep), MIT licence
 Copyright (c) 2022 Herrington Darkholme
 Used in: bin/tzsg.py (metavariable grammar and parity cases; the matcher is new). Licence: third_party/ast-grep/LICENSE
 
-ccusage (https://github.com/ryoppippi/ccusage), MIT licence
+ccusage (https://github.com/ccusage/ccusage), MIT licence
 Copyright (c) 2025 ryoppippi
 Used in: bin/tzccu.py (log discovery, dedupe and usage parsing; ported to stdlib Python). Licence: third_party/ccusage/LICENSE
 
