@@ -227,7 +227,7 @@ TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no 
 
 ## Licence
 
-Open source under the **Apache License 2.0**. The design and glue that make its parts work together are **SUTRA INTELLIGENCE**; keep the [NOTICE](NOTICE) credits when you share it. Open-source parts from others keep their own licences, and versions released earlier under MIT stay MIT. [LICENSE](LICENSE) · [NOTICE](NOTICE) · [Terms](docs/legal/TERMS.md) Every project TZ credits, with its licence and what TZ takes: [docs/CREDITS.md](docs/CREDITS.md). See the [62-directory upstream manifest](third_party/UPSTREAM-MANIFEST.json) and [dated provenance audit](docs/UPSTREAM-AUDIT-2026-12-11.md).
+Open source under the **Apache License 2.0**. The design and glue that make its parts work together are **SUTRA INTELLIGENCE**; keep the [NOTICE](NOTICE) credits when you share it. Open-source parts from others keep their own licences, and versions released earlier under MIT stay MIT. [LICENSE](LICENSE) · [NOTICE](NOTICE) · [Terms](docs/legal/TERMS.md) Every project TZ credits, with its licence and what TZ takes: [docs/CREDITS.md](docs/CREDITS.md). See the [62-directory upstream manifest](third_party/UPSTREAM-MANIFEST.json) and [dated provenance audit](docs/UPSTREAM-AUDIT-2026-12-11.md) and [source-level review](docs/UPSTREAM-SOURCE-REVIEW-2026-12-11.md).
 
 ## Contributing
 
