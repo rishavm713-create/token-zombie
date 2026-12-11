@@ -11,7 +11,8 @@
 - The `third_party/` tree contains **62 top-level upstream-related directories**. These include licence-only folders, full optional adapter snapshots, research notes and bundled dependency material; they are not 62 active runtime dependencies.
 - `NOTICE` contains additional optional integrations and idea-only references not represented in the Credits table. Its own claim that the Credits page covers every NOTICE project was therefore too broad.
 - The core attribution model is generally strong: many adapted files identify the upstream file, licence, copyright and local changes. Some references explicitly say idea-only or clean-room.
-- Confirmed documentation defects: old Harbor / Terminal-Bench source URLs in NOTICE and the Terminal-Bench code header; fast-anything is dual-licensed upstream but the local copied licence and source header select MIT while other records only say Apache or MIT inconsistently.
+- Confirmed documentation defects: old Harbor / Terminal-Bench source URLs in NOTICE and the Terminal-Bench code header; fast-anything is dual-licensed upstream but some records described only one of its two licence choices.
+- Confirmed opt-in safety defect: several entries in `catalog/oss-registry.json` had per-tool `default: on` flags even though the registry and `bin/tzoss.py` say all optional adapters start OFF. The runtime uses those per-tool flags, so the top-level `default: off` was not sufficient.
 - No evidence in this metadata/documentation pass establishes that the AGPL-3.0 Claude Squad source is copied. The repository records behaviour-only use and retains a provenance note.
 - Context Mode and Serena are explicitly treated as clean-room/idea-only due to missing single SPDX licence metadata; do not vendor their source without a fresh licence review.
 - Some optional adapters execute third-party CLIs or load third-party scripts. Their safety, update, and allow-list boundaries deserve ongoing tests.
@@ -102,7 +103,7 @@ The following projects are named in NOTICE beyond the 43 core rows. Optional ada
 | claude-code-setup | Idea-only reference for recommendations; TZ implementation is original. | Apache-2.0 (as recorded) |
 | Anthropic Claude Code docs / engineering articles | Public documentation references, not code bundles. | Documentation terms; no source copied |
 
-The optional catalog currently has 16 named tool entries. Its adapters must remain opt-in and the registry description must not imply every referenced tool is installed or enabled.
+The optional catalog currently has 15 named tool entries. Its adapters must remain opt-in and the registry description must not imply every referenced tool is installed or enabled.
 
 ### 1.3 Top-level third_party directories (62)
 The current tree includes these 62 directories. This inventory is intentionally separate from the direct-adaptation table: several folders are only licence/provenance copies or research material, while others contain optional tool source trees.
@@ -125,11 +126,14 @@ Examples of metadata requiring careful interpretation:
 1. Canonicalized Harbor and Terminal-Bench source URLs to the current GitHub repositories used by TZ: `harbor-framework/harbor` and `harbor-framework/terminal-bench-1`. Updated the Terminal-Bench source header to match.
 2. Clarified fast-anything as dual-licensed upstream (MIT OR Apache-2.0); retained the local MIT licence copy and MIT source attribution.
 3. Expanded the Credits page to explain its scope and link the complete provenance audit, including optional adapters and idea-only references.
+4. Removed all per-tool `default: on` values from the optional OSS registry so all 15 adapters now start OFF; users must explicitly run `tz oss on NAME` before `tz oss run NAME`.
+5. Added a regression check to `tests/test_oss_b.sh` for default-off, explicit enable and disable behaviour. The repository's test policy says these adapter tests are not to be run without owner approval, so this audit did not execute them.
 
 ## 4. Findings and remediation priorities
 
 ### P0 — release-blocking provenance hygiene
 - Keep `NOTICE`, `docs/CREDITS.md`, source headers, third-party licence copies, and optional registry in sync.
+- The default-off registry fix is important: do not reintroduce per-tool `default: on` values unless the product's opt-in contract is deliberately changed and reviewed.
 - For every adapted file, retain upstream URL, exact upstream file/function, copyright/licence, adaptation type and material changes. Do not label an idea-only implementation as copied code.
 - For every vendored source tree, pin a commit and preserve its licence and notices. If there is no licence, do not vendor source or assets.
 - Add an automated provenance consistency check that detects referenced repository/path mismatches, missing licence files, and uncredited source directories.
