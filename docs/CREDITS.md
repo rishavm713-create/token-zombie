@@ -9,11 +9,11 @@ If a maintainer would like the credit worded differently, please open an issue a
 | Project | Licence | What TZ takes |
 |---|---|---|
 | [23blocks-OS/ai-maestro](https://github.com/23blocks-OS/ai-maestro) | MIT | bin/tzbackoff.py (crash restart adapted from lib/crash-restart.ts and services/crash-restart-service.ts). |
-| [affaan-m/ECC](https://github.com/affaan-m/ECC) | MIT | bin/tzbudget.py (response-depth table and 25/50/75/100% options from skills/token-budget-advisor; stdlib rebuild, no code vendored). |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | MIT | Optional adapter metadata and reference docs are retained under third_party/ecc. No local core implementation has been verified as a port of ECC's token-budget-advisor skill; the earlier bin/tzbudget.py attribution was incorrect and remains under review. |
 | [Aider-AI/aider](https://github.com/Aider-AI/aider) | Apache-2.0 | bin/tzrank.py (definition/reference graph weighting and ranking adapted from aider/repomap.py RepoMap.get_ranked_tags; networkx PageRank replaced by a pure-Python power i |
 | [anthropics/skills](https://github.com/anthropics/skills) | see NOTICE | bin/tzaskills.py validate_text, adapted from skills/skill-creator/scripts/quick_validate.py (modified: stdlib frontmatter reader, Claude Code keys accepted unless strict) |
 | [ast-grep/ast-grep](https://github.com/ast-grep/ast-grep) | MIT | bin/tzsg.py (metavariable grammar and parity cases; the matcher is new). |
-| [ccusage/ccusage](https://github.com/ccusage/ccusage) | MIT | bin/tzusage.py blocks() (5-hour block rules) and usable() (auto-compact usable-context share); behaviour rebuilt, no code copied. |
+| [ccusage/ccusage](https://github.com/ccusage/ccusage) | MIT | bin/tzusage.py _parse() duplicate streamed-reply handling (fullest count wins) and blocks() (5-hour block rules); behaviour rebuilt, no code copied. |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | bin/tzdebt.py (adapted from skills/ponytail-debt/SKILL.md) and the shortcut-comment rule in bin/tz-start.py. |
 | [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) | MIT OR Apache-2.0 (dual-licensed; TZ retains MIT) | bin/tzfast.py (adapted). |
 | [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | MIT | bin/tzscope.py (host matching adapted from engine/scope.py; test cases from its self-test). |
@@ -28,18 +28,18 @@ If a maintainer would like the credit worded differently, please open an issue a
 | [jokim1/karpathy-skills](https://github.com/jokim1/karpathy-skills) | MIT | bin/tzreplayrank.py (token-size x replay ranking and verified-slice baseline/snapshot/auto-revert rules from skills/karpathy-audit and karpathy-refactor SKILL.md; Python |
 | [kenryu42/cc-safety-net](https://github.com/kenryu42/cc-safety-net) | MIT | bin/tzops.py (RULES: destructive-command catalogue adapted from src/core/rules/destructive.ts, rewritten as regexes; no code run or vendored). |
 | [langfuse/langfuse](https://github.com/langfuse/langfuse) | see NOTICE | bin/tztrace.py (trace model and cost details, changed). Nothing from ee/ directories. |
-| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | bin/tzgitguard.py (blocked-command list from git-guardrails-claude-code, changed), skills/tz-craft references. |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | bin/tzgitguard.py (blocked-command list adapted from skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh; TZ uses its own parsed-shell matcher). |
 | [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer) | MIT | bin/tztoolprune.py (evidence rule from plugin/fold.py enough_evidence, protected tool set, deny-list apply/restore bookkeeping; ported to Python with changes). bin/tzmatr |
 | [mksglu/context-mode](https://github.com/mksglu/context-mode) | see NOTICE | idea / reference (see NOTICE) |
 | [morluto/rea](https://github.com/morluto/rea) | MIT | bin/tzscrub.py mark_untrusted() (idea of labelling target output as untrusted data; no source copied). |
-| [obra/superpowers](https://github.com/obra/superpowers) | MIT | bin/tzclaim.py (adapted from verification-before-completion), skills/tz-craft references. |
+| [obra/superpowers](https://github.com/obra/superpowers) | MIT | bin/tzclaim.py (adapted from verification-before-completion) and skills/tz-craft/references/verify.md (condensed, rewritten guidance). |
 | [OpenHands/software-agent-sdk](https://github.com/OpenHands/software-agent-sdk) | MIT | bin/tzstuck.py (stuck patterns and thresholds adapted from stuck_detector.py; parity cases from tests/cross/test_stuck_detector.py). |
 | [oraios/serena](https://github.com/oraios/serena) | see NOTICE | idea / reference (see NOTICE) |
 | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | MIT | bin/tzhandoff.py tail_lines (function copied verbatim from scripts/inject-plan.py; used to bound reading of MASTER.md). MIT permission notice as above applies. |
 | [parcadei/Continuous-Claude-v3](https://github.com/parcadei/Continuous-Claude-v3) | MIT | bin/tzfit.py plan_inject() startup policy (pointer only on a fresh start; behaviour only). |
 | [rtk-ai/rtk](https://github.com/rtk-ai/rtk) | Apache-2.0 | bin/tzcrush.py clean (strip ANSI / progress redraws / blank runs: idea only, no source copied). |
 | [ruvnet/ruflo](https://github.com/ruvnet/ruflo) | MIT | bin/tzbudget.py (alert_level / is_raised / budget_of adapted from plugins/ruflo-mods/hooks/cost/budget.ts, ported to Python). |
-| [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | MIT | bin/tzusage.py blocks() (5-hour block rules) and usable() (auto-compact usable-context share); behaviour rebuilt, no code copied. |
+| [sirmalloc/ccstatusline](https://github.com/sirmalloc/ccstatusline) | MIT | bin/tzusage.py usable() (80% auto-compaction usable-context estimate and lower override); behaviour rebuilt, no code copied. |
 | [smtg-ai/claude-squad](https://github.com/smtg-ai/claude-squad) | AGPL-3.0 | bin/tzsquad.py (documented behaviour only; original code, no code, text or assets copied). |
 | [SWE-agent/mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) | MIT | bin/tzagent.py (--wall and --max-errors run limits, idea from agents/default.py; own code). |
 | [SWE-bench/SWE-bench](https://github.com/SWE-bench/SWE-bench) | MIT | bin/tzswebench.py (test-log parsers and FAIL_TO_PASS/PASS_TO_PASS grading adapted from the upstream harness; no Docker, no dataset). |
