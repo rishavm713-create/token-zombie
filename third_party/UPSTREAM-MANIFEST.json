@@ -37,7 +37,7 @@
       "upstream_url": "https://github.com/vercel-labs/agent-skills",
       "upstream_commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
       "upstream_commit_status": "pinned_in_local_provenance",
-      "relationship": "recorded_snapshot_or_copied_files"
+      "relationship": "idea_or_provenance_only"
     },
     {
       "path": "third_party/ai-maestro",
@@ -274,7 +274,7 @@
       "upstream_url": "https://github.com/thedotmack/claude-mem",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "provenance_needs_review"
     },
     {
       "path": "third_party/claude-squad",
@@ -291,7 +291,7 @@
       "upstream_url": "https://github.com/smtg-ai/claude-squad",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "idea_or_provenance_only"
     },
     {
       "path": "third_party/claw-code",
@@ -370,7 +370,7 @@
       "upstream_url": "https://github.com/upstash/context7",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "idea_or_provenance_only"
     },
     {
       "path": "third_party/continuous-claude",
@@ -406,7 +406,7 @@
       "upstream_url": "https://github.com/affaan-m/ECC",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "provenance_needs_review"
     },
     {
       "path": "third_party/elephant-goldfish-model",
@@ -424,7 +424,7 @@
       "upstream_url": "https://github.com/google/elephant-goldfish-model",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "idea_or_provenance_only"
     },
     {
       "path": "third_party/everything-claude-code",
@@ -473,7 +473,7 @@
       "upstream_url": "https://github.com/zzet/gortex",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "provenance_needs_review"
     },
     {
       "path": "third_party/graphify",
@@ -493,7 +493,7 @@
       "upstream_url": "https://github.com/Graphify-Labs/graphify",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "provenance_needs_review"
     },
     {
       "path": "third_party/harbor",
@@ -543,7 +543,7 @@
       "upstream_url": "https://github.com/Automattic/harper",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "idea_or_provenance_only"
     },
     {
       "path": "third_party/headroom",
@@ -638,7 +638,7 @@
       "upstream_url": "https://github.com/run-llama/liteparse",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "idea_or_provenance_only"
     },
     {
       "path": "third_party/llama.cpp",
@@ -805,7 +805,7 @@
       "upstream_url": "https://github.com/OthmanAdi/planning-with-files",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "provenance_needs_review"
     },
     {
       "path": "third_party/ponytail",
@@ -893,7 +893,7 @@
       "upstream_url": "https://github.com/redhat-et/ripwire",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "provenance_needs_review"
     },
     {
       "path": "third_party/rtk",
@@ -1044,7 +1044,7 @@
       "upstream_url": "https://github.com/tokensave-dev/tokensave-cli",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "documented_reference_no_commit"
+      "relationship": "provenance_needs_review"
     },
     {
       "path": "third_party/tree-sitter",
