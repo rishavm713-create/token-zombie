@@ -25,3 +25,4 @@ for tool in tools:
         assert directory.is_dir(), f"missing third-party directory for {tool['name']}: {directory}"
 print(f'OK: {len(tools)} optional adapters are registered default-OFF; adapter paths exist.')
 PY
+echo "pass 1 fail 0"
