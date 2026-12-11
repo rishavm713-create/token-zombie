@@ -6,6 +6,7 @@ Same inputs with and without TOKEN ZOMBIE. No network, no model calls, no accoun
 python3 bench/run.py --out bench/results/mine          # run everything
 python3 bench/run.py --compare bench/results/run1 bench/results/mine   # does it reproduce? (also compares without the machine-dependent real_* logs)
 python3 bench/misses.py                                 # which error lines each path hides
+python3 bench/logc_gate.py                              # tzlogc keyword-gate perf check (see below)
 ```
 
 - Corpus: `bench/make_corpus.py`, deterministic: 400 seeded build/test logs, 2 long dense logs, 2 long sparse logs,
@@ -29,3 +30,18 @@ python3 bench/misses.py                                 # which error lines each
   `deterministic.json` (everything except timings; must be identical between runs), `machine.json`, `commands.txt`.
 - Not measured here (needs real model calls): savings on a real agent session, and task success.
   Marked UNVERIFIED — PAID TEST REQUIRED.
+
+### Keyword-gate perf check (`bench/logc_gate.py`)
+
+The `tzlogc.is_error()` keyword gate (a line with no `_ERR_KEYS` word that does not start with `e`/`E`
+skips the slow `_PASS`/`_ERR` regexes) must be faster AND must never change a classification. This check
+proves both with a deterministic seeded corpus (mostly short no-key lines like real logs, plus long noisy
+lines, trigger lines and real failure lines):
+
+- classifications from the gated and reference paths are compared first; any mismatch fails the run
+  before timing is measured (the reference is the ungated implementation, same as `tests/v21/test_logc_gate.py`);
+- warm-up passes, then `--trials` timed passes per path; median, min, max and P90 are printed per path
+  plus the median speedup;
+- local only: no network, no model calls, no external services;
+- scope: this measures `is_error()` line classification on this corpus, not the whole product.
+  `bench/run.py` is the product-level benchmark.
