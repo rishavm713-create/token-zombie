@@ -89,7 +89,7 @@ Used in: bin/tzmem.py (chunker: 1500 chars, 2-line overlap, sha256[:16] ids; own
 ccusage (https://github.com/ryoppippi/ccusage), MIT licence; ccstatusline (https://github.com/sirmalloc/ccstatusline), MIT licence
 Used in: bin/tzusage.py blocks() (5-hour block rules) and usable() (auto-compact usable-context share); behaviour rebuilt, no code copied.
 
-skills/tz-craft: ideas from superpowers (MIT, Jesse Vincent), mattpocock/skills (MIT), karpathy-skills (MIT), compound-engineering-plugin (MIT, Every Inc), fast-anything (MIT); vercel-labs/agent-skills react guidance (no licence file: rewritten in our own words, no text copied). All reference text is original.
+skills/tz-craft: ideas from superpowers (MIT, Jesse Vincent), mattpocock/skills (MIT), karpathy-skills (MIT), compound-engineering-plugin (MIT, Every Inc), fast-anything (MIT OR Apache-2.0; TZ retains MIT); vercel-labs/agent-skills react guidance (no licence file: rewritten in our own words, no text copied). All reference text is original.
 
 everything-claude-code (https://github.com/affaan-m/everything-claude-code), MIT licence
 Copyright (c) 2026 Affaan Mustafa
