@@ -4,7 +4,8 @@
 
 <p align="center">
 A free, local-first <b>Claude Code workflow plugin</b>: trim oversized tool output, retrieve the original locally,<br>
-track context and usage, add handoff continuity, and apply selected pre-tool safety checks.
+track context and usage, add handoff continuity,<br>
+and apply selected pre-tool safety checks.
 </p>
 
 <p align="center">
