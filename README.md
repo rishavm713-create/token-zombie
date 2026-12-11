@@ -1,10 +1,10 @@
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="docs/img/logo-light.svg"><img src="docs/img/logo.svg" width="380" alt="TOKEN ZOMBIE"></picture></p>
 
-<h3 align="center">Keep Claude Code's context lean. Keep the original one command away.</h3>
+<h3 align="center">Stop paying for tokens Claude Code wastes.</h3>
 
 <p align="center">
-A free, local-first <b>Claude Code workflow plugin</b>: trim oversized tool output, retrieve the original locally,<br>
-track context and usage, add handoff continuity, and apply selected pre-tool safety checks.
+A free, local <b>Claude Code plugin</b> that saves tokens: it trims noisy output and keeps the full text,<br>
+warns before a chat gets expensive, and saves your place for the next chat.
 </p>
 
 <p align="center">
@@ -31,9 +31,9 @@ track context and usage, add handoff continuity, and apply selected pre-tool saf
 
 ## Why
 
-Claude Code sends conversation context with each model request. Prompt caching can reduce the cost of repeated context, but oversized tool output still occupies context and can be carried into later turns.
+Every message re-sends the whole chat to Claude. You pay again for a long test log, a big file read or a noisy build output on every step after it, and it pushes your chat towards its plan limit.
 
-TOKEN ZOMBIE runs through local Claude Code hooks. It shortens selected noisy tool output before it enters the conversation, stores the original on your machine, and provides a recall path when more detail is needed. It does not make a model call to perform the core trimming.
+TOKEN ZOMBIE trims that output as it happens, keeps the error lines it finds, and saves the full text so you can recall it.
 
 <br>
 
@@ -174,23 +174,19 @@ Full list: [All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.m
 
 <br>
 
-## Measured honestly
+## Measured, not promised
 
-The public offline benchmark runs the same 409-log corpus through the actual Claude Code Bash hook and an unchanged control path. It needs no model, account, network call or paid usage.
+TOKEN ZOMBIE's **own** notices cost tokens too. I replayed real chats offline to measure them, with no model calls (`tz hooktext --after`):
 
-| Automatic Bash hook result | Measured value |
-|---|---:|
-| Input text | 5,697,003 characters |
-| Output text | 3,341,083 characters |
-| Character reduction | **41.35%** |
-| Error-line occurrences retained in the shortened output | **84.93%** |
-| Original files preserved byte-for-byte in local storage | **212 / 212** |
+| Period | TZ's own text before | After | Saved |
+|---|---:|---:|---:|
+| Last 14 days (438 chats) | 979,858 tokens | 647,826 tokens | **34%** |
+| Last 2 days | 196,700 tokens | 75,304 tokens | **62%** |
 
-**Limitations are part of the result:** the automatic Bash summary omitted 940 error-line occurrences across the cases it shortened. Those originals remain stored locally, but the current `tz recall` CLI is byte-exact in only 81 of 212 cases because carriage-return line endings are normalized. The explicit `tz logc` path retained 100% of the benchmark's error-line occurrences, with a 31.32% character reduction. These are known product limitations, not hidden from the benchmark.
+> [!NOTE]
+> This measures only the text TOKEN ZOMBIE adds, not the total saving of a chat. End-to-end savings (same task with and without TZ) are not measured yet, so no total percentage is claimed. Tokens are estimated as characters ÷ 4. [How we measure](docs/BENCHMARK-METHOD.md) · [Test evidence](docs/TEST_EVIDENCE.md)
 
-> **Not yet proven:** end-to-end model-token or bill savings on matched real-agent tasks. Character counts are not provider-token counts; `characters ÷ 4` is only an estimate. Do not interpret the table as a 41.35% reduction in Claude usage or cost.
-
-**Reproduce it:** run `python3 bench/run.py --out bench/results/mine`, then `python3 bench/misses.py`. See the [benchmark method](docs/BENCHMARK.md), [A/B protocol](docs/BENCHMARK-METHOD.md), [test evidence](docs/TEST_EVIDENCE.md), and [raw results](bench/results/).
+**Rerun it yourself:** the [public benchmark](docs/BENCHMARK.md) runs the same local logs with and without the TZ hooks. It compares size, errors kept, exact recall, hook time, CPU and memory. It is one command and needs no model or account. Raw results are in [`bench/results/`](bench/results/).
 
 <br>
 
@@ -230,7 +226,7 @@ TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no 
 
 ## Licence
 
-Open source under the **Apache License 2.0**. The design and glue that make its parts work together are **SUTRA INTELLIGENCE**; keep the [NOTICE](NOTICE) credits when you share it. Open-source parts from others keep their own licences, and versions released earlier under MIT stay MIT. [LICENSE](LICENSE) · [NOTICE](NOTICE) · [Terms](docs/legal/TERMS.md) Every project TZ credits, with its licence and what TZ takes: [docs/CREDITS.md](docs/CREDITS.md). See the [63-directory upstream manifest](third_party/UPSTREAM-MANIFEST.json) and [dated provenance audit](docs/UPSTREAM-AUDIT-2026-12-11.md) and [source-level review](docs/UPSTREAM-SOURCE-REVIEW-2026-12-11.md), and [43-project source map](docs/UPSTREAM-SOURCE-MAP.json).
+Open source under the **Apache License 2.0**. The design and glue that make its parts work together are **SUTRA INTELLIGENCE**; keep the [NOTICE](NOTICE) credits when you share it. Open-source parts from others keep their own licences, and versions released earlier under MIT stay MIT. [LICENSE](LICENSE) · [NOTICE](NOTICE) · [Terms](docs/legal/TERMS.md) Every project TZ credits, with its licence and what TZ takes: [docs/CREDITS.md](docs/CREDITS.md). [Full upstream provenance audit](docs/UPSTREAM-AUDIT-2026-12-11.md).
 
 ## Contributing
 
