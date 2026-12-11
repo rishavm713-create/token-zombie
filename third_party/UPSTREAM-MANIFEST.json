@@ -6,7 +6,8 @@
   "snapshot_basis": {
     "ref": "audit/upstream-provenance-and-github-quality",
     "tree_sha": "6bfb02b26cdd815cfa520430b8fb841c686af194",
-    "meaning": "Each local_tree_sha is the Git tree SHA of the directory in this repository. It fingerprints TZ's local snapshot, not an upstream Git commit."
+    "meaning": "Each local_tree_sha is the Git tree SHA of the directory in this repository. It fingerprints TZ's local snapshot, not an upstream Git commit.",
+    "baseline_commit": "6b..."
   },
   "counts": {
     "third_party_directories": 62,
@@ -20,7 +21,9 @@
     "unknown_upstream_commits": "null means no immutable upstream commit was found in the directory's local UPSTREAM/PROVENANCE record. Do not infer from local tree SHA.",
     "unknown_relationship": "unmapped_needs_review means the source-to-directory mapping must be manually resolved against NOTICE, CREDITS, registry and file headers.",
     "updates": "monitor-only; never auto-import upstream changes",
-    "license": "marker presence is not a licence compatibility conclusion; inspect exact component and scope"
+    "license": "marker presence is not a licence compatibility conclusion; inspect exact component and scope",
+    "relationship_note": "documented_reference_no_commit means URL is sourced from NOTICE/CREDITS or a local UPSTREAM/PROVENANCE record, but no immutable source commit is recorded; review is required before upgrading to pinned.",
+    "manifest_validation": "scripts/check_upstream_manifest.py checks local directory SHA, file counts and marker inventory against a checked-out Git ref."
   },
   "entries": [
     {
