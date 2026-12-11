@@ -9,34 +9,34 @@ This page explains who owns what and how the TOKEN ZOMBIE name may be used. It i
 
 | | What it covers | Governed by |
 |---|---|---|
-| **TZ Core software** | The code, docs and assets in this repository | The [MIT licence](LICENSE) |
+| **TZ Core software** | The code, docs and assets in this repository | The [Apache License 2.0](LICENSE) |
 | **TOKEN ZOMBIE brand** | The name "TOKEN ZOMBIE", the zombie mascot/logo, the official visual identity, website and repository identity | Trademark and unfair-competition law, and this policy |
 
-The MIT licence is unchanged, including the licence of v2.0.0, and keeps every right it grants. Anyone may use, copy, modify, merge, publish, distribute, sublicense and **sell** copies of TZ Core, commercially or not, with no royalty. The one MIT condition is to keep the copyright notice and the permission notice in all copies or substantial portions. Nothing on this page adds a restriction to the MIT licence or binds anyone who only relies on it.
+The Apache License 2.0 applies to TZ Core and keeps every right it grants. Anyone may use, copy, modify, distribute and **sell** copies of TZ Core, commercially or not, with no royalty, and receives a patent licence from each contributor. The conditions are: give recipients a copy of the licence, keep the copyright, patent, trademark and attribution notices, state significant changes in modified files, and carry over the attribution notices of the NOTICE file. Nothing on this page adds a restriction to the Apache License 2.0 or binds anyone who only relies on it.
 
-The MIT licence speaks only about copyright in the software. It does not mention trademarks and does not grant rights in the TOKEN ZOMBIE name or logo. Rights in the brand, if any, come from trademark law, not from this page.
+The Apache License 2.0 speaks about copyright and patents. Its section 6 says it does not grant permission to use the licensor's trade names, trademarks, service marks or product names, except for reasonable and customary descriptive use. Rights in the TOKEN ZOMBIE name or logo come from trademark law, not from this page.
 
 ## 2. Who owns what
 
 - **Original project:**
   - Rishav Mishra created TOKEN ZOMBIE.
   - Copyright in his original contributions is his: "Copyright (c) 2026 Rishav Mishra" in [LICENSE](LICENSE).
-- **Contributors:** each contributor keeps copyright in their own contributions, which are licensed under MIT on submission.
+- **Contributors:** each contributor keeps copyright in their own contributions, which are licensed under Apache 2.0 on submission (Apache License section 5).
 - **Third-party code and ideas:**
   - Each one keeps its own authors and licences, listed in [NOTICE](NOTICE) and in file headers.
   - Nobody, including the original creator, claims ownership of third-party work.
 - **Independent forks:**
   - A fork's maintainers own copyright in the changes they wrote themselves.
   - They may add their own copyright line for those changes, next to the original one, never in place of it.
-- **Commercial distributors:** may sell TZ Core or a modified version under MIT. They own only what they wrote themselves.
+- **Commercial distributors:** may sell TZ Core or a modified version under Apache 2.0. They own only what they wrote themselves.
 
 ## 3. Rules for copies, forks and commercial products
 
-**Required by the MIT licence:**
-1. Keep the original copyright notice (`Copyright (c) 2026 Rishav Mishra`) and the MIT permission notice in all copies or substantial portions.
+**Required by the Apache License 2.0:**
+1. Give recipients a copy of the licence and keep the copyright, patent, trademark and attribution notices (`Copyright (c) 2026 Rishav Mishra`) in all copies or substantial portions. State significant changes in files you modify, and carry over the attribution notices from the NOTICE file.
 2. Keep third-party notices (NOTICE and file headers) as their own licences require.
 
-**Asked by this policy.** This rests on trademark, passing-off and false-advertising law, not on the MIT licence:
+**Asked by this policy.** This rests on trademark, passing-off and false-advertising law, not on the Apache License 2.0:
 
 3. Do not claim that you or your company created the original TOKEN ZOMBIE project, and do not replace the original creator's name with yours.
 4. Do not present a fork or a commercial product as the official TOKEN ZOMBIE, or as made, endorsed, maintained or supported by Rishav Mishra, unless you have his written permission.
@@ -51,7 +51,7 @@ The MIT licence speaks only about copyright in the software. It does not mention
 
 Keep the reference factual. Do not make the TOKEN ZOMBIE name or logo more prominent than your own brand.
 
-**Not required.** MIT does not oblige anyone to show a creator credit on their website, advertising or packaging. This policy does not claim it does. Such a credit can only be required by a separate, signed brand licence.
+**Not required.** Apache 2.0 does not oblige anyone to show a creator credit on their website, advertising or packaging beyond the NOTICE attribution it names. This policy does not claim it does. Such a credit can only be required by a separate, signed brand licence.
 
 ## 4. Official identity
 
@@ -71,7 +71,7 @@ Keep the reference factual. Do not make the TOKEN ZOMBIE name or logo more promi
 
 A business that wants to use TOKEN ZOMBIE as its product name, company name or official-looking branding needs written authorization from Rishav Mishra, under a separate brand licence. Such a licence:
 - is a separate contract between the named parties only.
-- does not change the MIT licence and does not take away any MIT right from anyone.
+- does not change the Apache License 2.0 and does not take away any right it grants from anyone.
 - may include terms such as quality standards, a creator credit or fees, because it covers the brand, not the software.
 
 Contact: open a [Discussion](https://github.com/rishavm713-create/token-zombie/discussions) asking for a private contact.
@@ -79,7 +79,7 @@ Contact: open a [Discussion](https://github.com/rishavm713-create/token-zombie/d
 ## 6. TZ Core and TZ Studio
 
 **TZ Core** (this repository):
-- free, local-first and MIT licensed
+- free, local-first and Apache-2.0 licensed
 - needs no paid API or infrastructure
 - keeps its current licence for every existing and future Core release in this repository
 
@@ -96,7 +96,7 @@ There are no other product tiers.
 
 **Copyright, India.** The Copyright Act, 1957 treats computer programs as literary works (s. 2(o)), and the author is the first owner (s. 17). Copyright arises automatically on creation, with no registration needed. Section 57 gives authors a right to claim authorship (moral right). Through the Berne Convention, which India and most countries have joined, copyright is also recognized abroad without registration.
 
-**Licensing.** By licensing under MIT, the copyright owner has already allowed copying, modification and resale. Copyright cannot be used to stop resale of MIT code that keeps its notices.
+**Licensing.** By licensing under Apache 2.0, the copyright owner has already allowed copying, modification and resale. Copyright cannot be used to stop resale of Apache-2.0 code that keeps its notices.
 
 **Trademarks, India.**
 - The Trade Marks Act, 1999 and the Trade Marks Rules, 2017 govern trademarks. 2026 changes reported so far are procedural (Nice classification, e-filing, Registry practice) plus penalty changes under the Jan Vishwas amendments. Check the official texts on ipindia.gov.in before relying on them.
@@ -112,10 +112,10 @@ There are no other product tiers.
 
 **Possible arguments, not settled outcomes:**
 - A seller who sells a fork as "TOKEN ZOMBIE" or claims to have created it may be liable for passing off, false endorsement or unfair competition.
-- Removing the original notice may breach the MIT condition, so the copyright licence would not cover that copy.
+- Removing the required notices may breach the Apache 2.0 conditions, so the copyright licence would not cover that copy.
 - Whether such claims would succeed depends on the facts and the country: evidence of goodwill, of confusion and of where the product is sold.
 
-**Not possible under MIT:**
+**Not possible under Apache 2.0:**
 - forcing every fork to rename
 - forcing a creator credit in a fork's marketing
 - charging royalties

@@ -16,4 +16,4 @@ Replaces the earlier repo-only version. Sources: `internal/COMPETITIVE-INTELLIGE
 | P3 | Real adapters beyond Claude | ccusage ~20 agents | PART: Codex usage done; others not |
 | REJECT | Nine-tab UI, RTK clone, full Claude-Mem replacement, auto agent spawning, early vector memory, lossy compression, blocking tools | Owner decisions | — |
 
-TZ advantages confirmed: subagent ROI flags (no competitor page states them), MEASURED/EST labelling on every number, MIT licence with no telemetry, fail-open lossless trimming with `tz recall`, compaction-survival check.
+TZ advantages confirmed: subagent ROI flags (no competitor page states them), MEASURED/EST labelling on every number, Apache-2.0 licence with no telemetry, fail-open lossless trimming with `tz recall`, compaction-survival check.
