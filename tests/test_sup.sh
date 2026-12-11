@@ -65,6 +65,13 @@ ok "route says cannot switch" '[[ $(tz route x) == *"cannot change"* ]]'
 # adapters
 o=$(tz adapters); ok "8 agents listed, honest" '[ $(echo "$o" | grep -cE "^(claude|codex|cursor|windsurf|gemini|cline|roo|antigravity) ") = 8 ] && [[ $o == *"only claude is REAL"* ]]'
 tz adapters --rules cursor --out "$T/r.md" >/dev/null; ok "rules file generated from SKILL.md" '[ -s "$T/r.md" ] && ! grep -q "^name:" "$T/r.md"'
+for host in codex cursor gemini; do
+  tz adapters --rules "$host" --out "$T/$host.md" >/dev/null
+  ok "$host rules exclude Claude-only paths and commands" "! grep -qE 'CLAUDE_PLUGIN_ROOT|~/\\.claude/|/(token-zombie:)?compact' \"$T/$host.md\""
+  ok "$host rules preserve sections 1-5" "for n in 1 2 3 4 5; do grep -q \"^## \\$n\\.\" \"$T/$host.md\" || exit 1; done"
+done
+ok "Claude skill source retains its native paths and commands" 'grep -q "CLAUDE_PLUGIN_ROOT" "$Z/skills/token-zombie/SKILL.md" && grep -q "/token-zombie:compact" "$Z/skills/token-zombie/SKILL.md"'
+
 ok "unknown agent rejected" '! tz adapters --rules nope >/dev/null 2>&1'
 # registry
 mkdir -p "$T/repo"; printf 'MIT License\nPermission is hereby granted, free of charge' >"$T/repo/LICENSE"; echo '{"dependencies":{"a":"^1.0.0","b":"2.0.0"}}' >"$T/repo/package.json"
