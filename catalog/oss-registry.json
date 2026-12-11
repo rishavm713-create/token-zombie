@@ -57,7 +57,7 @@
       "licence": "Apache-2.0/MIT",
       "third_party": "third_party/graphify",
       "group": "graph",
-      "note": "Graphify/gortex/tokensave/ripwire allow-listed; telemetry forced off"
+      "note": "Graphify/tokensave/ripwire allow-listed; Gortex disabled pending licence and README-rights review; telemetry forced off"
     },
     {
       "name": "mem",
