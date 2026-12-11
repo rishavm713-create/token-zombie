@@ -9,7 +9,7 @@
 - `upstream_latest_head_sha` is resolved for all 63 directory records (61 unique upstream URLs; two duplicate upstream URLs share their observed head). The ccusage URL was updated to the canonical `ccusage/ccusage` repository after its transfer.
 - Eight historical upstream commit pins remain recorded in local provenance. Do not replace them with current branch HEADs.
 
-The source map contains 43 core project records and 45 local path references. The manifest counts 1,609 `third_party/` files in total: 1,607 files inside the 63 directories plus the two root manifest/schema files. All 43 core Credits projects now have a matching `third_party/` directory record. Four of the 43 core rows inherit a historical commit from a directory-level provenance record; this does not mean all four are direct copied-source rows.
+The source map contains 43 Credits rows and 43 local path references. The manifest counts 1,609 `third_party/` files in total: 1,607 files inside the 63 directories plus the two root manifest/schema files. All 43 Credits projects now have a matching `third_party/` directory record. Four of the 43 core rows inherit a historical commit from a directory-level provenance record; this does not mean all four are direct copied-source rows.
 
 ## Direct source comparison completed
 
@@ -23,7 +23,7 @@ The source map contains 43 core project records and 45 local path references. Th
 
 ## Source relationship inventory
 
-The 43 core rows in `docs/CREDITS.md` mix several different relationships:
+The 43 Credits rows in `docs/CREDITS.md` mix several different relationships:
 - **Verbatim copy:** exact upstream code retained; requires an immutable source commit and licence notice.
 - **Adapted/ported:** source structure or implementation adapted; requires source file path, source revision, licence, and material-change record.
 - **Behaviour rebuilt / idea-only:** no source code copied; record this explicitly and do not imply code provenance.
@@ -94,26 +94,24 @@ These checks narrow the six shared-path collisions. They compare the local imple
 
 ## Shared local-path attribution candidates
 
-A follow-up structural check found **45 project-to-path references across 39 distinct local paths**. Six local paths are referenced by more than one Credits row:
+The initial structural check found 45 project-to-path references across 39 distinct local paths. Function-level review narrowed two false collisions (the ECC-to-`bin/tzbudget.py` path and the Matt Pocock-to-`skills/tz-craft` directory path). The reconciled map now contains **43 project-to-path references across 39 distinct local paths**. Four local paths remain referenced by more than one Credits row:
 
 | Local path | Credited project rows |
 |---|---|
-| `bin/tzbudget.py` | `affaan-m/ECC`, `ruvnet/ruflo` |
 | `bin/tzusage.py` | `ccusage/ccusage`, `sirmalloc/ccstatusline` |
 | `bin/tzscrub.py` | `harbor-framework/harbor`, `morluto/rea` |
 | `bin/tzcrush.py` | `headroomlabs-ai/headroom`, `rtk-ai/rtk` |
-| `skills/tz-craft` | `mattpocock/skills`, `obra/superpowers` |
 | `bin/tzfit.py` | `parcadei/Continuous-Claude-v3`, `thedotmack/claude-mem` |
 
-These may be valid multi-source relationships: one project may inform one function or behaviour while another informs a different function in the same file. They are **not** proof that both upstream projects contributed copied source to the entire local file. The current Credits wording and map do not consistently identify the exact function boundary for all six cases.
+These may be valid multi-source relationships: one project may inform one function or behaviour while another informs a different function in the same file. They are **not** proof that both upstream projects contributed copied source to the entire local file. The remaining four collisions are now scoped to the exact functions or behaviours in the preceding review notes; historical source revisions are still unresolved.
 
-The source-map validator now checks that the six shared-path candidates are declared and stay synchronized with the path references. It still cannot establish which functions came from which upstream project. The remaining source audit must split these rows at function level or explicitly mark a project as behaviour-only / idea-only where no implementation source was adapted.
+The source-map validator now checks that the four remaining shared-path candidates are declared and stay synchronized with the path references. It still cannot establish which functions came from which upstream project. The remaining source audit must split these rows at function level or explicitly mark a project as behaviour-only / idea-only where no implementation source was adapted.
 
 The count convention is:
-- 43 core project rows;
-- 45 project-to-path references;
+- 43 Credits rows;
+- 43 project-to-path references;
 - 39 distinct local path strings;
-- 6 shared-path candidates requiring function-level attribution;
+- 4 remaining shared-path candidates;
 - 1 exact source comparison currently verified.
 
 ## Conclusion
