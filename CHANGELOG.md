@@ -1,4 +1,13 @@
 # Changelog
+## v2.7.0 (2026-12-11)
+- Optional tools are all OFF by default.
+- Safety guard also checks Gemini `run_shell_command` and Cursor `Shell` commands, joins list commands, and blocks commands that are not text (issue #73). Live Gemini and Cursor behaviour is untested.
+- `tz trim`: pipe any output in, get the trimmed text and a `tz recall` id out. New OpenCode rules adapter (rules only). Codex adapter reads the model from `session_meta`.
+- Cursor rules carry `alwaysApply` front matter; Claude-only lines are left out of other hosts' rules.
+- Generated upstream manifest for the 63 bundled third-party folders, with a test that fails when it is out of date.
+- New tests: keyword-gate performance check, trim and recall on a fixture, Windows-style paths, the safety hook (now part of the full suite). Compatibility report template and issue form. Usage-label docs.
+- README rewritten with quick start, offline benchmark and its limits, compatibility, limitations, troubleshooting and credits. Licence is Apache 2.0.
+- Full suite on this release: 4,197 passed, 0 failed, 5 skipped (optional tools not installed).
 ## v2.6.0 (2026-12-11)
 - TOKENS SAVED is one total from every source (measured cuts + labelled estimates: repeat saving on later replies, Token Economizer left-out tools, saved scripts, ctx, sym, maps, Headroom proxy if used); `usage.json` keeps the split.
 - Usage scan reads only changed chats (cached per log): 0.55 s -> 0.05 s, same numbers.
