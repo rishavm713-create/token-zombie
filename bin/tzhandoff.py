@@ -2,7 +2,7 @@
 # Token-zombie task continuity: `handoff` writes a verified state file, `resume` checks it against reality.
 # Files in <project>/handoffs/: YYYY-MM-DD-tz.md (DAILY note, <=30 lines, read by tz-start.py),
 # tasks/<slug>.json (active task state, evidence = paths), project facts in handoffs/memory/ via tzremember (old MASTER.md still read). resume never writes to the work tree.
-import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)import hashlib, json, os, subprocess, sys, time
+import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import hashlib, json, os, subprocess, sys, time
 
 MEM_TAIL = 10
@@ -76,7 +76,8 @@ def newest_task(cwd):
     return max(fs, key=os.path.getmtime) if fs else None
 
 
-# tail_lines: copied from planning-with-files scripts/inject-plan.py (MIT, Copyright (c) 2026 Ahmad Adi); see NOTICE.
+# tail_lines: copied verbatim from planning-with-files scripts/inject-plan.py at commit 33994b7ba5cbf4cd6c8c2dd5ef8d5b6c78846793 (MIT, Copyright (c) 2026 Ahmad Adi); see NOTICE.
+# Exact source: https://github.com/OthmanAdi/planning-with-files/blob/33994b7ba5cbf4cd6c8c2dd5ef8d5b6c78846793/scripts/inject-plan.py
 def tail_lines(data, n):
     """`tail -N`: the last N lines; a final partial line counts as one."""
     if not data:
