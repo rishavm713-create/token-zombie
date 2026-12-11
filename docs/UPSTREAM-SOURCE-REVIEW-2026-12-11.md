@@ -6,7 +6,7 @@
 - `upstream_commit` is the historical upstream source revision recorded in a local provenance file. It is not overwritten.
 - `upstream_latest_head_sha` is a snapshot of the upstream repository's default-branch HEAD observed on 2026-12-11. It is a drift-monitor baseline, not proof that TZ copied from that revision.
 - `local_tree_sha` fingerprints TZ's own checked-in directory. It is not an upstream revision.
-- `upstream_latest_head_sha` was resolved for 61 of 62 directory records (60 unique upstream URLs; two duplicate upstream URLs share their observed head). `third_party/ccusage` remains unresolved by the GitHub API lookup and is explicitly marked as such.
+- `upstream_latest_head_sha` is resolved for all 62 directory records (60 unique upstream URLs; two duplicate upstream URLs share their observed head). The ccusage URL was updated to the canonical `ccusage/ccusage` repository after its transfer.
 - Eight historical upstream commit pins remain recorded in local provenance. Do not replace them with current branch HEADs.
 
 ## Direct source comparison completed
