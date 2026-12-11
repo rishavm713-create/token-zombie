@@ -52,6 +52,9 @@ Do not market it as a universal token optimizer, a secure sandbox, a semantic me
 - RTK README: https://github.com/rtk-ai/rtk
 - Headroom README: https://github.com/headroomlabs-ai/headroom
 - Claude-Mem README: https://github.com/thedotmack/claude-mem
+- Context Mode README: https://github.com/mksglu/context-mode
+- LeanCTX README: https://github.com/yvgude/lean-ctx
+- ccusage README: https://github.com/ccusage/ccusage
 - Repomix README: https://github.com/yamadashy/repomix
 
 Competitor feature descriptions above summarize their public project documentation checked on 2026-12-11. Star counts and claimed savings are intentionally excluded from this review; they are not directly comparable evidence.
