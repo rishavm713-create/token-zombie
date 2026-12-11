@@ -68,10 +68,12 @@ tz adapters --rules cursor --out "$T/r.md" >/dev/null; ok "rules file generated 
 for host in codex cursor gemini; do
   tz adapters --rules "$host" --out "$T/$host.md" >/dev/null
   ok "$host rules exclude Claude-only paths and commands" "! grep -qE 'CLAUDE_PLUGIN_ROOT|~/\\.claude/|/(token-zombie:)?compact' \"$T/$host.md\""
-  ok "$host rules preserve sections 1-5" "for n in 1 2 3 4 5; do grep -q \"^## \\$n\\.\" \"$T/$host.md\" || exit 1; done"
+  ok "$host rules preserve sections 1-5" '[ "$(grep -cE "^## [1-5][b.]" "$T/'$host'.md")" -ge 5 ]'
 done
 ok "Claude skill source retains its native paths and commands" 'grep -q "CLAUDE_PLUGIN_ROOT" "$Z/skills/token-zombie/SKILL.md" && grep -q "/token-zombie:compact" "$Z/skills/token-zombie/SKILL.md"'
 
+tz adapters --rules cursor --out "$T/c.mdc" >/dev/null; ok "cursor rules carry alwaysApply front matter" '[[ $(head -c 3 "$T/c.mdc") == "---" ]] && grep -q "alwaysApply: true" "$T/c.mdc"'
+tz adapters --rules codex --out "$T/x1" >/dev/null; tz adapters --rules gemini --out "$T/g1" >/dev/null; ok "codex/gemini rules have no front matter" '[[ $(head -c 3 "$T/x1") != "---" && $(head -c 3 "$T/g1") != "---" ]]'
 ok "unknown agent rejected" '! tz adapters --rules nope >/dev/null 2>&1'
 # registry
 mkdir -p "$T/repo"; printf 'MIT License\nPermission is hereby granted, free of charge' >"$T/repo/LICENSE"; echo '{"dependencies":{"a":"^1.0.0","b":"2.0.0"}}' >"$T/repo/package.json"

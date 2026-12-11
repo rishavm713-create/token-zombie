@@ -12,4 +12,9 @@ def capabilities():
 
 
 def generate_rules():
-    return rules_text(NAME) if RULES_FILE else ''
+    if not RULES_FILE:
+        return ''
+    # Cursor only loads a rule automatically when it carries alwaysApply (or
+    # description/globs) front matter; without it the file is @-mention only.
+    return ('---\ndescription: TOKEN ZOMBIE token-saving rules\nalwaysApply: true\n---\n' +
+            rules_text(NAME))
