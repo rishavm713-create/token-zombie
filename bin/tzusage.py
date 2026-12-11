@@ -338,6 +338,26 @@ def est_kinds(since):
     return out
 
 
+def headroom(since, home=None):
+    """Tokens Headroom's proxy says it saved (its own ledger ~/.headroom/savings_events.jsonl, v2: ts, saved, source). 0 if the proxy was never used.
+    Counted as Headroom reports it [its own figure, not re-measured here]."""
+    import datetime
+    p = os.path.join(home or os.path.expanduser('~'), '.headroom', 'savings_events.jsonl')
+    tot = 0
+    try:
+        for line in open(p, encoding='utf-8', errors='ignore'):
+            try:
+                e = json.loads(line)
+                t = datetime.datetime.fromisoformat(str(e['ts']).replace('Z', '+00:00')).timestamp()
+                if t >= since and isinstance(e.get('saved'), (int, float)) and e.get('saved') > 0:
+                    tot += int(e['saved'])
+            except (ValueError, KeyError, TypeError, AttributeError):
+                continue
+    except OSError:
+        pass
+    return tot
+
+
 def record(root=None, now=None, hours=24, out=None):
     """MEASURED tokens used in the last `hours` across every chat log: real input/output/cache_read/cache_write per reply
     (message.usage), deduped per reply id. Writes ~/.claude/token-zombie/usage.json for the panel; returns the dict."""
@@ -358,7 +378,7 @@ def record(root=None, now=None, hours=24, out=None):
             r[k] += t[k2]
         pd = os.path.basename(os.path.dirname(p))
         per[pd] = per.get(pd, 0) + t['turns']
-    parts = {'repeat': carry(root, since), 'economizer': economizer(per), **est_kinds(since)}
+    parts = {'repeat': carry(root, since), 'economizer': economizer(per), 'headroom': headroom(since), **est_kinds(since)}
     r['parts'] = parts  # every source of saving [EST], one total: panel adds r['carry']
     r['carry'] = sum(parts.values())
     out = out or os.path.expanduser('~/.claude/token-zombie/usage.json')

@@ -26,4 +26,9 @@ print('captions' in ns['own_words']({'prompt':'fix <pasted_content id="1">captio
 P
 )
 [ "$r" = "False True" ]; ok pasted-text-ignored-by-packs $?
+mkdir -p "$T/h/.headroom"; NOW=$(python3 -c "import datetime;print(datetime.datetime.now(datetime.timezone.utc).isoformat())")
+printf '{"v":2,"ts":"%s","saved":3296}\nnot json\n{"v":2,"ts":"2020-01-01T00:00:00+00:00","saved":999}\n{"v":2,"ts":"%s","saved":"x"}\n' "$NOW" "$NOW" > "$T/h/.headroom/savings_events.jsonl"
+r=$(PYTHONPATH="$D/bin" python3 -c "
+import tzusage,time;print(tzusage.headroom(time.time()-86400, home='$T/h'), tzusage.headroom(0, home='$T/none'))")
+[ "$r" = "3296 0" ]; ok headroom-reader-window-and-bad-lines $?
 rm -rf "$T"; echo "savedparts: pass $pass fail $fail"; [ $fail = 0 ]
