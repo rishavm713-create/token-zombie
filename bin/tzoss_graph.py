@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""tzoss_graph: optional, OFF-by-default adapter for open-source code-graph CLIs (Graphify Apache-2.0, gortex Apache-2.0,
-tokensave MIT, ripwire Apache-2.0). Runs only when you call it; adds no MCP tools, hooks, daemon or model-visible text.
+"""tzoss_graph: optional, OFF-by-default adapter for Graphify (Apache-2.0), Tokensave (MIT) and Ripwire (Apache-2.0).
+Gortex is deliberately disabled until its upstream licence and the copied README's redistribution rights are verified.
+Runs only when you call it; adds no MCP tools, hooks, daemon or model-visible text.
 Does not replace `tz graph` (bin/tzgraph.py); it sits beside it.
   tzoss_graph.py status                  which tools are installed (+ version), nothing is run on a repo
   tzoss_graph.py run TOOL ARGS...        run an allow-listed subcommand with telemetry forced off, cwd = repo
@@ -14,13 +15,12 @@ import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op else
 import os, subprocess, sys
 
 HOME = os.environ.get('TZ_OSS_HOME') or os.path.join(os.path.expanduser('~'), '.local', 'share', 'tz-oss')
-EXE = {'ripwire': 'bin/ripwire', 'tokensave': 'bin/tokensave', 'gortex': 'bin/gortex', 'graphify': 'graphify-venv/bin/graphify'}
-VER = {'ripwire': '--version', 'tokensave': '--version', 'gortex': 'version', 'graphify': '--help'}
+EXE = {'ripwire': 'bin/ripwire', 'tokensave': 'bin/tokensave', 'graphify': 'graphify-venv/bin/graphify'}
+VER = {'ripwire': '--version', 'tokensave': '--version', 'graphify': '--help'}
 # first-argument allow-lists: read-only / local-only subcommands
 ALLOW = {
     'ripwire': None,  # pure local CLI, no network, no writes; every flag is fine
     'tokensave': {'init', 'sync', 'status', 'tool', 'grep', 'verify', 'current-counter'},
-    'gortex': {'status', 'query', 'analyze', 'context', 'repos', 'audit', 'clones', 'flow', 'call'},
     'graphify': {'update', 'query', 'path', 'explain', 'section', 'def', 'callers', 'callees', 'chain', 'importers',
                  'tests', 'outline', 'god-nodes', 'cycles', 'affected'},
 }
