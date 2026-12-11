@@ -11,6 +11,7 @@ TOKEN ZOMBIE saves tokens, tightens coding output and speeds up your chats. The 
 | Tokens | `tz web fetch URL --q "question"` | Web page in, only the passages that answer the question out; full text saved, `tz recall` gets it back |
 | Tokens | `tz graph q WORDS` | Project map built once, refreshed for changed files only (no LLM) |
 | Tokens | `tz tasks` | Context growth per task |
+| Tokens | `tz verbosity apply` | Learns how long replies should be from your own logs (median reply length, how often you cut a reply off) and adds one word-cap line at session start; `tz verbosity off` removes it [MEASURED] |
 | Tokens | `tz ctxmap` | Where this chat's context goes (your messages, replies, thinking, tool results by tool) and old heavy results still re-sent on every message [EST] |
 | Tokens | `tz block save NAME FILE` / `tz block run NAME` | Keep a script the agent wrote and re-run it by name (a few tokens instead of re-writing it); only blocks saved on this machine and unchanged will run |
 | Quality | `tz verify` with `blocks` | Check each small part of a change first, then the whole (idea from 100x) |

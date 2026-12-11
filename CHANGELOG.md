@@ -4,6 +4,7 @@
 - Usage scan reads only changed chats (cached per log): 0.55 s -> 0.05 s, same numbers.
 - `tz ctxmap` (where a chat's context goes), `tz block` (save and re-run scripts; refuses symlinks and untrusted or changed blocks), `tz verify` blocks (check each part first).
 - State cleanup: old per-session files pruned daily at SessionEnd; `tz oss off` deletes that tool's install; markitdown and repomix off by default; test runner removes its temp dirs.
+- `tz verbosity`: learns the reply length you want from your own logs and adds one word-cap line at session start (off with `tz verbosity off`).
 - Skill packs match only the user's own words (pasted text is ignored).
 - `tz slop`: log what had to be undone or fixed (learnings.md) with a weekly count; keep tasks that could not be finished (IMPOSSIBLE.md) to retry on a new model.
 - `tz note recall` also searches both logs, and `tz findway ask` points to the not-done list.

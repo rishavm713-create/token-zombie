@@ -37,7 +37,13 @@ def lean():
         on = [k for k, v in (json.load(open(os.path.join(home, 'settings.json'), encoding='utf-8')).get('enabledPlugins') or {}).items() if v]
     except Exception:
         on = []
-    return '' if any(k.split('@')[0] in ('caveman', 'ponytail') for k in on) else LEAN
+    if any(k.split('@')[0] in ('caveman', 'ponytail') for k in on):
+        return ''
+    try:  # reply-length line learned from the owner's own logs (tz verbosity apply); empty when not applied
+        import tzverbosity
+        return LEAN + tzverbosity.line()
+    except Exception:
+        return LEAN
 
 
 def head(path, n, stop_at_rule):
