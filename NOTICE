@@ -103,7 +103,7 @@ ponytail (https://github.com/DietrichGebert/ponytail), MIT. Copyright (c) 2026 D
 OpenSpec (https://github.com/Fission-AI/OpenSpec), MIT. Copyright (c) 2025 FISSION AI INC. Used in: bin/tzspec.py (adapted from src/core parsers, specs-apply, validation and schemas/spec-driven; ported to Python and cut down). Licence: third_party/openspec/LICENSE
 CLI-Anything (https://github.com/HKUDS/CLI-Anything), Apache License 2.0. Copyright 2026 HKUDS CLI-Anything Team. Used in: bin/tzclihelp.py (adapted from cli-anything-plugin/skill_generator.py; modified, changes listed in the file header). Upstream has no NOTICE file. Licence: third_party/cli-anything/LICENSE
 compound-engineering-plugin (https://github.com/EveryInc/compound-engineering-plugin), MIT. Copyright (c) 2025 Every. Used in: bin/tzcompound.py (adapted from ce-compound and ce-code-review scripts). Licence: third_party/compound-engineering/LICENSE
-fast-anything (https://github.com/EL4CTEO/fast-anything), MIT. Copyright (c) 2026 EL4CTEO. Used in: bin/tzfast.py (adapted). Licence: third_party/fast-anything/LICENSE
+fast-anything (https://github.com/EL4CTEO/fast-anything), dual-licensed MIT OR Apache-2.0; TZ retains the MIT licence copy in third_party/fast-anything/LICENSE. Copyright (c) 2026 EL4CTEO. Used in: bin/tzfast.py (adapted). Licence: third_party/fast-anything/LICENSE
 planning-with-files (see above), MIT. Copyright (c) 2026 Ahmad Adi. Also used in: bin/tzplanfiles.py (adapted from the upstream scripts and templates, ported to Python) and third_party/planning-with-files/phase-counts-cases.json (parity cases). Licence: third_party/planning-with-files/LICENSE
 SWE-bench (https://github.com/SWE-bench/SWE-bench), MIT. Used in: bin/tzswebench.py (test-log parsers and FAIL_TO_PASS/PASS_TO_PASS grading adapted from the upstream harness; no Docker, no dataset). Licence: third_party/swe-bench/LICENSE
 
@@ -164,10 +164,10 @@ Used in: bin/tzclaim.py (adapted from verification-before-completion), skills/tz
 langfuse (https://github.com/langfuse/langfuse), MIT licence for the parts outside ee/, Copyright (c) 2023-2026 ClickHouse, Inc.
 Used in: bin/tztrace.py (trace model and cost details, changed). Nothing from ee/ directories.
 
-harbor (https://github.com/laude-institute/harbor), Apache License 2.0
+harbor (https://github.com/harbor-framework/harbor), Apache License 2.0
 Used in: bin/tzscrub.py (adapted from harbor redaction.py, changed).
 
-terminal-bench (https://github.com/laude-institute/terminal-bench), Apache License 2.0
+terminal-bench (https://github.com/harbor-framework/terminal-bench-1), Apache License 2.0
 Used in: bin/tztbench.py (task parsing, resolve rule and pass@k, ported to Python stdlib and changed).
 
 REA (https://github.com/morluto/rea), MIT licence, Copyright (c) 2026 morluto
