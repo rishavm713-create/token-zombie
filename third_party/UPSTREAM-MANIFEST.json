@@ -1,0 +1,614 @@
+{
+ "directories": 63,
+ "entries": [
+  {
+   "content_sha256": "f471951397bca850398ea11cb37d6827a7e8be0a415031effc6a0fc7c2a46cad",
+   "file_count": 1,
+   "licence_files": [],
+   "path": "third_party/agent-skills",
+   "provenance_files": [
+    "third_party/agent-skills/PROVENANCE.txt"
+   ]
+  },
+  {
+   "content_sha256": "a571f8fcffffdddcbfa603b2adc71deaeaa7b0945ffd7904f394da4645e037b6",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/ai-maestro/LICENSE"
+   ],
+   "path": "third_party/ai-maestro",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "bffacab6d72feb0c8e51a81634326526a632c65101f771c87c2e73dbfa3dff43",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/aider/LICENSE"
+   ],
+   "path": "third_party/aider",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "621595594ec2ee645ffdc4a3818615e338d39664fde11ed55e2e5dc18d671af2",
+   "file_count": 1,
+   "licence_files": [],
+   "path": "third_party/anthropic-skills",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "bb34cf8d99b8fbb56368e92a83c482914de048e10a706e118cb9a5646db026b8",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/askills/LICENSE"
+   ],
+   "path": "third_party/askills",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "2005816bc99d4478ccd18ee9712e59a9241fad2e0b14223fcfd444e3e14b555e",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/ast-grep/LICENSE"
+   ],
+   "path": "third_party/ast-grep",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "00fa1bbfbec21befc53177a74706bba0d6589221f7b5a27df8efbc4a2b402004",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/beads/LICENSE"
+   ],
+   "path": "third_party/beads",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "541f3b347f97cdf23390ff033d306ee4286e78b76da01f123100f37566aa2656",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/bughunter/LICENSE"
+   ],
+   "path": "third_party/bughunter",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "9cf8b2feeaf87efa4745ca4af46234e541ff7c389573bacf715d545bdd393194",
+   "file_count": 7,
+   "licence_files": [
+    "third_party/cache-tax/LICENSE"
+   ],
+   "path": "third_party/cache-tax",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "be7fb63a03ca7c9867f72e9db2bfe1f49885419564eb796e882b96f0b9284321",
+   "file_count": 232,
+   "licence_files": [
+    "third_party/caveman/LICENSE",
+    "third_party/caveman/LICENSE-MIT",
+    "third_party/caveman/NOTICE",
+    "third_party/caveman/shrink/LICENSE",
+    "third_party/caveman/shrink/LICENSE.launcher",
+    "third_party/caveman/shrink/NOTICE",
+    "third_party/caveman/src/mcp-servers/caveman-shrink/LICENSE",
+    "third_party/caveman/src/mcp-servers/caveman-shrink/NOTICE"
+   ],
+   "path": "third_party/caveman",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "5495b6116e3202cac5f8e113a06250476851789a063b35067938295cbb7c01f2",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/cc-safety-net/LICENSE"
+   ],
+   "path": "third_party/cc-safety-net",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "4a0d3b1f2206e56f3e927650fe72b0b3637a2c2600026a77504f6376998a4171",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/ccstatusline/LICENSE"
+   ],
+   "path": "third_party/ccstatusline",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "7a130dc87d4141da9a6d59273a148ac5e4e7ced1d98d37cf37a82723ebc814f7",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/ccusage/LICENSE"
+   ],
+   "path": "third_party/ccusage",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "09fb252e376527d0decdffbe59668567a55e4cd1ff3915fba8ef2fbb7774965a",
+   "file_count": 5,
+   "licence_files": [
+    "third_party/claude-hud/LICENSE"
+   ],
+   "path": "third_party/claude-hud",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "6b6fc2b35f00ade6b7c94fc5ae2743c3b3e49119e76b13254fd31fdbb0b2a925",
+   "file_count": 4,
+   "licence_files": [
+    "third_party/claude-mem/LICENSE",
+    "third_party/claude-mem/NOTICE"
+   ],
+   "path": "third_party/claude-mem",
+   "provenance_files": [
+    "third_party/claude-mem/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "f8798becbfa71be2ade38411e8bb731ac0cb15fdcbd36ee3770c365b4f2e0171",
+   "file_count": 1,
+   "licence_files": [],
+   "path": "third_party/claude-squad",
+   "provenance_files": [
+    "third_party/claude-squad/PROVENANCE.txt"
+   ]
+  },
+  {
+   "content_sha256": "2b864453d24a8ad555619f9f1ffe3de6e07db389c56b9cd5f2a9bb760340369b",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/claw-code/LICENSE"
+   ],
+   "path": "third_party/claw-code",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "93aea0c507017d1b89d4f1cef34fcbe517b1209cb2a4b686d45ae18603fa5f5b",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/cli-anything/LICENSE"
+   ],
+   "path": "third_party/cli-anything",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "a2ad4383abc0f088ac4edcb841db31b92aa2a99a17a0b0df363fc920232d1b6d",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/compound-engineering/LICENSE"
+   ],
+   "path": "third_party/compound-engineering",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "a2fcde528a393026943b540792b4d1b1c809f638e4f24c9740dc60aef8f096da",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/context-mode/LICENSE",
+    "third_party/context-mode/NOTICE"
+   ],
+   "path": "third_party/context-mode",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "7ae88a3c5330a3be37489f2a05654339128fec0ef2d316ada527d7deca694684",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/context7/LICENSE"
+   ],
+   "path": "third_party/context7",
+   "provenance_files": [
+    "third_party/context7/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "5ed0c0a01b1b2f834580e760f3e80cb7976e0ca4f3ef27d80c9671f15b5e7ec4",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/continuous-claude/LICENSE",
+    "third_party/continuous-claude/NOTICE"
+   ],
+   "path": "third_party/continuous-claude",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "d2a1fb128512d303a980f42bf6f2ffe29e7e172cee85a2b4f90d68716d656839",
+   "file_count": 4,
+   "licence_files": [
+    "third_party/ecc/LICENSE"
+   ],
+   "path": "third_party/ecc",
+   "provenance_files": [
+    "third_party/ecc/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "adda835c4ed6116c0d544a89023bb7f5ca95e3e5dd5f63bf36bd1cdb90443339",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/elephant-goldfish-model/LICENSE"
+   ],
+   "path": "third_party/elephant-goldfish-model",
+   "provenance_files": [
+    "third_party/elephant-goldfish-model/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "b32e3dae421c5d4888dc8f1fe3bf8a45f4a73ab619d901b75a2a9e8407915b4f",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/everything-claude-code/LICENSE"
+   ],
+   "path": "third_party/everything-claude-code",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "2650042bc984b0b39f01db434981821bd0a82eb3c925a8310ada88475a38d28e",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/fast-anything/LICENSE"
+   ],
+   "path": "third_party/fast-anything",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "2387c6bf2534687b4d14e85521500d63c55d7cba0200c636416de210b0bac346",
+   "file_count": 5,
+   "licence_files": [
+    "third_party/gortex/LICENSE.md",
+    "third_party/gortex/NOTICE"
+   ],
+   "path": "third_party/gortex",
+   "provenance_files": [
+    "third_party/gortex/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "5d6740e4c330f493331444294d34b2d73869a3f070f5a04416766ccbe5f3bd19",
+   "file_count": 5,
+   "licence_files": [
+    "third_party/graphify/LICENSE",
+    "third_party/graphify/LICENSE-MIT",
+    "third_party/graphify/NOTICE"
+   ],
+   "path": "third_party/graphify",
+   "provenance_files": [
+    "third_party/graphify/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "a09110a6c91924ac0404c2e2731a27f3466eff9e38c68800e3806bbd5054c26e",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/harbor/LICENSE",
+    "third_party/harbor/NOTICE"
+   ],
+   "path": "third_party/harbor",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "95bcf27e55328fc8c34750fb5793b9a96fd2462d87eaba820a16fb490aba1877",
+   "file_count": 3,
+   "licence_files": [
+    "third_party/harness2/LICENSE"
+   ],
+   "path": "third_party/harness2",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "50975a1d48e4d8c2adbf6c6a258154d2580dc746765aaa534d8aa4a798620f8f",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/harper/LICENSE"
+   ],
+   "path": "third_party/harper",
+   "provenance_files": [
+    "third_party/harper/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "83f96114f663bff763555b141a5423999a6641bfb4dfd8bcc78c78945cd0b0f1",
+   "file_count": 5,
+   "licence_files": [
+    "third_party/headroom/LICENSE",
+    "third_party/headroom/NOTICE"
+   ],
+   "path": "third_party/headroom",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "a58f58337e956efc072711515bf69f25f175b547ca439a163ed739960aac5895",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/humanlayer/LICENSE"
+   ],
+   "path": "third_party/humanlayer",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "dd58b1829a35ce8f52f86397691ed65fc728fbef0334151a1930880d58ba3af4",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/karpathy/LICENSE"
+   ],
+   "path": "third_party/karpathy",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "65aab19b66e2c45b5768fb974daec9cd63d7a7ac0c6970c398efc7fe93173e51",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/langfuse/LICENSE"
+   ],
+   "path": "third_party/langfuse",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "5a1468683c9861110b2ce9ac0bc1ffb871b619d401db74b195f68f4df707f3c8",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/lean-ctx/LICENSE",
+    "third_party/lean-ctx/NOTICE"
+   ],
+   "path": "third_party/lean-ctx",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "065d53754e117a73cd1103d17098f6b8e891071b6dd13f860ef5e9817d13a3be",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/liteparse/LICENSE"
+   ],
+   "path": "third_party/liteparse",
+   "provenance_files": [
+    "third_party/liteparse/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "92f87ce67dc2fd7cbd7fb92fa75ea64a831cf9085faf5134e015d646afb3f258",
+   "file_count": 4,
+   "licence_files": [
+    "third_party/llama.cpp/LICENSE"
+   ],
+   "path": "third_party/llama.cpp",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "0ff9b100c0c781a2e814627e7cdb6d704c3bec873f9290d20daac346ccbdf8eb",
+   "file_count": 65,
+   "licence_files": [
+    "third_party/llmlingua/LICENSE"
+   ],
+   "path": "third_party/llmlingua",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "82c86740cd6d72cbe288b1363d6d6e5451444768efbcbbb2d70aaecc4c83c88c",
+   "file_count": 177,
+   "licence_files": [
+    "third_party/markitdown/LICENSE",
+    "third_party/markitdown/packages/markitdown-ocr/LICENSE"
+   ],
+   "path": "third_party/markitdown",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "e6c9d2aa2f2109a806b9c86991a89bcbd6e755552747fc52df49c1118eb81002",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/mattpocock-skills/LICENSE"
+   ],
+   "path": "third_party/mattpocock-skills",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "bd5b7b8de6b30319c20882fc90f8ec518eea525518f393a038cc38f366076b7a",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/memsearch/LICENSE"
+   ],
+   "path": "third_party/memsearch",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "9c14f39a0fdf166820402cd89ca157e627142cae225e35ea6fa595173033c427",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/mini-swe-agent/LICENSE"
+   ],
+   "path": "third_party/mini-swe-agent",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "c8e8ce948f9425483f617942e0257533966f2bc8e2e28f6aa46d18ac9310c66c",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/oh-my-claudecode/LICENSE"
+   ],
+   "path": "third_party/oh-my-claudecode",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "4390952dc772a1436596b6f54430ba31225ffd66eb3e24f45b675018de1062ad",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/openhands/LICENSE"
+   ],
+   "path": "third_party/openhands",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "7eccd727a2229bf6e60dadce8411866c4e6b0df107beda6a0f0d98a4776aa0e9",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/openspec/LICENSE"
+   ],
+   "path": "third_party/openspec",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "bd13a7b2a40149769c78094545c618bb451ab7c88d8421c78385bc02ffc52826",
+   "file_count": 11,
+   "licence_files": [
+    "third_party/planning-with-files/LICENSE"
+   ],
+   "path": "third_party/planning-with-files",
+   "provenance_files": [
+    "third_party/planning-with-files/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "a579aa72b347fe2b9049290c9fe2f8e78713dd64249e5c817ed6c9fb9718c863",
+   "file_count": 107,
+   "licence_files": [
+    "third_party/ponytail/LICENSE"
+   ],
+   "path": "third_party/ponytail",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "388833fc2c90f5409068f22d682af602a44e129a97e61fd816f4109cd2c58ba1",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/rea/LICENSE",
+    "third_party/rea/NOTICE"
+   ],
+   "path": "third_party/rea",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "24427ceb49b9b9865223f0c5f9c1d64650d76b04c17cee87820651a9a5bf3a3c",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/repomap/LICENSE"
+   ],
+   "path": "third_party/repomap",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "599d4cb91554c97b0c2bbd381658c31850689b9f7f53562402e51b6074bdf005",
+   "file_count": 612,
+   "licence_files": [
+    "third_party/repomix/LICENSE"
+   ],
+   "path": "third_party/repomix",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "3c975f13b9915a9bcca30198983acd3fd8e9e184c27184f1f8910d15e01632f0",
+   "file_count": 4,
+   "licence_files": [
+    "third_party/ripwire/LICENSE"
+   ],
+   "path": "third_party/ripwire",
+   "provenance_files": [
+    "third_party/ripwire/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "1c5d4ab0d5ab0a7b93457f19eb18189d47f961b20845f3e1e8057ad624db9750",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/rtk/LICENSE"
+   ],
+   "path": "third_party/rtk",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "c867b341c1037602cc2343be9db44f62d13d11da316d16e0d65182d62384d86d",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/ruflo/LICENSE"
+   ],
+   "path": "third_party/ruflo",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "71eb0472e9b1e3073ad654b37dfcfe7a9a20468bfa36e31d35a5bf20b486c201",
+   "file_count": 21,
+   "licence_files": [
+    "third_party/security-audit-skill/LICENSE"
+   ],
+   "path": "third_party/security-audit-skill",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "e02c67260b3c652692996c9cce5e29a2ebec0019fe00735926a0d61d6b54a156",
+   "file_count": 3,
+   "licence_files": [
+    "third_party/serena/LICENSE",
+    "third_party/serena/NOTICE"
+   ],
+   "path": "third_party/serena",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "4d577a73be0a2d8d752a1b5ff46dd8bd218f7000cfa6c4352572c8176ee941fd",
+   "file_count": 215,
+   "licence_files": [
+    "third_party/single-agent-loop-kit/LICENSE"
+   ],
+   "path": "third_party/single-agent-loop-kit",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "cc68c97f8bd175e1f28d87c7795425d5e5b3b60eea4f61490236d9fe959d3810",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/superpowers/LICENSE"
+   ],
+   "path": "third_party/superpowers",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "1ed8be85ed14cd5b57f50f1bb686659f2a07851195303086dc54e2d58b83e70b",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/swe-bench/LICENSE"
+   ],
+   "path": "third_party/swe-bench",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "f6bc520a60ba8de12c73bf57e681142919b8f8daf505376ae7a54a83b23380a7",
+   "file_count": 1,
+   "licence_files": [
+    "third_party/terminal-bench/LICENSE"
+   ],
+   "path": "third_party/terminal-bench",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "56170fc14202f244cbb7c0a3eb249540b70fb6f4ee1b21a389d81fe5a3c02204",
+   "file_count": 75,
+   "licence_files": [
+    "third_party/tokeneconomizer/LICENSE"
+   ],
+   "path": "third_party/tokeneconomizer",
+   "provenance_files": []
+  },
+  {
+   "content_sha256": "3bbea3e7db792991867efdd705a1991181af49ae3d256c882c9d2ba18c1cf97d",
+   "file_count": 3,
+   "licence_files": [
+    "third_party/tokensave/LICENSE"
+   ],
+   "path": "third_party/tokensave",
+   "provenance_files": [
+    "third_party/tokensave/UPSTREAM.md"
+   ]
+  },
+  {
+   "content_sha256": "c5cae419cdf8938112c4632adb7bd69eaae57df4698d85b92eb1e26ee0d570c5",
+   "file_count": 2,
+   "licence_files": [
+    "third_party/tree-sitter/LICENSE",
+    "third_party/tree-sitter/LICENSE.py-tree-sitter"
+   ],
+   "path": "third_party/tree-sitter",
+   "provenance_files": []
+  }
+ ],
+ "note": "Generated by tools/upstream_manifest.py; facts only, no licence verdicts or guessed upstream commits.",
+ "schema_version": 1
+}
