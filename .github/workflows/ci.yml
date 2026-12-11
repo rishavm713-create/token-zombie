@@ -49,6 +49,8 @@ jobs:
         run: bash tests/test_upstream_manifest.sh
       - name: upstream head baseline integrity
         run: bash tests/test_upstream_drift_manifest.sh
+      - name: upstream source map integrity
+        run: bash tests/test_upstream_source_map.sh
       - name: optional OSS registry default-off check
         run: bash tests/test_oss_registry_defaults.sh
       - run: bash tests/run_all.sh
