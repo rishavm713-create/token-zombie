@@ -47,6 +47,8 @@ jobs:
           python -I -c "import os;print('USERPROFILE follows HOME:', os.environ.get('USERPROFILE'))"
       - name: upstream manifest integrity
         run: bash tests/test_upstream_manifest.sh
+      - name: upstream head baseline integrity
+        run: bash tests/test_upstream_drift_manifest.sh
       - name: optional OSS registry default-off check
         run: bash tests/test_oss_registry_defaults.sh
       - run: bash tests/run_all.sh
