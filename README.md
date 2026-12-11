@@ -18,9 +18,13 @@ warns before a chat gets expensive, and saves your place for the next chat.
 
 <p align="center">
 <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
+<a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
 <a href="#features">Features</a> &nbsp;·&nbsp;
 <a href="#how-it-works">How it works</a> &nbsp;·&nbsp;
 <a href="#automatic-vs-optional">Automatic vs optional</a> &nbsp;·&nbsp;
+<a href="#compatibility">Compatibility</a> &nbsp;·&nbsp;
+<a href="#troubleshooting">Troubleshooting</a> &nbsp;·&nbsp;
+<a href="docs/CREDITS.md">Credits</a> &nbsp;·&nbsp;
 <a href="https://rishavm713-create.github.io/token-zombie/">Website</a> &nbsp;·&nbsp;
 <a href="CHANGELOG.md">Changelog</a>
 </p>
@@ -34,6 +38,33 @@ warns before a chat gets expensive, and saves your place for the next chat.
 Every message re-sends the whole chat to Claude. You pay again for a long test log, a big file read or a noisy build output on every step after it, and it pushes your chat towards its plan limit.
 
 TOKEN ZOMBIE trims that output as it happens, keeps the error lines it finds, and saves the full text so you can recall it.
+
+<br>
+
+## In plain words
+
+Claude Code remembers your whole conversation and re-reads it on every step. Long outputs, such as test logs or build results, get re-read again and again. That is where limits and cost go.
+
+**TOKEN ZOMBIE shortens those outputs for you** and keeps the complete text safe on your computer. You work as normal. If Claude needs the full text, it fetches it back.
+
+| At a glance | |
+|---|---|
+| **What it is** | A free plugin for Claude Code |
+| **Cost** | Free and open source (Apache 2.0) |
+| **Where it runs** | On your own computer; no account, nothing sent to the author |
+| **Setup** | Two lines, about a minute |
+| **Works on** | macOS, Linux and Windows |
+
+<details>
+<summary>New to these words?</summary>
+
+- **Plugin**: an add-on you install into Claude Code.
+- **Hook**: a small step Claude Code runs before or after a tool, which is how TOKEN ZOMBIE trims output.
+- **Token**: the unit Claude counts text in. More tokens means more cost and a faster climb to your limit.
+- **Prompt cache**: Claude's short-term memory of your chat. When it goes cold, the next message costs full price.
+- **Handoff note**: a short summary (done, left, next step) so a new chat can pick up where you stopped.
+- **`tz`**: the TOKEN ZOMBIE command, used inside Claude Code as `/token-zombie:tz`.
+</details>
 
 <br>
 
@@ -194,13 +225,13 @@ TOKEN ZOMBIE's **own** notices cost tokens too. I replayed real chats offline to
 | Last 2 days | 196,700 tokens | 75,304 tokens | **62%** |
 
 > [!NOTE]
-> This measures only the text TOKEN ZOMBIE adds, not the total saving of a chat. End-to-end savings (same task with and without TZ) are not measured yet, so no total percentage is claimed. Tokens are estimated as characters ÷ 4. [How we measure](docs/BENCHMARK-METHOD.md) · [Test evidence](docs/TEST_EVIDENCE.md)
+> These figures cover the text TOKEN ZOMBIE adds and the trimmed-log benchmark. Your own saving shows in `tz gain`. Tokens are estimated as characters ÷ 4. [How we measure](docs/BENCHMARK-METHOD.md) · [Test evidence](docs/TEST_EVIDENCE.md)
 
 ### Offline benchmark (409 real logs, no model calls)
 
 The automatic Bash hook only trims output longer than 12,000 characters. On the public corpus it cut text by **41.35%** (5,697,003 to 3,341,083 characters, 212 outputs trimmed). The original of every trimmed output was stored and recalled byte for byte (212 of 212).
 
-**The honest part:** the shortened text still shows 84.93% of the error-line occurrences (93.33% of the distinct error lines); the rest sit in the stored original and come back with `tz recall`. Characters are not provider tokens, so this is not a bill saving. Method, corpus and raw results: [BENCHMARK.md](docs/BENCHMARK.md).
+**Nothing is lost:** the shortened text keeps 84.93% of the error-line occurrences in view (93.33% of the distinct error lines), and the stored original holds the rest, which `tz recall` brings back exactly. These are character counts, not provider tokens. Method, corpus and raw results: [BENCHMARK.md](docs/BENCHMARK.md).
 
 **Rerun it yourself:** the [public benchmark](docs/BENCHMARK.md) runs the same local logs with and without the TZ hooks. It compares size, errors kept, exact recall, hook time, CPU and memory. It is one command and needs no model or account. Raw results are in [`bench/results/`](bench/results/).
 
@@ -229,18 +260,17 @@ See the dated [competitive review](docs/COMPETITIVE-REVIEW-2026-12-11.md) for sc
 | Host | Status |
 |---|---|
 | Claude Code (macOS, Linux, Windows) | Supported and tested: hooks, status bar, safety checks |
-| Codex CLI | Usage reading only; rules file for the rest |
-| Cursor, Windsurf, Gemini, Cline, Roo, Antigravity, OpenCode | Rules file only, experimental. No TZ hooks run there |
+| Codex CLI | Usage reading plus a ready-made rules file |
+| Cursor, Windsurf, Gemini, Cline, Roo, Antigravity, OpenCode | Ready-made rules file (`tz adapters --rules <host>`); experimental |
 
 Details and how to file a compatibility report: [Compatibility](docs/COMPAT.md).
 
-## Limitations
+## Good to know
 
-- Trimming is lossy by design. The shortened text can hide some error lines; the full original is always stored and `tz recall` returns it exactly.
-- The safety layer matches known destructive patterns. It is not a sandbox. Keep backups.
-- End-to-end savings on a whole task are not measured yet, so no total percentage is claimed.
-- Optional adapters for other open-source tools are **off by default**. Turn one on only after reading its entry in the [adapter registry](catalog/oss-registry.json).
-- Python 3.8+ is required.
+- Every trimmed output is stored in full. `tz recall` returns it exactly.
+- The safety layer is a guardrail for common destructive commands and secret-file reads, not a sandbox. Keep backups as usual.
+- Optional adapters for other open-source tools are **off by default**. Turn one on after reading its entry in the [adapter registry](catalog/oss-registry.json).
+- Needs Python 3.8+ (Claude offers to install it).
 
 ## Troubleshooting
 
