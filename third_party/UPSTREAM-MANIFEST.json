@@ -53,7 +53,7 @@
       "upstream_url": "https://github.com/23blocks-OS/ai-maestro",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -69,7 +69,7 @@
       "upstream_url": "https://github.com/Aider-AI/aider",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -85,7 +85,7 @@
       "upstream_url": "https://github.com/anthropics/skills",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -101,7 +101,7 @@
       "upstream_url": "https://github.com/anthropics/skills",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -117,7 +117,7 @@
       "upstream_url": "https://github.com/ast-grep/ast-grep",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -133,7 +133,7 @@
       "upstream_url": "https://github.com/gastownhall/beads",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -149,7 +149,7 @@
       "upstream_url": "https://github.com/elementalsouls/Claude-BugHunter",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -166,7 +166,7 @@
       "upstream_url": "https://github.com/karanb192/cache-tax",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -202,7 +202,7 @@
       "upstream_url": "https://github.com/JuliusBrussee/caveman",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -218,7 +218,7 @@
       "upstream_url": "https://github.com/kenryu42/cc-safety-net",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -234,7 +234,7 @@
       "upstream_url": "https://github.com/sirmalloc/ccstatusline",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -250,7 +250,7 @@
       "upstream_url": "https://github.com/ryoppippi/ccusage",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -267,7 +267,7 @@
       "upstream_url": "https://github.com/jarrodwatts/claude-hud",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -320,7 +320,7 @@
       "upstream_url": "https://github.com/ultraworkers/claw-code",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -336,7 +336,7 @@
       "upstream_url": "https://github.com/HKUDS/CLI-Anything",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -352,7 +352,7 @@
       "upstream_url": "https://github.com/EveryInc/compound-engineering-plugin",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -403,7 +403,7 @@
       "upstream_url": "https://github.com/parcadei/Continuous-Claude-v3",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -457,7 +457,7 @@
       "upstream_url": "https://github.com/affaan-m/ECC",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -473,7 +473,7 @@
       "upstream_url": "https://github.com/EL4CTEO/fast-anything",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -529,7 +529,7 @@
       "upstream_url": "https://github.com/harbor-framework/harbor",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -546,7 +546,7 @@
       "upstream_url": "https://github.com/google-research/harness2",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -581,7 +581,7 @@
       "upstream_url": "https://github.com/headroomlabs-ai/headroom",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -597,7 +597,7 @@
       "upstream_url": "https://github.com/humanlayer/humanlayer",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -613,7 +613,7 @@
       "upstream_url": "https://github.com/jokim1/karpathy-skills",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -629,7 +629,7 @@
       "upstream_url": "https://github.com/langfuse/langfuse",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -646,7 +646,7 @@
       "upstream_url": "https://github.com/yvgude/lean-ctx",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -681,7 +681,7 @@
       "upstream_url": "https://github.com/ggml-org/llama.cpp",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -701,7 +701,7 @@
       "upstream_url": "https://github.com/microsoft/LLMLingua",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -724,7 +724,7 @@
       "upstream_url": "https://github.com/microsoft/markitdown",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -741,7 +741,7 @@
       "upstream_url": "https://github.com/mattpocock/skills",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -757,7 +757,7 @@
       "upstream_url": "https://github.com/zilliztech/memsearch",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -773,7 +773,7 @@
       "upstream_url": "https://github.com/SWE-agent/mini-swe-agent",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -789,7 +789,7 @@
       "upstream_url": "https://github.com/Yeachan-Heo/oh-my-claudecode",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -805,7 +805,7 @@
       "upstream_url": "https://github.com/OpenHands/software-agent-sdk",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -821,7 +821,7 @@
       "upstream_url": "https://github.com/Fission-AI/OpenSpec",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -858,7 +858,7 @@
       "upstream_url": "https://github.com/DietrichGebert/ponytail",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -875,7 +875,7 @@
       "upstream_url": "https://github.com/morluto/rea",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -891,7 +891,7 @@
       "upstream_url": "https://github.com/SylphxAI/repomap",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -913,7 +913,7 @@
       "upstream_url": "https://github.com/yamadashy/repomix",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -948,7 +948,7 @@
       "upstream_url": "https://github.com/rtk-ai/rtk",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -964,7 +964,7 @@
       "upstream_url": "https://github.com/ruvnet/ruflo",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -981,7 +981,7 @@
       "upstream_url": "https://github.com/cloudflare/security-audit-skill",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -999,7 +999,7 @@
       "upstream_url": "https://github.com/oraios/serena",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -1019,7 +1019,7 @@
       "upstream_url": "https://github.com/anthropics/single-agent-loop-kit",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -1035,7 +1035,7 @@
       "upstream_url": "https://github.com/obra/superpowers",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -1051,7 +1051,7 @@
       "upstream_url": "https://github.com/SWE-bench/SWE-bench",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -1072,7 +1072,7 @@
       "upstream_url": "https://github.com/microsoft/TokenEconomizer",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     },
     {
@@ -1107,7 +1107,7 @@
       "upstream_url": "https://github.com/tree-sitter/tree-sitter",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
-      "relationship": "unmapped_needs_review",
+      "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference"
     }
   ]
