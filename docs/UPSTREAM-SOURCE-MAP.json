@@ -219,7 +219,7 @@
       "project": "jokim1/karpathy-skills",
       "upstream_url": "https://github.com/jokim1/karpathy-skills",
       "licence_as_credited": "MIT",
-      "relationship": "review_required",
+      "relationship": "adapted_or_ported",
       "local_paths": [
         "bin/tzreplayrank.py"
       ],
@@ -255,7 +255,7 @@
       "project": "mattpocock/skills",
       "upstream_url": "https://github.com/mattpocock/skills",
       "licence_as_credited": "MIT",
-      "relationship": "review_required",
+      "relationship": "adapted_or_ported",
       "local_paths": [
         "bin/tzgitguard.py",
         "skills/tz-craft"
@@ -281,7 +281,7 @@
       "project": "mksglu/context-mode",
       "upstream_url": "https://github.com/mksglu/context-mode",
       "licence_as_credited": "see NOTICE",
-      "relationship": "review_required",
+      "relationship": "idea_or_independent_rebuild",
       "local_paths": [],
       "source_reference_notes": "idea / reference (see NOTICE)",
       "historical_source_commit": null,
@@ -328,7 +328,7 @@
       "project": "oraios/serena",
       "upstream_url": "https://github.com/oraios/serena",
       "licence_as_credited": "see NOTICE",
-      "relationship": "review_required",
+      "relationship": "idea_or_independent_rebuild",
       "local_paths": [],
       "source_reference_notes": "idea / reference (see NOTICE)",
       "historical_source_commit": null,
