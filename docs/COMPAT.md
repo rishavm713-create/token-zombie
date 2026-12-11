@@ -1,4 +1,7 @@
 # Compatibility
+
+**Reporting:** if you test TOKEN ZOMBIE with an external agent host (Cursor, Windsurf, Gemini, Cline, Roo, Antigravity, Codex, OpenCode, …), copy `docs/COMPAT-REPORT-TEMPLATE.md` to `docs/compat-reports/HOST-YYYY-MM-DD.md` and fill it in with the commands you actually ran. A host is only marked VERIFIED there when every check is reproduced with those commands.
+
 **Platforms:** macOS, Linux and Windows (Git Bash; Python 3.8+ found as python3, python or py -3 via `bin/tzpy`). CI runs on ubuntu-latest, macos-latest and windows-latest. Claude Code integration verified 2026-11-24 (hooks fire in a live `claude -p` session, slash commands run, GitHub-marketplace install). The `tz_*` tools are registered through Claude Code's Mods API (`hooks/tools.ts`), not MCP: TOKEN ZOMBIE ships no MCP server, so other hosts cannot see these tools.
 
 **EXPERIMENTAL / rules-only: every non-Claude adapter except Codex usage (Cursor, Windsurf, Gemini, Cline, Roo, Antigravity).** They only get a generated rules file; no hooks, no statusline, no supervisor. Capabilities are declared and UNVERIFIED. Only Claude Code is real; Codex is real for usage reading only (`tz adapters --usage codex`). Claude Code >= 2.1.318 tested; macOS tested; Linux expected via CI; Windows untested.
