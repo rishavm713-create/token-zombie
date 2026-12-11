@@ -16,8 +16,8 @@
     "with_explicit_provenance_record": 13,
     "with_upstream_commit_pin": 8,
     "with_upstream_url": 62,
-    "with_upstream_latest_head": 61,
-    "with_upstream_head_lookup_unresolved": 1
+    "with_upstream_latest_head": 62,
+    "with_upstream_head_lookup_unresolved": 0
   },
   "policy": {
     "unknown_upstream_commits": "null means no immutable upstream commit was found in the directory's local UPSTREAM/PROVENANCE record. Do not infer from local tree SHA.",
@@ -288,14 +288,14 @@
       "licence_marker_present": true,
       "provenance_record_present": false,
       "provenance_record_files": [],
-      "upstream_url": "https://github.com/ryoppippi/ccusage",
+      "upstream_url": "https://github.com/ccusage/ccusage",
       "upstream_commit": null,
       "upstream_commit_status": "not_recorded",
       "relationship": "documented_reference_no_commit",
       "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
-      "upstream_latest_head_sha": null,
+      "upstream_latest_head_sha": "a2861158ee48ab98359e2decd8a9bded5332ac55",
       "upstream_head_checked_at": "2026-12-11",
-      "upstream_head_lookup_status": "lookup_unresolved"
+      "upstream_head_lookup_status": "observed_default_branch_head"
     },
     {
       "path": "third_party/claude-hud",
