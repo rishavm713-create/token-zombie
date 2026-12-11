@@ -58,6 +58,11 @@ def main(argv=None):
             os.remove(p)
             print('removed ' + a[1])
             return 0
+        try:  # est saving: the script was not re-written; the bar adds it to the one total
+            import tzopt
+            tzopt.ledger('block-reuse', os.path.getsize(p), 'est', os.environ.get('CLAUDE_SESSION_ID', 'x'), 'tz block run ' + a[1])
+        except Exception:
+            pass
         r = subprocess.run(RUN[os.path.splitext(p)[1]] + [p] + a[2:])
         print(f'[block {a[1]}: ran saved script, saved ~{os.path.getsize(p) // 4} tok of re-writing]', file=sys.stderr)
         return r.returncode

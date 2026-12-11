@@ -302,6 +302,36 @@ def carry(root, since):
     return int(tot)
 
 
+TE_TOK = 12  # [EST assumption, conservative] this host lists deferred tools by name only (~12 tok each), not full schemas; raise if measured
+
+
+def economizer(per, home=None):
+    """[EST] Token Economizer leaves unused tools out of a repo's sessions (notices.json 'untool'); each reply would have carried
+    their schemas. saving = left-out tools x TE_TOK x replies in that project (matched by folder name). 0 if TE is not installed."""
+    base = os.path.join(home or os.path.expanduser('~/.tokeneconomizer'), 'repos')
+    tot = 0
+    for d in glob.glob(os.path.join(base, '*', '*', 'notices.json')):
+        try:
+            n = len([x for x in str(json.load(open(d, encoding='utf-8')).get('untool') or '').split(',') if x.strip()])
+        except (OSError, ValueError, AttributeError):
+            continue
+        label = ''.join(c for c in os.path.basename(os.path.dirname(os.path.dirname(d))).rsplit('-', 1)[0].lower() if c.isalnum())
+        for pd, turns in per.items():
+            if label and ''.join(c for c in pd.lower() if c.isalnum()).endswith(label):
+                tot += n * TE_TOK * turns
+    return int(tot)
+
+
+def block_reuse(since):
+    """[EST] tokens not re-written because a saved block was re-run (ledger kind block-reuse, written by tz block run)."""
+    try:
+        led = json.load(open(os.path.expanduser('~/.claude/token-zombie/ledger.json'), encoding='utf-8'))
+    except (OSError, ValueError):
+        return 0
+    return int(sum(e.get('tok', 0) for e in led if isinstance(e, dict) and e.get('kind') == 'block-reuse'
+                   and isinstance(e.get('t'), (int, float)) and e['t'] >= since))
+
+
 def record(root=None, now=None, hours=24, out=None):
     """MEASURED tokens used in the last `hours` across every chat log: real input/output/cache_read/cache_write per reply
     (message.usage), deduped per reply id. Writes ~/.claude/token-zombie/usage.json for the panel; returns the dict."""
@@ -310,6 +340,7 @@ def record(root=None, now=None, hours=24, out=None):
     since = now - hours * 3600
     root = root or os.path.expanduser('~/.claude/projects')
     r = dict(ts=now, hours=hours, inp=0, out=0, cr=0, cw=0, turns=0, basis='measured', carry=0)
+    per = {}  # replies per project folder, for the Token Economizer estimate
     for p in glob.glob(os.path.join(root, '**', '*.jsonl'), recursive=True):
         try:
             if os.path.getmtime(p) < since:
@@ -319,7 +350,11 @@ def record(root=None, now=None, hours=24, out=None):
         t = totals(p, since=since)
         for k, k2 in (('inp', 'inp'), ('out', 'out'), ('cr', 'cr'), ('cw', 'cw'), ('turns', 'turns')):
             r[k] += t[k2]
-    r['carry'] = carry(root, since)
+        pd = os.path.basename(os.path.dirname(p))
+        per[pd] = per.get(pd, 0) + t['turns']
+    parts = {'repeat': carry(root, since), 'economizer': economizer(per), 'block_reuse': block_reuse(since)}
+    r['parts'] = parts  # every source of saving [EST], one total: panel adds r['carry']
+    r['carry'] = sum(parts.values())
     out = out or os.path.expanduser('~/.claude/token-zombie/usage.json')
     try:
         os.makedirs(os.path.dirname(out), exist_ok=True)

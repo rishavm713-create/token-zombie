@@ -7,7 +7,7 @@ import hashlib, json, os, re, sys, time
 import tzprice
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-STATE = os.path.expanduser('~/.claude/token-zombie')
+STATE = os.environ.get('TZ_STATE') or os.path.expanduser('~/.claude/token-zombie')
 ET = lambda chars: chars // 4  # est tokens
 
 
