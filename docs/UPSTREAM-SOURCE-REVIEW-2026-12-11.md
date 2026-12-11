@@ -55,5 +55,29 @@ A pin in an `UPSTREAM.md` file is not by itself proof that the corresponding sou
 5. Add tests for the local behavioural contract rather than assuming upstream tests cover TZ's port.
 6. For unresolved historical source revisions, retain an explicit `unresolved` status. Never substitute today's upstream HEAD.
 
+## Shared local-path attribution candidates
+
+A follow-up structural check found **45 project-to-path references across 39 distinct local paths**. Six local paths are referenced by more than one Credits row:
+
+| Local path | Credited project rows |
+|---|---|
+| `bin/tzbudget.py` | `affaan-m/ECC`, `ruvnet/ruflo` |
+| `bin/tzusage.py` | `ccusage/ccusage`, `sirmalloc/ccstatusline` |
+| `bin/tzscrub.py` | `harbor-framework/harbor`, `morluto/rea` |
+| `bin/tzcrush.py` | `headroomlabs-ai/headroom`, `rtk-ai/rtk` |
+| `skills/tz-craft` | `mattpocock/skills`, `obra/superpowers` |
+| `bin/tzfit.py` | `parcadei/Continuous-Claude-v3`, `thedotmack/claude-mem` |
+
+These may be valid multi-source relationships: one project may inform one function or behaviour while another informs a different function in the same file. They are **not** proof that both upstream projects contributed copied source to the entire local file. The current Credits wording and map do not consistently identify the exact function boundary for all six cases.
+
+The source-map validator now checks that the six shared-path candidates are declared and stay synchronized with the path references. It still cannot establish which functions came from which upstream project. The remaining source audit must split these rows at function level or explicitly mark a project as behaviour-only / idea-only where no implementation source was adapted.
+
+The count convention is:
+- 43 core project rows;
+- 45 project-to-path references;
+- 39 distinct local path strings;
+- 6 shared-path candidates requiring function-level attribution;
+- 1 exact source comparison currently verified.
+
 ## Conclusion
 The repository now has a useful and honest upstream-head baseline and one verified exact source comparison. The source map and CI consistency check are now in place. One copied helper has been compared exactly against its pinned upstream source and has regression coverage. The full historical source-to-source audit is still open for the remaining adapted code. No legal-compliance or full source-equivalence claim is made.
