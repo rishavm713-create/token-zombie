@@ -57,6 +57,49 @@ Other switches: `TZ_SAFE=0` (Bash safety check), `TZ_OUT=0` or `"out_trim": fals
 - `tz config`: effective settings and their source. It shows settings; it does not set them.
 - `tz stats --breakdown`: context breakdown (sizes EST).
 
+### Usage labels
+Every number in `tz status` / `tz forecast` is one of four kinds, traced to the code and tests below.
+None of the `[est]` values are provider-reported token counts.
+
+**measured — `[actual]`**
+Counted from real records: `message.usage` in the chat log (`input_tokens`, `output_tokens`,
+`cache_read_input_tokens`, `cache_creation_input_tokens`, plus the 5 m / 1 h cache-creation split when the
+host logs it), deduped per reply id so one streamed reply is counted once (`tzusage.totals()` in
+`bin/tzusage.py`); and the provider's own `rate_limits.used_percentage` when the host passes it
+(`tzusage.limits()`). Tests: `tests/test_usage.sh` ("token sums actual + dedupe", "5h actual + reset").
+
+**estimated — `[est]`**
+Computed by TZ, never read from the provider:
+- usable context %: the auto-compact point is assumed to be ~80% of the window (`tzusage.usable()`,
+  `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` can only lower it);
+- burn rate and minutes until the window is full, from log timestamps (`tzusage.burn()`);
+- "at this pace full ~HH:MM" on a plan window (`tzusage.limits()`);
+- the 5 h block shown only when the provider gives no limits: rebuilt from this log's timestamps only
+  (`tzusage.blocks()`, line says "est from this log only"); the provider's real window may differ.
+Tests: `tests/test_usage.sh` ("burn forecast labelled est", "context % math … [est: window").
+
+**mixed**
+One line can carry both labels when an actual count is combined with an estimated share:
+`context [actual] 60k tokens = 30% of 200k window [est: window size is a setting, ctx_window]` — the token
+count is actual, the percentage and the window size are estimates. Same for
+`5h [actual] 50% resets HH:MM, at this pace full ~HH:MM [est]`. Tests: `tests/test_usage.sh` ("context %
+math", "5h actual + reset + est full").
+
+**unavailable**
+Stated as such, never invented:
+- no usage records in the log: "usage [actual]: no token usage found in the chat log" (or "no chat log
+  found"); a corrupt line is skipped, not counted (`tzusage.totals()` skips non-JSON and non-usage lines);
+- provider limits not provided: "5h/7d: not provided by this Claude Code build or login; not shown (never
+  guessed)";
+- burn rate with too few timed replies: "burn [est]: not enough timed replies to forecast";
+- cache hit rate is omitted from the output entirely when there is no cache traffic (`tzusage.hit_rate()`
+  returns nothing instead of a made-up 0%).
+Tests: `tests/test_usage.sh` ("no rate_limits => stated, no invented 5h %", "missing log handled", "corrupt
+log line skipped").
+
+These labels say how a number was obtained, not what it means for a bill; TZ makes no savings or bill
+claims from them.
+
 ## Troubleshooting
 | Symptom | Do this |
 |---|---|
