@@ -322,7 +322,7 @@ def economizer(per, home=None):
     return int(tot)
 
 
-EST_KINDS = ('block-reuse', 'ctx-spill', 'sym-body')  # [EST] ledger kinds written by tz block run, ctx and sym
+EST_KINDS = ('block-reuse', 'ctx-spill', 'sym-body', 'repomix-pack', 'map-ponytail', 'map-graph')  # [EST] ledger kinds written by tz block run, ctx and sym
 
 
 def est_kinds(since):

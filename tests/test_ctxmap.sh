@@ -1,5 +1,6 @@
 #!/bin/bash
 # tz ctxmap: kinds, per-tool results, old heavy results (fake chat log, no network)
+export TZ_STATE="$(mktemp -d)"  # tests never write the real ledger
 set -u; D="$(cd "$(dirname "$0")/.." && pwd)"; T=$(mktemp -d); pass=0; fail=0
 ok() { if [ "$2" = 0 ]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL $1"; fi; }
 python3 - "$T/c.jsonl" <<'P'

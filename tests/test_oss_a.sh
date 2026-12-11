@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # oss-a adapter tests: free, local, no network, no model call. WRITTEN, NOT RUN yet (owner rule 2026-12-06).
+export TZ_STATE="$(mktemp -d)"  # tests never write the real ledger
 set -u
 cd "$(dirname "$0")/.."
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT

@@ -23,6 +23,11 @@ def main(a):
         r = subprocess.run([node, str(P / "hooks" / "ponytail-map.js"), d], capture_output=True, text=True, timeout=30)
         sys.stdout.write(r.stdout)
         sys.stderr.write(r.stderr)
+        try:  # [EST] a map replaces some exploratory reads
+            import tzsave
+            tzsave.est('map-ponytail', tzsave.MAP_READ_FRAC * tzsave.src_chars(d) - len(r.stdout), 'ponytail map')
+        except Exception:
+            pass
         return r.returncode
     print(__doc__)
     return 2

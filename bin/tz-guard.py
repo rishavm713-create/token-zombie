@@ -13,6 +13,12 @@ from tzlib import chat_tokens, cfg, LIMIT, HARD, advice
 from tzlib import PACKS  # skill pack keyword map, shared with tz route
 
 
+def own_words(data):
+    """The user's own words: text pasted into the prompt (<pasted_content> blocks, often our own earlier replies) must not trigger packs."""
+    import re
+    return re.sub(r'<pasted_content[^>]*>.*?</pasted_content[^>]*>', ' ', data.get('prompt') or '', flags=re.S).lower()
+
+
 def pack_idle_off(data):
     """Turn a pack off after 3 prompts in a row that do not match its words (task over). Fail open."""
     import re
@@ -25,7 +31,7 @@ def pack_idle_off(data):
             return ''
         f = os.path.expanduser(f"~/.claude/token-zombie/packidle-{data.get('session_id', 'x')}.json")
         idle = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
-        text = (data.get('prompt') or '').lower()
+        text = own_words(data)
         off = []
         for p in on:
             idle[p] = 0 if re.search(PACKS.get(p, p), text) else idle.get(p, 0) + 1
@@ -46,7 +52,7 @@ def skill_find_hint(data):
     if os.environ.get('TZ_AUTOFIND') == '0':
         return ''
     try:
-        text = (data.get('prompt') or '').lower()
+        text = own_words(data)
         explicit = re.search(r'(find|install|get|add) (me )?(a |the )?skills?\b|is there a skill|skill for', text)
         task = len(text) >= 40 and re.search(r'\b(make|build|create|design|generate|convert|analy[sz]e|automate|scrape|translate|summari[sz]e|deploy|edit)\b', text)
         if not (explicit or task) or any(re.search(rx, text) for rx in PACKS.values()):
@@ -67,7 +73,7 @@ def pack_hint(data):
     import re
     if not os.path.exists(os.path.expanduser('~/.claude/skillpack')):
         return ''
-    text = (data.get('prompt') or '').lower()
+    text = own_words(data)
     state = os.path.expanduser(f"~/.claude/token-zombie/packs-{data.get('session_id', 'x')}")
     seen = set(open(state, encoding='utf-8').read().split()) if os.path.exists(state) else set()
     off = os.path.expanduser('~/.claude/skills-off')

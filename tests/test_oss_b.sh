@@ -1,6 +1,7 @@
 #!/bin/bash
 # tests for bin/tzoss_{graph,mem,contextmode,symbols}.py. Free, local, no network, no model calls.
 # WRITTEN, NOT RUN (owner rule 2026-12-06: no tests until the owner says so).
+export TZ_STATE="$(mktemp -d)"  # tests never write the real ledger
 set -u
 cd "$(dirname "$0")/.." || exit 1
 B=bin; T=$(mktemp -d); export TZ_HOME="$T/home" TZ_OSS_HOME="$T/none"; pass=0; fail=0

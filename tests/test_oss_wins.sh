@@ -1,5 +1,6 @@
 #!/bin/bash
 # OSS-derived wins: JSON outlier retention (headroom idea), ANSI/progress strip (rtk idea), unchanged re-read stub (lean-ctx idea). Temp HOME, no model calls.
+export TZ_STATE="$(mktemp -d)"  # tests never write the real ledger
 D=$(cd "$(dirname "$0")/.." && pwd); B=$D/bin; T=$(mktemp -d); export HOME="$T"; trap 'rm -rf "$T"' EXIT; mkdir -p "$HOME/.claude/token-zombie"
 pass=0; fail=0; ok() { if eval "$2"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $1"; fi; }
 py() { python3 -I -c "import sys; sys.path.insert(0,'$B'); $1"; }

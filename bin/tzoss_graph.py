@@ -80,6 +80,11 @@ def main(argv):
             return 2
         out, rc = run('ripwire', [os.path.abspath(d), '--top-k=' + n])
         print(out)
+        try:  # [EST] a map replaces some exploratory reads
+            import tzsave
+            tzsave.est('map-graph', tzsave.MAP_READ_FRAC * tzsave.src_chars(d) - len(out), 'graph map')
+        except Exception:
+            pass
         return rc
     if cmd == 'howto':
         print(HOWTO)

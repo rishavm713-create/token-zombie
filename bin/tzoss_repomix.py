@@ -30,6 +30,11 @@ def main(a):
         out = out[: kb * 1024] + "\n[tzoss_repomix: truncated at %d KB]\n" % kb
     sys.stdout.write(out)
     sys.stderr.write(r.stderr[-500:])
+    try:  # [EST] compressed pack vs the raw source it stands for
+        import tzsave
+        tzsave.est('repomix-pack', tzsave.src_chars(d) - len(out), 'repomix pack vs raw source')
+    except Exception:
+        pass
     return r.returncode
 
 

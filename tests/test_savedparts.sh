@@ -14,4 +14,16 @@ print(tzusage.economizer({'-Users-x-Other': 5}, home='$T/none'))")
 export TZ_STATE="$T/st"; printf 'def f():\n    return 1\n' > "$T/m.py"; for i in 1 2 3 4 5 6 7 8; do printf 'def g%s():\n    return %s\n' $i $i >> "$T/m.py"; done
 python3 "$D/bin/tzoss_symbols.py" body "$T/m.py" f >/dev/null; grep -q sym-body "$T/st/ledger.json"; ok sym-est-entry $?
 seq 1 5000 | python3 "$D/bin/tzoss_contextmode.py" put >/dev/null; grep -q ctx-spill "$T/st/ledger.json"; ok ctx-est-entry $?
+mkdir -p "$T/proj"; for i in $(seq 1 40); do seq 1 300 > "$T/proj/f$i.py"; done
+PYTHONPATH="$D/bin" python3 -c "
+import tzsave; print(tzsave.src_chars('$T/proj'))" | grep -q '^[1-9]'; ok src-chars $?
+PYTHONPATH="$D/bin" python3 -c "
+import tzsave; tzsave.est('map-graph', 5000, 't'); tzsave.est('map-graph', -5, 't')"; grep -c map-graph "$T/st/ledger.json" | grep -q '^1$'; ok est-writer-skips-negative $?
+r=$(python3 - "$D/bin/tz-guard.py" <<'P'
+import sys
+src=open(sys.argv[1]).read(); i=src.index('def own_words'); j=src.index('def pack_idle_off'); ns={}; exec(src[i:j],ns)
+print('captions' in ns['own_words']({'prompt':'fix <pasted_content id="1">captions shorts</pasted_content id="1"> now'}), 'fix' in ns['own_words']({'prompt':'Fix this'}))
+P
+)
+[ "$r" = "False True" ]; ok pasted-text-ignored-by-packs $?
 rm -rf "$T"; echo "savedparts: pass $pass fail $fail"; [ $fail = 0 ]

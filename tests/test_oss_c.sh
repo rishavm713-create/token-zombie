@@ -1,5 +1,6 @@
 #!/bin/bash
 # oss-c: free, offline. Written, NOT RUN yet (owner rule 2026-12-06).
+export TZ_STATE="$(mktemp -d)"  # tests never write the real ledger
 Z="$(cd "$(dirname "$0")/.." && pwd)"; pass=0; fail=0
 ok() { if eval "$2"; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $1"; fi; }
 o=$(python3 "$Z/bin/tzoss_cachetax.py" plan --minutes 30 --ctx 200000); ok "short idle: no pings" '[[ $o == *"no pings needed"* && $o == *"OFF"* ]]'
