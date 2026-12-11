@@ -85,8 +85,8 @@ A short handoff note (done, left, next step) lets a fresh chat continue without 
 </td>
 <td valign="top">
 
-### Blocks risky commands
-TZ stops risky commands and reads of secret files (`.env`, SSH keys). Everything else is advice. It can't catch everything, so keep backups.
+### Adds a pre-tool safety layer
+Checks selected destructive-command patterns and secret-file reads (`.env`, SSH keys) before tool execution. This is best-effort guardrail logic, not a sandbox or a complete security boundary.
 
 </td>
 </tr>
@@ -124,7 +124,7 @@ flowchart LR
     F -->|tz recall| A
 ```
 
-Everything runs on your computer through Claude Code's plugin hooks. Nothing is sent to the author, and no model call is made to do the trimming.
+Core hooks and local storage run on your computer. Core output trimming makes no model call and sends no telemetry to the author. Some optional adapters can invoke separately installed tools or download models only when explicitly enabled; review each adapter before use. See the [privacy notice](docs/legal/PRIVACY.md) and [optional adapter registry](catalog/oss-registry.json).
 
 <br>
 
@@ -189,6 +189,24 @@ TOKEN ZOMBIE's **own** notices cost tokens too. I replayed real chats offline to
 **Rerun it yourself:** the [public benchmark](docs/BENCHMARK.md) runs the same local logs with and without the TZ hooks. It compares size, errors kept, exact recall, hook time, CPU and memory. It is one command and needs no model or account. Raw results are in [`bench/results/`](bench/results/).
 
 <br>
+
+## How TOKEN ZOMBIE compares
+
+These projects solve adjacent problems. This is a scope comparison, not a performance ranking; each project has its own benchmarks and supported environments.
+
+| Project | Primary focus | Where TOKEN ZOMBIE differs |
+|---|---|---|
+| [RTK](https://github.com/rtk-ai/rtk) | Fast command-output filtering, reusable pipelines and an optional API proxy across coding agents. | TZ is built around Claude Code hooks and combines output trimming with local recall, handoffs, usage visibility and selected pre-tool guardrails. |
+| [Headroom](https://github.com/headroomlabs-ai/headroom) | Reversible context compression through a library, proxy, middleware and MCP tools; supports multiple agent stacks. | TZ is a Claude Code plugin with workflow continuity and a native status surface, rather than a general-purpose compression proxy. |
+| [Context Mode](https://github.com/mksglu/context-mode) | Local hook + MCP plugin that externalizes tool output into a local index across multiple coding agents; a separate hosted Gateway is offered. | TZ focuses on Claude Code-native handoff, usage visibility and selected safety guardrails. Context Mode has broader agent coverage; review its ELv2 licence and hosted-service boundary. |
+| [LeanCTX](https://github.com/yvgude/lean-ctx) | Context gateway combining MCP, shell hooks, optional provider proxy, graph/context selection, session memory and usage shadow mode. | TZ is a narrower Claude Code plugin. LeanCTX is a broader gateway/engine architecture; compare only verified integrations and the specific licence scope. |
+| [Claude-Mem](https://github.com/thedotmack/claude-mem) | Persistent cross-session observations, memory search and context injection for multiple coding agents. | TZ focuses on tool-output control and explicit handoff/recall workflows; it is not a semantic memory database replacement. |
+| [ccusage](https://github.com/ccusage/ccusage) | Multi-agent local usage and cost reports, including sessions, models and five-hour blocks. | TZ provides in-session visibility and workflow controls; ccusage is the more focused reporting tool and can complement it. |
+| [Repomix](https://github.com/yamadashy/repomix) | Packs a repository into an AI-friendly context bundle. | TZ operates during a live Claude Code session; repository packing is a different, complementary workflow. |
+
+**Choose the tool for the job.** If you need a cross-agent proxy or reversible compression layer, evaluate RTK, Headroom, Context Mode and LeanCTX directly. If durable searchable session memory is the main requirement, evaluate Claude-Mem. If you need multi-agent usage reports, evaluate ccusage. If you need a portable snapshot of a codebase, use Repomix. TOKEN ZOMBIE's focus is the local Claude Code workflow: reduce noisy context, preserve the source, and make the next step easier to continue.
+
+See the dated [competitive review](docs/COMPETITIVE-REVIEW-2026-12-11.md) for scope notes and the [upstream audit](docs/UPSTREAM-AUDIT-2026-12-11.md) for provenance.
 
 ## FAQ
 
