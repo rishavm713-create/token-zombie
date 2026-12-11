@@ -59,6 +59,15 @@ claude plugin marketplace add rishavm713-create/token-zombie && claude plugin in
 
 <br>
 
+## Quick start
+
+1. **Install** with the two lines above, then restart Claude Code.
+2. **Check it** by running `/token-zombie:tz status`. You should see chat size and usage, with anything unmeasured marked unknown.
+3. **Work as normal.** Trimming, warnings and the safety checks run on their own. When Claude needs the full text of something trimmed, it runs `tz recall` itself, or you can.
+4. **Something wrong?** Run `tz doctor`: one screen, with a fix line for every warning.
+
+<br>
+
 ## Features
 
 <table>
@@ -186,6 +195,12 @@ TOKEN ZOMBIE's **own** notices cost tokens too. I replayed real chats offline to
 > [!NOTE]
 > This measures only the text TOKEN ZOMBIE adds, not the total saving of a chat. End-to-end savings (same task with and without TZ) are not measured yet, so no total percentage is claimed. Tokens are estimated as characters ÷ 4. [How we measure](docs/BENCHMARK-METHOD.md) · [Test evidence](docs/TEST_EVIDENCE.md)
 
+### Offline benchmark (409 real logs, no model calls)
+
+The automatic Bash hook only trims output longer than 12,000 characters. On the public corpus it cut text by **41.35%** (5,697,003 to 3,341,083 characters, 212 outputs trimmed). The original of every trimmed output was stored and recalled byte for byte (212 of 212).
+
+**The honest part:** the shortened text still shows 84.93% of the error-line occurrences (93.33% of the distinct error lines); the rest sit in the stored original and come back with `tz recall`. Characters are not provider tokens, so this is not a bill saving. Method, corpus and raw results: [BENCHMARK.md](docs/BENCHMARK.md).
+
 **Rerun it yourself:** the [public benchmark](docs/BENCHMARK.md) runs the same local logs with and without the TZ hooks. It compares size, errors kept, exact recall, hook time, CPU and memory. It is one command and needs no model or account. Raw results are in [`bench/results/`](bench/results/).
 
 <br>
@@ -207,6 +222,38 @@ These projects solve adjacent problems. This is a scope comparison, not a perfor
 **Choose the tool for the job.** If you need a cross-agent proxy or reversible compression layer, evaluate RTK, Headroom, Context Mode and LeanCTX directly. If durable searchable session memory is the main requirement, evaluate Claude-Mem. If you need multi-agent usage reports, evaluate ccusage. If you need a portable snapshot of a codebase, use Repomix. TOKEN ZOMBIE's focus is the local Claude Code workflow: reduce noisy context, preserve the source, and make the next step easier to continue.
 
 See the dated [competitive review](docs/COMPETITIVE-REVIEW-2026-12-11.md) for scope notes and the [upstream audit](docs/UPSTREAM-AUDIT-2026-12-11.md) for provenance.
+
+## Compatibility
+
+| Host | Status |
+|---|---|
+| Claude Code (macOS, Linux, Windows) | Supported and tested: hooks, status bar, safety checks |
+| Codex CLI | Usage reading only; rules file for the rest |
+| Cursor, Windsurf, Gemini, Cline, Roo, Antigravity | Rules file only, experimental. No TZ hooks run there |
+
+Details and how to file a compatibility report: [Compatibility](docs/COMPAT.md).
+
+## Limitations
+
+- Trimming is lossy by design. The shortened text can hide some error lines; the full original is always stored and `tz recall` returns it exactly.
+- The safety layer matches known destructive patterns. It is not a sandbox. Keep backups.
+- End-to-end savings on a whole task are not measured yet, so no total percentage is claimed.
+- Optional adapters for other open-source tools are **off by default**. Turn one on only after reading its entry in the [adapter registry](catalog/oss-registry.json).
+- Python 3.8+ is required.
+
+## Troubleshooting
+
+| Symptom | What to do |
+|---|---|
+| No TOKEN ZOMBIE bar | Restart Claude Code, then run `tz doctor` |
+| `tz: command not found` | Run it from inside Claude Code as `/token-zombie:tz …` |
+| A command was blocked | The reason is shown. Re-run it yourself if you are sure, or ask Claude to use a safer form |
+| Output looks too short | Run `tz recall` for the full text |
+| Python missing | `sh bin/tzpy --install` |
+
+## Built on other people's work
+
+TOKEN ZOMBIE credits every open-source project it uses or learned from, with its licence, in [CREDITS](docs/CREDITS.md) and [NOTICE](NOTICE). A generated [manifest](third_party/UPSTREAM-MANIFEST.json) lists the bundled third-party folders and is checked by a test.
 
 ## FAQ
 
