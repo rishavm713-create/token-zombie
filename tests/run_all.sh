@@ -19,6 +19,12 @@ for t in test_benchplan test_memwin test_oss_wins test_tz test_continuity test_u
 FAIL: $t timed out after ${TZ_SUITE_TIMEOUT:-1800}s (hang)
 pass 0 fail 1"; echo "$out" | grep -E '^(FAIL|SKIP)' ; S=$((S+$(echo "$out" | grep -c '^SKIP'))); line=$(echo "$out" | grep -E 'pass[ :]+[0-9]+' | tail -1)
   p=$(echo "$line" | sed -E 's/.*pass[ :]+([0-9]+).*/\1/'); f=$(echo "$line" | sed -E 's/.*fail[ :]+([0-9]+).*/\1/')
+  # A test script that exits non-zero without printing a pass/fail summary must still fail the suite.
+  if [ "$rc" != 0 ] && [ "${f:-0}" = 0 ]; then
+    f=1
+    echo "FAIL: $t exited $rc without a pass/fail summary"
+    [ -n "$out" ] && echo "$out" | tail -60 | sed "s/^/  | $t | /"
+  fi
   echo "$t: $line"; P=$((P+${p:-0})); F=$((F+${f:-0}))
   [ -n "$TZ_SUITE_VERBOSE" ] && [ "${f:-0}" != 0 ] && echo "$out" | tail -${TZ_SUITE_VERBOSE_LINES:-60} | sed "s/^/  | $t | /"  # CI diagnostics: context of a failing file
 done
