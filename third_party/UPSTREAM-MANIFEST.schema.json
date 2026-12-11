@@ -56,7 +56,9 @@
         "with_local_license_marker",
         "with_explicit_provenance_record",
         "with_upstream_commit_pin",
-        "with_upstream_url"
+        "with_upstream_url",
+        "with_upstream_latest_head",
+        "with_upstream_head_lookup_unresolved"
       ],
       "properties": {
         "third_party_directories": {
@@ -80,6 +82,14 @@
           "minimum": 0
         },
         "with_upstream_url": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_upstream_latest_head": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_upstream_head_lookup_unresolved": {
           "type": "integer",
           "minimum": 0
         }
@@ -190,6 +200,23 @@
             "enum": [
               "mapped_from_existing_NOTICE_or_CREDITS_reference",
               "review_required"
+            ]
+          },
+          "upstream_latest_head_sha": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "upstream_head_checked_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "upstream_head_lookup_status": {
+            "enum": [
+              "observed_default_branch_head",
+              "lookup_unresolved"
             ]
           }
         },
