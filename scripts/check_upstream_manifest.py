@@ -15,7 +15,7 @@ from pathlib import PurePosixPath
 
 MARKERS = {
     "LICENSE", "LICENCE", "COPYING", "NOTICE",
-    "UPSTREAM.md", "PROVENANCE.txt", "PROVENANCE.md", "README.md",
+    "UPSTREAM.MD", "PROVENANCE.TXT", "PROVENANCE.MD", "README.MD",
 }
 SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 
