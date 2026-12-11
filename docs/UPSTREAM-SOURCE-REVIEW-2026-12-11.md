@@ -87,6 +87,17 @@ These checks narrow the six shared-path collisions. They compare the local imple
 - TZ's `fit()` is a simple head/tail character cap. The pinned Claude-Mem `ContextBudget.ts` is a different iterative render-and-reduce algorithm that drops content in a priority order. Record the relationship as conceptual inspiration only; do not imply a port or source equivalence.
 - `plan_inject()` is a behaviour-only pointer-on-startup pattern attributed to Continuous-Claude-v3. Its exact historical source revision remains unresolved.
 
+### Licence and provenance blockers found
+
+The manifest records 59 of 63 third-party directories with a local licence marker. The four without one are:
+
+- `third_party/agent-skills`: its provenance record says the upstream repository has no licence grant and that no upstream text, code or assets are copied; TZ's local guidance is original.
+- `third_party/anthropic-skills`: no repository-level licence. The local `tzaskills` adaptation is limited to Anthropic's `skill-creator` validator, for which a separate Apache-2.0 notice is recorded. Do not generalize that grant to other skills in the repository.
+- `third_party/claude-squad`: upstream is AGPL-3.0; the local provenance record says no AGPL code, text or assets are copied and `bin/tzsquad.py` is an independent behaviour rebuild. That clean-room claim still needs source review.
+- `third_party/gortex`: no root LICENSE was found at pinned commit `7fb34814f2a084799b9006c096eea77fc4b91d6d`, and the local directory has no licence marker. Its old `UPSTREAM.md` incorrectly claimed Apache-2.0 and a retained licence file. This follow-up changes that record to **UNVERIFIED**. The local `README.md` is copied upstream documentation, so its redistribution permission is unresolved; do not treat this as cleared.
+
+There are 50 directories without a per-directory provenance file; their upstream URL/relationship is currently reconstructed from NOTICE/CREDITS and the manifest. Only eight directories have immutable upstream commit pins in the manifest, while the source map has four rows carrying a historical source commit. These counts are evidence gaps, not automatic infringement findings. A licence marker's presence also does not prove that the exact copied or adapted scope is compatible.
+
 ### Verification and scope
 - The checks above use the recorded ECC and Claude-Mem pins where available; the other upstream comparisons use the 2026-12-11 observed current HEADs (not historical source pins).
 - No licence compatibility conclusion is made. Licence scope, complete copied-file inventories, and exact historical revisions for adapted rows remain open.
