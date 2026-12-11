@@ -63,7 +63,7 @@ o=$(TZ_MODEL=sonnet tz route fix typo); ok "env override" '[[ $o == *"model sonn
 ok "routing logged" '[ $(wc -l <"$H/.claude/token-zombie/routing.jsonl") -ge 3 ]'
 ok "route says cannot switch" '[[ $(tz route x) == *"cannot change"* ]]'
 # adapters
-o=$(tz adapters); ok "8 agents listed, honest" '[ $(echo "$o" | grep -cE "^(claude|codex|cursor|windsurf|gemini|cline|roo|antigravity) ") = 8 ] && [[ $o == *"only claude is REAL"* ]]'
+o=$(tz adapters); ok "9 agents listed, honest" '[ $(echo "$o" | grep -cE "^(claude|codex|cursor|windsurf|gemini|cline|roo|antigravity|opencode) ") = 9 ] && [[ $o == *"only claude is REAL"* ]]'
 tz adapters --rules cursor --out "$T/r.md" >/dev/null; ok "rules file generated from SKILL.md" '[ -s "$T/r.md" ] && ! grep -q "^name:" "$T/r.md"'
 for host in codex cursor gemini; do
   tz adapters --rules "$host" --out "$T/$host.md" >/dev/null

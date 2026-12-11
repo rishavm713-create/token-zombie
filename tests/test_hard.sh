@@ -58,11 +58,11 @@ for n in A.NAMES:
     i=A.info(n);assert set(A.KEYS)<=set(i[\"capabilities\"]) and i[\"status\"] in (\"REAL\",\"RULES-ONLY\") and i[\"note\"]
 assert A.supports(\"claude\",\"hooks\") and not A.supports(\"codex\",\"session_spawn\") and not A.supports(\"cursor\",\"hooks\") and not A.supports(\"antigravity\",\"hooks\")
 assert [n for n in A.NAMES if A.info(n)[\"status\"]==\"REAL\"]==[\"claude\",\"codex\"]"'
-for n in codex cursor windsurf gemini cline roo antigravity; do tz adapters --rules $n --out "$T/r-$n.md" >/dev/null; done
-ok "rules generated for every non-claude adapter" 'for n in codex cursor windsurf gemini cline roo antigravity; do [ -s "$T/r-$n.md" ] || exit 1; done'
+for n in codex cursor windsurf gemini cline roo antigravity opencode; do tz adapters --rules $n --out "$T/r-$n.md" >/dev/null; done
+ok "rules generated for every non-claude adapter" 'for n in codex cursor windsurf gemini cline roo antigravity opencode; do [ -s "$T/r-$n.md" ] || exit 1; done'
 ok "claude adapter: usage parser works on a transcript" 'python3 -c "
 import sys;sys.path.insert(0,\"$Z/bin\");import tzusage;assert tzusage.totals(\"$T/c.jsonl\")[\"last\"]>0"'
-ok "adapters --json valid, installed_here boolean/None" 'tz adapters --json | python3 -c "import json,sys;j=json.load(sys.stdin);assert len(j)==8 and all(x[\"installed_here\"] in (True,False,None) for x in j)"'
+ok "adapters --json valid, installed_here boolean/None" 'tz adapters --json | python3 -c "import json,sys;j=json.load(sys.stdin);assert len(j)==9 and all(x[\"installed_here\"] in (True,False,None) for x in j)"'
 # --- dashboard / companion security
 P=$((20000+RANDOM%20000)); HOME="$H" python3 "$Z/bin/tz" companion --port $P >/dev/null 2>&1 & CP=$!; sleep 1; TOK=$(cat "$ST/companion.token")
 c() { curl -s -o /dev/null -w %{http_code} "$@"; }

@@ -30,27 +30,29 @@ def installed_here():
 
 def _parse(path):
     """Last cumulative total_token_usage + model of one rollout file. Malformed lines skipped."""
-    tot, model = None, None
+    tot, model, meta_model = None, None, None  # meta_model: session_meta fallback (Codex Desktop logs have no turn_context)
     try:
         f = open(path, encoding='utf-8', errors='replace')
     except OSError:
         return None
     with f:
         for line in f:
-            if '"token_count"' not in line and '"turn_context"' not in line:
+            if '"token_count"' not in line and '"turn_context"' not in line and '"session_meta"' not in line:
                 continue
             try:
                 d = json.loads(line)
                 p = d.get('payload') or {}
                 if d.get('type') == 'turn_context' and isinstance(p.get('model'), str):
                     model = p['model']
+                elif d.get('type') == 'session_meta' and isinstance(p.get('model'), str):
+                    meta_model = p['model']
                 elif p.get('type') == 'token_count':
                     t = (p.get('info') or {}).get('total_token_usage')
                     if isinstance(t, dict):
                         tot = {k: int(t.get(k) or 0) for k in FIELDS}
             except (ValueError, TypeError, AttributeError):
                 continue
-    return {'tokens': tot, 'model': model} if tot else None
+    return {'tokens': tot, 'model': model or meta_model} if tot else None
 
 
 def usage(since_days=7):

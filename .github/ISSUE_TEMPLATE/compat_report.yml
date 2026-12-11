@@ -1,0 +1,30 @@
+name: Compatibility report
+description: Tell us what you tested on another agent host (Cursor, Windsurf, Gemini, Cline, Roo, Antigravity, Codex, OpenCode)
+labels: ["compatibility"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only report what you ran. Write "not tested" for anything you did not check. No keys, tokens or personal paths. Template with the full checklist: docs/COMPAT-REPORT-TEMPLATE.md
+  - type: input
+    id: host
+    attributes: {label: Host and version, placeholder: "Cursor 1.2.3"}
+    validations: {required: true}
+  - type: input
+    id: tz
+    attributes: {label: TOKEN ZOMBIE version (git commit)}
+    validations: {required: true}
+  - type: input
+    id: os
+    attributes: {label: OS and Python version}
+    validations: {required: true}
+  - type: textarea
+    id: commands
+    attributes: {label: Commands you ran and what you observed, description: "Paste trimmed output. Each row ends in: as expected / different / failed."}
+    validations: {required: true}
+  - type: dropdown
+    id: verdict
+    attributes:
+      label: Your verdict
+      options: ["VERIFIED (every check reproduced)", "UNVERIFIED (some not tested or failed)"]
+    validations: {required: true}

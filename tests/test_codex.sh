@@ -31,5 +31,9 @@ o=$(HOME="$H" CODEX_HOME="$T/ch" "$Z/bin/tz" adapters --usage codex --json); ok 
 ok "unknown agent usage rejected" '! tz adapters --usage cursor >/dev/null 2>&1'
 ok "status REAL + usage capability" 'o=$(tz adapters --json); [[ $o == *"\"usage\": true"* ]]'
 ok "installed_here via sessions dir" 'python3 -c "import sys,os;os.environ[\"HOME\"]=sys.argv[1];os.environ.pop(\"CODEX_HOME\",None);sys.path.insert(0,sys.argv[2]+\"/bin\");from adapters import codex;sys.exit(0 if codex.installed_here() else 1)" "$H" "$Z"'
+# session D: Codex Desktop style, model only in session_meta (no turn_context)
+{ echo '{"type":"session_meta","payload":{"id":"d","model":"gpt-desktop"}}'; tc 50 0 5 0; } > "$S/rollout-d.jsonl"
+o=$(tz adapters --usage codex --json)
+ok "model read from session_meta when no turn_context" '[[ $o == *"\"model\": \"gpt-desktop\""* ]]'
 rm -rf "$T"
 echo "pass $pass fail $fail"; [ $fail = 0 ]

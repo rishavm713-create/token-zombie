@@ -404,10 +404,30 @@ def recall(argv):
     return 0
 
 
+def trim_cli(argv):
+    """`tz trim`: stdin in; trimmed text plus a `tz recall <id>` note out. Short or unrecognised input passes through unchanged."""
+    raw = sys.stdin.buffer.read()
+    try:
+        text = raw.decode('utf-8')
+    except UnicodeDecodeError:
+        sys.stdout.buffer.write(raw); return 0
+    import tzlogc
+    r = tzlogc.compress(text)  # keeps failure lines; None when not a recognised log or too short
+    if r:
+        rid = spill(text)
+        print(f"{r['text']}\n[tz: {r['lines_omitted']} lines omitted, full: tz recall {rid}]"); return 0
+    c = cut(text, OTHER_MAX, False)
+    if c:
+        print(c[0]); return 0
+    sys.stdout.write(text); return 0
+
+
 def main(argv):
     """`tz recall <id> ...` (bin/tz passes the args after 'recall'); `tzout.py hook < payload` for tests/probes."""
     if argv[:1] == ['shadow']:
         return shadow_report()
+    if argv[:1] == ['trim']:
+        return trim_cli(argv[1:])
     if argv[:1] == ['recall']:
         argv = argv[1:]
     if argv[:1] == ['hook']:

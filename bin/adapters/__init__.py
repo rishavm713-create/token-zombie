@@ -1,7 +1,7 @@
 # Agent adapters: common interface. Only claude is real (hooks, statusline, transcript parser). Others declare capabilities honestly
 # (UNKNOWN where unverified) and can generate a rules file from SKILL.md sections 1-5.
 import importlib, os, re
-NAMES = ['claude', 'codex', 'cursor', 'windsurf', 'gemini', 'cline', 'roo', 'antigravity']
+NAMES = ['claude', 'codex', 'cursor', 'windsurf', 'gemini', 'cline', 'roo', 'antigravity', 'opencode']
 KEYS = ('hooks', 'statusline', 'subagent_models', 'session_spawn', 'transcripts')
 
 
