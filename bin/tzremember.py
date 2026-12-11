@@ -138,6 +138,8 @@ def legacy(query, root):
     units = [(os.path.join(h, 'MASTER.md'), l[2:]) for l in _lines(os.path.join(h, 'MASTER.md')) if l.startswith('- ')]
     for f in sorted(glob.glob(os.path.join(h, 'capture', '*.md'))) + sorted(glob.glob(os.path.join(root, 'docs', 'solutions', '**', '*.md'), recursive=True)):
         units.append((f, ' '.join(_lines(f))[:4000]))
+    for name in ('learnings.md', 'IMPOSSIBLE.md'):  # tz slop logs: one hit per dated line
+        units += [(os.path.join(root, name), l[2:]) for l in _tail(os.path.join(root, name)) if l.startswith('- ')]
     try:  # learned failure facts (tzfacts state, outside the repo)
         import tzfacts
         st = tzfacts.load(root)

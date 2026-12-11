@@ -135,6 +135,7 @@ HELP = """tz <command> [args]
   run "TASK" [--go] [--test CMD]                 one front door: understand to remember, optimized stages
   gate [--test CMD] [--build CMD] [--files a,b]   independent verify of a change: diff, ownership, safe, secrets, tests; status ladder
   gate release run|record|list|status|require|exempt   legal + security release checklist record for this repo (not legal advice)
+  slop [add TEXT | impossible [add TASK WRONG --why unclear|no-check|model]]   corrections per week; tasks not done yet
   findway rule|ask "TASK" "BLOCKER"      looks impossible: list workarounds, ask the owner which to take (tz choice)
   buildflow plan|show|done|test              build plan: parts, parallel groups, ONE final test; build first (syntax), test once
   worker detect|list|default|add|test|run|rm             provider-independent workers: claude, codex, gemini, aider, opencode, local HTTP model
@@ -267,7 +268,7 @@ def main(argv):
                 return 0
             print('usage: tz overlay build | run   (run needs a prior build)', file=sys.stderr)
             return 2
-        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck', 'do': 'tzdo', 'oss': 'tzoss', 'cache': 'tzcache', 'planfiles': 'tzplanfiles', 'ledger': 'tzledger', 'skillaudit': 'tzskillaudit', 'hookcap': 'tzhookcap', 'handoffcheck': 'tzhandoffcheck', 'logchain': 'tzlogchain',
+        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'slop': 'tzslop', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck', 'do': 'tzdo', 'oss': 'tzoss', 'cache': 'tzcache', 'planfiles': 'tzplanfiles', 'ledger': 'tzledger', 'skillaudit': 'tzskillaudit', 'hookcap': 'tzhookcap', 'handoffcheck': 'tzhandoffcheck', 'logchain': 'tzlogchain',
                  'measure': 'tzmeasure', 'variants': 'tzvariants', 'cachealign': 'tzcachealign', 'verify': 'tzverify', 'fallback': 'tzfallback', 'advisor': 'tzadvisor', 'setup': 'tzadvisor', 'note': 'tzremember', 'hooktext': 'tzhooktext'}  # TZ absorb p1-p5
         if c in ('reuse', 'gaps', 'missing', 'contract', 'api', 'dbschema', 'coord', 'stack'):
             import tzbuild

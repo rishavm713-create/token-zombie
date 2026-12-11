@@ -34,5 +34,13 @@ If any answer is no, fix that first or say what is missing.
 - Name the riskiest part and build or test it first.
 - A quick build with no review is labelled UNREVIEWED in the final message.
 
+## 6. Ask big, then cut (idea source: Addy Osmani; the bold-prompt tip: Lauren Tan)
+Agents copy human-sized plans and small asks. For a product or feature set:
+- Say it is fine to go big ("be bold", "try the large version"). Ask: as a two-person startup with today's AI tools going after these users, where would you start, what would you not build, what do users put up with that you would remove, what ships in two weeks and what blocks it?
+- Divide each estimate by 30, then sort every blocker: real (takes time anyway: security review, customer onboarding), inherited (a step that exists because building used to be slow: drop it or ask), no check yet (fix this first).
+- The short date is a probe that shows where time goes, not a promise to anyone.
+- When building a rough version is cheaper than debating it, build it. For UI, a one-page prototype becomes the visual target.
+This spends more usage than a small ask: agree it with the owner first.
+
 ## Output
 End with one line: which of the 4 steps changed the plan, and what is still unverified.

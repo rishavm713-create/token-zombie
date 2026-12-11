@@ -28,6 +28,7 @@ def main(argv):
     elif c == 'ask' and len(argv) >= 3:
         ways = [argv[i + 1] for i, a in enumerate(argv) if a == '-w' and i + 1 < len(argv)]
         print(ask(argv[1], argv[2], ways or None))
+        print('if none works: tz slop impossible add "TASK" "WRONG" --why unclear|no-check|model', file=sys.stderr)
     elif c == 'answer' and len(argv) >= 3:
         return tzchoice.main(['set'] + argv[1:])
     else:

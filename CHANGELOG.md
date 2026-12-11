@@ -1,5 +1,8 @@
 # Changelog
-## Unreleased
+## v2.6.0 (2026-12-11)
+- `tz slop`: log what had to be undone or fixed (learnings.md) with a weekly count; keep tasks that could not be finished (IMPOSSIBLE.md) to retry on a new model.
+- `tz note recall` also searches both logs, and `tz findway ask` points to the not-done list.
+- Skills: tz-ambition can ask big and sort blockers (real, inherited, no check yet); tz-prove-the-work writes tests first and logs corrections. Ideas: Addy Osmani, Lauren Tan. Not measured to save tokens.
 - Stored outputs (`tz recall`): `--symbol`, `--grep --context`, `--list`, `--forget`; `--grep` prints at most 100 matches; search results are redacted.
 - Fixed: a stored output with CRLF line ends came back with LF only. A re-seen output is no longer the next one pruned.
 - Project memory (`tz note`): types, source and dates, `list`, `history`, `forget`, `prune`; same text stored once; changed notes keep the old version.

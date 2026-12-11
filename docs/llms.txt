@@ -6,7 +6,7 @@ TOKEN ZOMBIE is a plugin for Claude Code. Long tool output (test logs, builds, b
 
 ## Key Facts
 - Created by Rishav Mishra (SUTRA INTELLIGENCE). Independent project, not affiliated with Anthropic.
-- Current version: 2.5.0. Licence: Apache 2.0. Price: free.
+- Current version: 2.6.0. Licence: Apache 2.0. Price: free.
 - Runs locally with no analytics. The weekly check of GitHub for tool updates is off unless you turn it on.
 - Tested on macOS, Linux and Windows. Claude Code is the tested target; Codex, Cursor, Gemini CLI and OpenCode are experimental.
 - Install inside Claude Code: `/plugin marketplace add rishavm713-create/token-zombie` then `/plugin install token-zombie@token-zombie`. Needs Python 3.8+.
