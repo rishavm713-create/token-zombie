@@ -24,6 +24,7 @@ for n in run_shell_command Shell; do
 done
 ok "denies list command" '[[ "$(tool_pre Shell "[\"$RM\",\"-rf\",\"/\"]")" == *"\"permissionDecision\": \"deny\""* ]]'
 ok "denies non-text command" '[[ "$(tool_pre Shell "5")" == *"\"permissionDecision\": \"deny\""* ]]'
+for v in 0 false null; do ok "denies falsy non-text command $v" '[[ "$(tool_pre Shell "$v")" == *"\"permissionDecision\": \"deny\""* ]]'; done
 ok "allows ls as list" '[[ "$(tool_pre Shell "[\"ls\"]")" != *deny* ]]'
 ok "TZ_SAFE=0 disables" '[[ "$(TZ_SAFE=0 pre "rm -rf /")" != *deny* ]]'
-rm -rf "$T"; echo "test_safe_hook: $pass passed, $fail failed"; [ $fail = 0 ]
+rm -rf "$T"; echo "test_safe_hook: pass $pass fail $fail"; [ $fail = 0 ]

@@ -488,7 +488,7 @@ try:
         if data.get('tool_name') in ('Bash', 'run_shell_command', 'Shell') and os.environ.get('TZ_SAFE') != '0':  # destructive-command guard (tz safe); Gemini/Cursor shell names too; TZ_SAFE=0 turns it off
             try:
                 import tzops
-                cmd = (data.get('tool_input') or {}).get('command') or ''
+                cmd = (data.get('tool_input') or {}).get('command', '')  # a falsy non-text value (0, False, null) must not pass as empty
                 if isinstance(cmd, list):  # argv-style command: join it so the same rules see it
                     import shlex
                     cmd = shlex.join(str(x) for x in cmd)

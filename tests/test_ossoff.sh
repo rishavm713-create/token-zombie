@@ -1,6 +1,6 @@
 #!/bin/bash
 # tz oss off: removes only that tool's own install folder under the oss home; keeps others; refuses symlinks
-case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) echo "ossoff: skipped on Windows (needs symlinks)"; exit 0;; esac
+case "$(uname -s)" in MINGW*|MSYS*|CYGWIN*) echo "SKIP: ossoff needs symlinks on Windows"; exit 0;; esac
 set -u; D="$(cd "$(dirname "$0")/.." && pwd)"; T=$(mktemp -d); pass=0; fail=0
 ok() { if [ "$2" = 0 ]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL $1"; fi; }
 export TZ_STATE="$T/st"; export TZ_OSS_HOME="$T/oss"; mkdir -p "$T/oss/ll-venv/bin" "$T/oss/md-venv" "$T/oss/other" "$T/keep"
