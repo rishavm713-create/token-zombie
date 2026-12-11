@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased
+- Stored outputs (`tz recall`): `--symbol`, `--grep --context`, `--list`, `--forget`; `--grep` prints at most 100 matches; search results are redacted.
+- Fixed: a stored output with CRLF line ends came back with LF only. A re-seen output is no longer the next one pruned.
+- Project memory (`tz note`): types, source and dates, `list`, `history`, `forget`, `prune`; same text stored once; changed notes keep the old version.
 ## v2.5.0 (2026-12-08)
 - Public benchmark: `python3 bench/run.py` runs the same local logs with and without the TZ hooks and reports size, error lines kept, exact recall, hook time (P50/P95), CPU and memory. Raw results in `bench/results/`, method in docs/BENCHMARK.md. No model, no network. End-to-end model token savings are not measured.
 - Log trimmer 1.75x faster: a keyword check skips the error regexes on lines that cannot match (same output on 410 real logs; a test keeps the keys in sync).

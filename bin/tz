@@ -76,7 +76,7 @@ HELP = """tz <command> [args]
   cachealign FILE                                flag volatile text in a prompt prefix that breaks the prompt cache (report only)
   fallback [--run "TASK"]                        near the usage limit: hand off to codex/opencode on PATH (no API)
   advisor check | apply --yes                    model-rules setup check/apply (alias: setup)
-  note remember KEY TEXT [--tag T] | recall QUERY [-k N] [--json]   project memory (single store; old MASTER.md/capture/learnings read too)
+  note remember KEY TEXT [--tag T] [--type T] [--source S] | recall QUERY | list | history KEY | forget KEY | prune --days N   project memory (single store; old MASTER.md/capture/learnings read too)
   hooktext [--days N] [--after] [--json]       measure TZ's own injected hook text in recorded chats (free replay)
   money [transcript]                            cost split of a chat: cached vs uncached input (list-price estimate)
   diffscan [--repo DIR]                         CRLF/LF damage and huge-diff check after edits

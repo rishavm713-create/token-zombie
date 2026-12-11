@@ -19,23 +19,99 @@ def _slug(key):
     return re.sub(r'[^a-z0-9]+', '-', str(key).lower()).strip('-')[:80]
 
 
-def remember(key, text, tags=(), root=None):
+TYPES = ('decision', 'constraint', 'convention', 'architecture', 'task', 'done', 'lesson', 'fact')
+KEEP_TYPES = ('decision', 'constraint', 'convention', 'architecture')  # prune never removes these
+SIMILAR = 0.6  # shared-word ratio above which two notes are reported as possibly overlapping or conflicting
+
+
+def notes(root):
+    """[dict(key, body, tags, type, created, updated, source)] for every saved note, newest last."""
+    out = []
+    for p in glob.glob(os.path.join(memory_dir(root), '*.md')):
+        lines = _lines(p)
+        meta, tags, body = {}, [], []
+        for l in lines:
+            if l.startswith('tags:'):
+                tags = l[5:].split()
+            elif l.startswith('meta: '):
+                meta = dict(x.split('=', 1) for x in l[6:].split() if '=' in x)
+            else:
+                body.append(l)
+        t = time.strftime('%Y-%m-%d', time.localtime(os.path.getmtime(p)))
+        out.append((os.path.getmtime(p), {'key': os.path.basename(p)[:-3], 'body': '\n'.join(body).strip(), 'tags': tags, 'path': p,
+                                          'type': meta.get('type') or next((x for x in tags if x in TYPES), ''),
+                                          'created': meta.get('created', t), 'updated': meta.get('updated', t), 'source': meta.get('source', '')}))
+    return [n for _, n in sorted(out, key=lambda x: x[0])]
+
+
+def _history(root, slug):
+    return os.path.join(memory_dir(root), '.history', slug + '.md')  # hidden dir: never indexed or searched
+
+
+def forget(key, root=None):
+    """Delete the note for KEY, its replaced versions and its index rows. False when there is none."""
+    root, slug = root or os.getcwd(), _slug(key)
+    path, hit = os.path.join(memory_dir(root), slug + '.md'), False
+    for p in (path, _history(root, slug)):
+        if slug and os.path.isfile(p):
+            os.remove(p); hit = True
+    if hit:
+        tzmemsearch.index([os.path.realpath(path)])
+    return hit
+
+
+def prune(days, root=None, apply=False):
+    """Keys of notes not updated for DAYS days; KEEP_TYPES stay. Deletes only with apply."""
+    root, limit = root or os.getcwd(), time.time() - days * 86400
+    old = [n['key'] for n in notes(root) if n['type'] not in KEEP_TYPES and os.path.getmtime(n['path']) < limit]
+    if apply:
+        for k in old:
+            forget(k, root)
+    return old
+
+
+def remember(key, text, tags=(), root=None, type=None, source=None):
     """Save or replace the note for KEY and index it; returns {'ok', 'path'} or {'ok': False, 'reason'}."""
     slug = _slug(key)
     body = tzobs.redact(str(text or '')).strip()
     if not slug or not body:
         return {'ok': False, 'reason': 'key and text are required'}
-    d = memory_dir(root or os.getcwd())
+    root = root or os.getcwd()
+    d = memory_dir(root)
     os.makedirs(d, exist_ok=True)
     path = os.path.join(d, slug + '.md')
+    norm = ' '.join(body.lower().split())
+    others, old = [], None
+    for n in notes(root):
+        if n['key'] == slug:
+            old = n
+        elif ' '.join(n['body'].lower().split()) == norm:
+            return {'ok': True, 'path': n['path'], 'duplicate_of': n['key']}  # same words under another key: store once
+        else:
+            others.append(n)
+    today = time.strftime('%Y-%m-%d')
+    if old and ' '.join(old['body'].lower().split()) != norm:  # changed fact: newest wins, the old one stays readable
+        os.makedirs(os.path.join(d, '.history'), exist_ok=True)
+        with open(_history(root, slug), 'a', encoding='utf-8') as f:
+            f.write(f"## replaced {today} (written {old['updated']})\n{old['body']}\n\n")
+    type = type or (old and old['type']) or ''
+    source = re.sub(r'\s+', '-', tzobs.redact(source or (old and old['source']) or ''))[:80]
+    meta = ' '.join(f'{k}={v}' for k, v in (('type', type), ('created', old['created'] if old else today), ('updated', today), ('source', source)) if v)
+    mine = _terms(body)
+    similar = [n['key'] for n in others if mine and len(mine & _terms(n['body'])) / len(mine | _terms(n['body'])) >= SIMILAR]
     tag_line = ' '.join(sorted({re.sub(r'\s+', '-', t.strip()) for t in tags if t and t.strip()}))
     with open(path, 'w', encoding='utf-8') as f:
         # WHY: no heading and body before tags, so the search snippet is the note text, not a heading
-        f.write(f'{body}\n\ntags: {tag_line}\n')
+        f.write(f'{body}\n\ntags: {tag_line}\nmeta: {meta}\n')
     r = tzmemsearch.index([path], force=True)
     if r['failed']:
         return {'ok': False, 'reason': '; '.join(r['failed'])}
-    return {'ok': True, 'path': path}
+    out = {'ok': True, 'path': path}
+    if old and ' '.join(old['body'].lower().split()) != norm:
+        out['replaced'] = old['body'][:200]
+    if similar:
+        out['similar'] = similar[:5]  # not merged or judged here: the caller decides
+    return out
 
 
 def recall(query, k=5, root=None):
@@ -123,13 +199,36 @@ def main(argv):
     sub = p.add_subparsers(dest='cmd', required=True)
     r = sub.add_parser('remember', help='save or replace a note: note remember KEY TEXT [--tag T]...')
     r.add_argument('key'); r.add_argument('text'); r.add_argument('--tag', action='append', default=[])
+    r.add_argument('--type', choices=TYPES); r.add_argument('--source', help='where this came from (chat, commit, file)')
+    sub.add_parser('list', help='notes with type and dates: note list [--type T]').add_argument('--type', choices=TYPES)
+    sub.add_parser('forget', help='delete a note and its history: note forget KEY').add_argument('key')
+    sub.add_parser('history', help='earlier versions of a note: note history KEY').add_argument('key')
+    x = sub.add_parser('prune', help='drop notes older than N days (dry run; decisions and constraints stay): note prune --days N [--yes]')
+    x.add_argument('--days', type=int, required=True); x.add_argument('--yes', action='store_true')
     c = sub.add_parser('recall', help='search saved notes: note recall QUERY [-k N] [--json]')
     c.add_argument('query'); c.add_argument('-k', type=int, default=5); c.add_argument('--json', action='store_true')
     a = p.parse_args(argv)
     if a.cmd == 'remember':
-        out = remember(a.key, a.text, a.tag)
+        out = remember(a.key, a.text, a.tag, type=a.type, source=a.source)
         print(json.dumps(out) if out['ok'] else f"remember failed: {out['reason']}")
         return 0 if out['ok'] else 1
+    if a.cmd == 'list':
+        for n in notes(os.getcwd()):
+            if not a.type or n['type'] == a.type:
+                print(f"{n['key']}  [{n['type'] or '-'}] created {n['created']} updated {n['updated']}{'  from ' + n['source'] if n['source'] else ''}  {n['body'][:100].splitlines()[0] if n['body'] else ''}")
+        return 0
+    if a.cmd == 'forget':
+        ok = forget(a.key)
+        print('forgotten' if ok else f'no note {a.key}')
+        return 0 if ok else 1
+    if a.cmd == 'history':
+        h = _history(os.getcwd(), _slug(a.key))
+        print('\n'.join(_lines(h)) if os.path.isfile(h) else f'no earlier versions of {a.key}')
+        return 0
+    if a.cmd == 'prune':
+        old = prune(a.days, apply=a.yes)
+        print(f"{'deleted' if a.yes else 'would delete (add --yes)'} {len(old)}: {' '.join(old)}")
+        return 0
     hits = recall(a.query, a.k)
     if a.json:
         print(json.dumps(hits, indent=1))

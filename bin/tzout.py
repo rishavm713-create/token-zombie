@@ -32,8 +32,10 @@ def spill(text):
     os.makedirs(RECALL, mode=0o700, exist_ok=True)  # trimmed output can hold secrets (.env reads): owner-only
     os.chmod(RECALL, 0o700)
     p = os.path.join(RECALL, rid + '.txt')
-    if not os.path.exists(p):
-        with os.fdopen(os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w', encoding='utf-8') as fh:
+    if os.path.exists(p):
+        os.utime(p)  # used again: it must not be the next one pruned
+    else:
+        with os.fdopen(os.open(p, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), 'w', encoding='utf-8', newline='') as fh:
             fh.write(text)
         old = sorted(os.listdir(RECALL), key=lambda f: os.path.getmtime(os.path.join(RECALL, f)))
         for f in old[:-KEEP_FILES]:
@@ -255,6 +257,69 @@ def memdir():
     return os.path.expanduser('~/.claude/projects/' + slug + '/memory')
 
 
+def redact(text):
+    from tzobs import redact as r
+    return r(text)
+
+
+def artifacts(n=20):
+    """`tz recall --list`: newest stored outputs with what produced them (vault index in tz.db when known)."""
+    meta = {}
+    try:
+        import sqlite3, tzdb
+        db = sqlite3.connect(tzdb._path())
+        for rid, tool, target, t in db.execute('select id, tool, target, t from vault order by t'):
+            meta[rid] = (tool, target, t)
+        db.close()
+    except Exception:
+        pass  # no index yet: id, size and age still come from the files
+    files = [f for f in (os.listdir(RECALL) if os.path.isdir(RECALL) else []) if re.fullmatch(r'[0-9a-f]{10}\.txt', f)]
+    for f in sorted(files, key=lambda f: -os.path.getmtime(os.path.join(RECALL, f)))[:n]:
+        p = os.path.join(RECALL, f)
+        tool, target, t = meta.get(f[:10], ('?', '', os.path.getmtime(p)))
+        print(f"{f[:10]}  {time.strftime('%Y-%m-%d %H:%M', time.localtime(t))}  {os.path.getsize(p)}B  {tool}  {redact(' '.join(target.split()))[:80]}")
+    if not files:
+        print('no stored outputs')
+    return 0
+
+
+def forget(rid):
+    """`tz recall --forget <id|all>`: delete stored originals and their index rows."""
+    if rid != 'all' and not re.fullmatch(r'[0-9a-f]{10}', rid):
+        print('usage: tz recall --forget <id|all>'); return 2
+    ids = [f[:10] for f in (os.listdir(RECALL) if os.path.isdir(RECALL) else []) if re.fullmatch(r'[0-9a-f]{10}\.txt', f) and rid in ('all', f[:10])]
+    for i in ids:
+        os.remove(os.path.join(RECALL, i + '.txt'))
+    try:
+        import tzdb
+        for i in ids:
+            tzdb._w(lambda c: c.execute('delete from vault where id=?', (i,)))
+    except Exception:
+        pass
+    print(f'forgot {len(ids)} stored output(s)')
+    return 0 if ids else 1
+
+
+def symbol_block(lines, name):
+    """[(first, last)] 1-based line ranges of definitions of NAME: the header plus every deeper-indented line (and a closing brace)."""
+    head = re.compile(r'^(\s*)(?:export\s+|default\s+|public\s+|private\s+|static\s+|async\s+|pub\s+)*'
+                      r'(?:def|class|function|fn|func|const|let|var|interface|type|struct|enum)\s+(?:\([^)]*\)\s*)?' + re.escape(name) + r'(?![\w$])')
+    out = []
+    for i, ln in enumerate(lines):
+        m = head.match(ln)
+        if not m:
+            continue
+        ind, j = len(m.group(1)), i + 1
+        while j < len(lines) and (not lines[j].strip() or len(lines[j]) - len(lines[j].lstrip()) > ind or lines[j].lstrip()[:1] == ')'):
+            j += 1  # shortcut: indent-based; unindented bodies (minified, here-docs) come back short, use --lines then
+        if j < len(lines) and lines[j].lstrip()[:1] == '}' and len(lines[j]) - len(lines[j].lstrip()) == ind:
+            j += 1
+        while j > i + 1 and not lines[j - 1].strip():
+            j -= 1
+        out.append((i + 1, j))
+    return out
+
+
 def _src(rid):
     """id -> file: 10-hex spill file, h:<handoff>.md (./handoffs), m:<memory>.md (project memory dir). None if not found / unsafe."""
     if re.fullmatch(r'[0-9a-f]{10}', rid):
@@ -287,7 +352,7 @@ def search(query, limit=8, handoffs='', memory=''):
         print('usage: tz recall --search WORDS'); return 2
     rows = db.execute("select id, snippet(t,1,'[',']','...',12) from t where t match ? order by bm25(t) limit ?", (q, limit)).fetchall()
     for rid, sn in rows:
-        print(f"{rid}: {' '.join(sn.split())[:200]}")
+        print(f"{rid}: {redact(' '.join(sn.split()))[:200]}")  # hits span every project: no secrets on screen
     if not rows:
         print('no match')
     return 0
@@ -298,25 +363,44 @@ def recall(argv):
         h, m = '--handoffs' in argv, '--memory' in argv
         return search(' '.join(w for w in argv[1:] if w not in ('--handoffs', '--memory')), handoffs=os.path.join(os.getcwd(), 'handoffs') if h else '',
                       memory=memdir() if m else '')
+    if argv[:1] == ['--list']:
+        return artifacts(int(argv[1]) if len(argv) > 1 and argv[1].isdigit() else 20)
+    if argv[:1] == ['--forget']:
+        return forget(argv[1] if len(argv) > 1 else '')
     rid = argv[0] if argv else ''
     p = _src(rid)
     if not p:
-        print('usage: tz recall <id|h:file.md|m:file.md> [--grep PATTERN] [--lines A-B]  |  tz recall --search WORDS [--handoffs] [--memory]'); return 2
+        print('usage: tz recall <id|h:file.md|m:file.md> [--grep PATTERN [--context N]] [--symbol NAME] [--lines A-B]  |  tz recall --search WORDS [--handoffs] [--memory]  |  tz recall --list [N]  |  tz recall --forget <id|all>'); return 2
     if not os.path.exists(p):
         print(f'no recall {rid} (kept: last {KEEP_FILES})'); return 1
     _shadow_log('recall', rid[:12], 0, 'live')
-    lines = open(p, encoding='utf-8').read().split('\n')
-    if '--grep' in argv:
+    text = open(p, encoding='utf-8', newline='').read()
+    lines = [l.rstrip('\r') for l in text.split('\n')]  # line views only; the full dump below stays byte-exact
+    if '--symbol' in argv:
+        name = argv[argv.index('--symbol') + 1]
+        spans = symbol_block(lines, name)
+        for a, b in spans:
+            for i in range(a, b + 1):
+                print(f'{i}: {lines[i - 1]}')
+        if not spans:
+            print(f'no definition of {name} in {rid} (try --grep)'); return 1
+    elif '--grep' in argv:
         pat = re.compile(argv[argv.index('--grep') + 1], re.I)
-        for i, ln in enumerate(lines, 1):
-            if pat.search(ln):
-                print(f'{i}: {ln[:300]}')
+        around = int(argv[argv.index('--context') + 1]) if '--context' in argv else 0
+        hits = [i for i, ln in enumerate(lines, 1) if pat.search(ln)]
+        show = sorted({j for i in hits[:100] for j in range(max(1, i - around), min(len(lines), i + around) + 1)})
+        for i in show:
+            print(f'{i}: {lines[i - 1][:300]}')
+        if len(hits) > 100:
+            print(f'... {len(hits) - 100} more matches: narrow the pattern')
     elif '--lines' in argv:
         a, _, b = argv[argv.index('--lines') + 1].partition('-')
         for i in range(max(1, int(a)), min(len(lines), int(b or a)) + 1):
             print(f'{i}: {lines[i - 1]}')
-    else:
-        print('\n'.join(lines))
+    else:  # exact original: bytes as stored, plus the one final newline this command has always added
+        sys.stdout.flush()
+        out = getattr(sys.stdout, 'buffer', None)
+        out.write((text + '\n').encode('utf-8')) if out else print(text)
     return 0
 
 
