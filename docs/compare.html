@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare Token Zombie with RTK, Headroom, context-saver, Toonify and rolling-context tools. Understand the different ways Claude Code token savers reduce context waste.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Rishav Mishra">
+<meta name="theme-color" content="#070b08">
+<title>Claude Code Token Savers Compared | Token Zombie</title>
+<link rel="canonical" href="https://rishavm713-create.github.io/token-zombie/compare.html">
+<link rel="icon" type="image/svg+xml" href="img/mascot.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Token Zombie">
+<meta property="og:title" content="Claude Code Token Savers Compared">
+<meta property="og:description" content="A practical comparison of output filters, context compressors, proxies and session-management tools for Claude Code.">
+<meta property="og:url" content="https://rishavm713-create.github.io/token-zombie/compare.html">
+<meta property="og:image" content="https://rishavm713-create.github.io/token-zombie/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Code Token Savers Compared | Token Zombie">
+<meta name="twitter:description" content="Understand the different layers of Claude Code token-saving tools before choosing one.">
+<style>
+:root{color-scheme:dark;--bg:#070b08;--panel:#0e1610;--panel2:#121d15;--line:#22342a;--fg:#eef7f0;--muted:#a3b7a8;--green:#7cfc00;--green2:#3dd68c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 Inter,ui-sans-serif,-apple-system,"Segoe UI",system-ui,sans-serif}a{color:var(--green)}.wrap{width:min(1080px,calc(100% - 40px));margin:auto}.nav{border-bottom:1px solid var(--line);padding:18px 0}.nav a{margin-right:20px;text-decoration:none}.brand{font-weight:900;letter-spacing:.1em;color:var(--fg)}main{padding:58px 0 90px}h1,h2,h3{line-height:1.15;letter-spacing:-.03em}h1{font-size:clamp(38px,6vw,66px);max-width:850px;margin:10px 0 20px}h2{font-size:clamp(27px,4vw,40px);margin-top:54px}h3{font-size:21px}.eyebrow{color:var(--green);font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800}.lead{font-size:21px;color:var(--muted);max-width:850px}.note{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--panel);color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:22px}.card p{color:var(--muted)}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto;font-size:15px}th,td{text-align:left;vertical-align:top;border-bottom:1px solid var(--line);padding:13px;min-width:145px}th{color:var(--green);font-weight:800}td{color:var(--muted)}td:first-child{color:var(--fg);font-weight:700}.cta{display:inline-block;background:var(--green);color:#04110a;text-decoration:none;padding:13px 20px;border-radius:10px;font-weight:800;margin:12px 8px 0 0}.secondary{border:1px solid var(--line);color:var(--fg);background:var(--panel)}small,.muted{color:var(--muted)}footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted)}li{margin:8px 0}@media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{width:min(100% - 28px,1080px)}main{padding-top:38px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Claude Code Token Savers Compared","description":"A practical comparison of tool-output filters, context compression, proxies and session-management tools for Claude Code.","mainEntityOfPage":"https://rishavm713-create.github.io/token-zombie/compare.html","author":{"@type":"Person","name":"Rishav Mishra"},"publisher":{"@type":"Organization","name":"SUTRA INTELLIGENCE"},"datePublished":"2026-12-11","dateModified":"2026-12-11"}
+</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="./">TOKEN ZOMBIE</a> &nbsp; <a href="./">Home</a><a href="guide/reduce-claude-code-token-usage.html">Token usage guide</a><a href="https://github.com/rishavm713-create/token-zombie">GitHub</a></div></header>
+<main class="wrap">
+<p class="eyebrow">Independent comparison · Updated 11 December 2026</p>
+<h1>Claude Code token savers: what actually reduces context waste?</h1>
+<p class="lead">Not every token-saving tool does the same job. Some filter terminal output. Others compress conversation history, replace repeated tool calls, manage memory or change how an agent writes. This guide compares the layers so you can choose the right tool—or combine compatible ones.</p>
+<div class="note"><strong>How to read this comparison:</strong> feature descriptions and percentages are attributed to public project documentation. They are not a shared benchmark. We have not run every product against the same tasks, model, corpus and quality tests. GitHub popularity is not a quality score.</div>
+
+<h2>First, understand the four tool layers</h2>
+<div class="grid">
+<section class="card"><h3>1. Command-output filters</h3><p>Rewrite or shorten output from shell commands such as git, tests, builds and searches before it reaches the model. Examples include RTK and command-specific filters.</p></section>
+<section class="card"><h3>2. Hook-based context compressors</h3><p>Inspect tool results and reduce large outputs inside an agent workflow. Some use deterministic filters; others can call a model to summarize. Examples include Token Zombie, context-saver and Toonify.</p></section>
+<section class="card"><h3>3. Proxy and conversation compressors</h3><p>Sit between an agent and provider API to transform request bodies or older conversation history. These can affect more than shell output but introduce a different setup and trust boundary.</p></section>
+<section class="card"><h3>4. Workflow, memory and usage tools</h3><p>Reduce repeated reads, route work to cheaper models, preserve project memory, or report token usage. They complement output compression rather than replacing it.</p></section>
+</div>
+
+<h2>Tools compared</h2>
+<table>
+<thead><tr><th>Tool</th><th>Primary layer</th><th>What its public docs describe</th><th>Best fit</th><th>Important caveat</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/rishavm713-create/token-zombie">Token Zombie</a></td><td>Claude Code hooks + local CLI</td><td>Trims noisy tool output, retains full output for recall, warns about context/cost pressure, saves handoffs and includes safety checks.</td><td>People who want local-first output handling plus session continuity and transparent measurement labels.</td><td>Current published offline tests measure output characters, recall, error retention and hook cost. Controlled end-to-end model-token and task-quality A/B evidence remains incomplete.</td></tr>
+<tr><td><a href="https://github.com/rtk-ai/rtk">RTK</a></td><td>CLI output proxy/filter</td><td>Rust command proxy that filters common developer command output. Its repository advertises 60–90% lower output on covered commands.</td><td>Developers who want broad command-specific filtering through a CLI wrapper.</td><td>Output reduction is not the same as total bill reduction; check the project's own measurement notes.</td></tr>
+<tr><td><a href="https://github.com/headroomlabs-ai/headroom">Headroom</a></td><td>Library, proxy, MCP and agent wrapper</td><td>Type-aware compression for tool outputs, logs, files and RAG, plus reversible retrieval and agent integrations.</td><td>Teams needing a reusable compression layer across several agent clients or applications.</td><td>Its benchmark results are vendor-published and vary substantially by content type; prose may compress little.</td></tr>
+<tr><td><a href="https://github.com/bargom/claude-context-saver">context-saver</a></td><td>Claude Code hook</td><td>Local filters for large shell/MCP output and optional Claude Sonnet summaries when local filters are insufficient.</td><td>Users who want a savings counter and a hybrid local-filter/model-summary path.</td><td>Model summaries consume model usage; inspect settings and cost behaviour before enabling them.</td></tr>
+<tr><td><a href="https://github.com/PCIRCLE-AI/toonify-mcp">Toonify MCP</a></td><td>Structured-output compression + MCP</td><td>Converts supported JSON/YAML/log output to compact representations and offers plugin, MCP and pipe modes.</td><td>Workflows with large structured API responses and repetitive logs.</td><td>Exact formatting and unsupported content should pass through; confirm round-trip needs for your use case.</td></tr>
+<tr><td><a href="https://github.com/NodeNestor/claude-rolling-context">Rolling Context</a></td><td>Provider/API proxy</td><td>Compresses older conversation messages while keeping recent messages verbatim; uses a local proxy and certificate setup.</td><td>Long-running sessions where conversation history—not only tool output—is the main source of context growth.</td><td>Different integration and trust model from an ordinary Claude Code hook; read the proxy architecture carefully.</td></tr>
+<tr><td><a href="https://github.com/Brucee/tokensaver">tokenSaver</a></td><td>MCP tool fusion + agent workflow</td><td>Combines search/edit/SQL operations, AST summaries, subagents, recall and savings accounting.</td><td>Developers who want fewer round-trips and richer code navigation tools.</td><td>It is not simply a terminal-output truncation plugin; compare the actual workflow changes.</td></tr>
+<tr><td><a href="https://github.com/dbrownjave/claude-token-saver">Claude Token Saver</a></td><td>Claude Code mod + usage pane</td><td>Command guards, output trimming, cache-aware behaviours and a context/status pane.</td><td>Users who want a visible context/cost control surface and configurable modules.</td><td>Verify module defaults, hook permissions and what each displayed savings number includes.</td></tr>
+<tr><td><a href="https://github.com/CredibleThought/ct-token-saver">ct-token-saver</a></td><td>Output cleanup + response-style steering</td><td>Combines caveman-style shorter replies with Headroom-inspired safe/aggressive output cleanup and a pane.</td><td>Users trying both shorter model replies and tool-output cleanup in one mod.</td><td>Some values are estimates or inherited from other projects; read the measurement definitions.</td></tr>
+</tbody>
+</table>
+
+<h2>Which tool should you choose?</h2>
+<div class="grid">
+<section class="card"><h3>You mainly run noisy shell commands</h3><p>Start by evaluating a command-output filter such as RTK. Check which commands it supports and whether it preserves the diagnostics your workflow needs.</p></section>
+<section class="card"><h3>You need reusable compression across agents</h3><p>Evaluate Headroom's library, proxy, MCP and wrap modes. Compare its content-type coverage, accuracy checks and operational requirements.</p></section>
+<section class="card"><h3>You want full-text recovery and session handoffs</h3><p>Evaluate Token Zombie's local recall and handoff workflow. Check the evidence and limitations before interpreting a savings total.</p></section>
+<section class="card"><h3>Your conversation history is the main problem</h3><p>Look at rolling-context approaches. They operate on a different layer than hook-level output trimming and have a distinct proxy trust boundary.</p></section>
+</div>
+
+<h2>How Token Zombie is different</h2>
+<p>Token Zombie is not positioned as a replacement for every CLI filter, memory system or API proxy. Its core workflow is: observe a tool result, shorten noisy content when the rules allow it, retain the original locally for recall, and help the developer continue work with context warnings and handoff notes. Its safety and measurement model is part of the product—not an optional marketing claim.</p>
+<p>That distinction matters because an output compressor can show a large percentage reduction on one log while changing only a small fraction of the total tokens in a real session. The denominator matters. So do retries, output quality, cache reads, model-generated summaries and the plugin's own overhead.</p>
+<p><a href="https://github.com/rishavm713-create/token-zombie/blob/main/docs/BENCHMARK.md">Read the benchmark method and current results</a> before relying on any Token Zombie savings figure.</p>
+
+<h2>Questions to ask before installing any token saver</h2>
+<ul>
+<li>What exactly is reduced: shell output, tool results, conversation history, prompt text, model output or actual provider-billed tokens?</li>
+<li>Is the percentage based on characters, an estimated tokenizer, provider usage logs or cost per completed task?</li>
+<li>Are full originals recoverable? Are errors, paths, IDs, hashes and code preserved?</li>
+<li>Does the tool call another model to summarize? What usage and latency does that add?</li>
+<li>Does it modify settings, install a proxy certificate, or route traffic through another process?</li>
+<li>Can you turn it off and restore the original configuration easily?</li>
+<li>Are benchmarks reproducible, quality-aware, and run on the same tasks?</li>
+</ul>
+
+<h2>Try Token Zombie</h2>
+<p>Token Zombie is free and open source under Apache-2.0. It runs locally and does not send analytics to its author. Claude Code is the tested host; other adapters are explicitly marked experimental in the compatibility documentation.</p>
+<a class="cta" href="https://github.com/rishavm713-create/token-zombie#install">Install from GitHub</a>
+<a class="cta secondary" href="guide/reduce-claude-code-token-usage.html">Read the token usage guide</a>
+<p><small>Last reviewed: 11 December 2026. Competitor repository metrics and public feature descriptions are a snapshot and may change. This is an independent product comparison, not an endorsement or affiliation statement.</small></p>
+</main>
+<footer><div class="wrap">A SUTRA INTELLIGENCE project · <a href="./">Token Zombie</a> · <a href="https://github.com/rishavm713-create/token-zombie/blob/main/docs/audit/COMPETITOR-SEO-AUDIT-2026-12-11.md">Research notes</a></div></footer>
+</body></html>
