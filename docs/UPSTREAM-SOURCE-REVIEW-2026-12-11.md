@@ -87,6 +87,12 @@ These checks narrow the six shared-path collisions. They compare the local imple
 - TZ's `fit()` is a simple head/tail character cap. The pinned Claude-Mem `ContextBudget.ts` is a different iterative render-and-reduce algorithm that drops content in a priority order. Record the relationship as conceptual inspiration only; do not imply a port or source equivalence.
 - `plan_inject()` is a behaviour-only pointer-on-startup pattern attributed to Continuous-Claude-v3. Its exact historical source revision remains unresolved.
 
+### Optional-adapter default-state regression
+
+A direct read of `catalog/oss-registry.json` found seven per-tool `default: on` overrides (`ponytail`, `loopkit`, `graph`, `mem`, `ctx`, `sym`, `cachetax`) despite the registry-level default being `off`. The runtime `bin/tzoss.py` honours those per-tool overrides, so those seven adapters were not actually default-OFF. The existing `tests/test_oss_registry_defaults.sh` already detects this, but it was not included in `tests/run_all.sh`.
+
+This follow-up removes all seven per-tool overrides and adds that regression to the full CI suite. A static check now confirms 15 tools, global default `off`, and no per-tool default-on entries. CI has not yet completed, so adapter-path and cross-platform validation remain pending.
+
 ### Licence and provenance blockers found
 
 The manifest records 59 of 63 third-party directories with a local licence marker. The four without one are:
