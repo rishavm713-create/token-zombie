@@ -28,7 +28,7 @@ The 43 core rows in `docs/CREDITS.md` mix several different relationships:
 - **Parity fixture / test case:** document the origin of test cases separately from runtime implementation.
 - **Optional adapter:** code is invoked or installed only after explicit user enablement; its downloaded package/source version must be pinned at install time.
 
-The credits table already records many local file paths and upstream source paths, but the historical commit is absent for most adapted rows. Current upstream HEADs are now recorded separately to make future drift checks possible. This does **not** reconstruct the historical source revision for those adaptations.
+The machine-readable [source map](UPSTREAM-SOURCE-MAP.json) now captures all 43 core credits rows, 45 local path references and the relationship stated in Credits. The map is cross-checked in CI for local-path existence and manifest URL consistency. The historical commit is absent for most adapted rows. Current upstream HEADs are now recorded separately to make future drift checks possible. This does **not** reconstruct the historical source revision for those adaptations.
 
 ## Historical pin coverage
 
@@ -54,4 +54,4 @@ A pin in an `UPSTREAM.md` file is not by itself proof that the corresponding sou
 6. For unresolved historical source revisions, retain an explicit `unresolved` status. Never substitute today's upstream HEAD.
 
 ## Conclusion
-The repository now has a useful and honest upstream-head baseline and one verified exact source comparison. The full historical source-to-source audit is still open for the remaining adapted code. No legal-compliance or full source-equivalence claim is made.
+The repository now has a useful and honest upstream-head baseline and one verified exact source comparison. The source map and CI consistency check are now in place. One copied helper has been compared exactly against its pinned upstream source and has regression coverage. The full historical source-to-source audit is still open for the remaining adapted code. No legal-compliance or full source-equivalence claim is made.
