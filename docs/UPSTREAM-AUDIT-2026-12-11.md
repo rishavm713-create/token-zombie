@@ -1,161 +1,188 @@
-# Token Zombie upstream repository and provenance audit
+# Token Zombie upstream provenance and repository quality audit
 **Audit date:** 2026-12-11  
-**Base audited:** `main` snapshot read through GitHub API  
-**Working branch:** `audit/upstream-provenance-quality`  
-**Purpose:** Verify which external repositories TZ credits, what the project says it takes from them, whether provenance/licence files exist, and fix repository-quality defects found during the pass.
+**Repository reviewed:** https://github.com/rishavm713-create/token-zombie  
+**Base:** `main` at audit start  
+**Scope:** GitHub provenance records, NOTICE, root and third-party licences, source-file attribution headers, optional OSS adapter registry, vendored/reference directories and upstream GitHub repository metadata.
+
+> This is a technical provenance and repository-maintenance audit, not a legal opinion or a complete source-code similarity scan. It distinguishes direct adaptations, copied files, idea-only references, optional adapters, and unrelated transitive dependencies. A repository's presence under `third_party/` does not by itself mean its code is imported into TZ Core.
 
 ## Executive summary
+- `docs/CREDITS.md` names **43 upstream GitHub repositories** in its main table.
+- The `third_party/` tree contains **63 top-level upstream-related directories**. These include licence-only folders, full optional adapter snapshots, research notes and bundled dependency material; they are not 63 active runtime dependencies.
+- `NOTICE` contains additional optional integrations and idea-only references not represented in the Credits table. Its own claim that the Credits page covers every NOTICE project was therefore too broad.
+- The core attribution model is generally strong: many adapted files identify the upstream file, licence, copyright and local changes. Some references explicitly say idea-only or clean-room.
+- Confirmed documentation defects: old Harbor / Terminal-Bench source URLs in NOTICE and the Terminal-Bench code header; fast-anything is dual-licensed upstream but some records described only one of its two licence choices.
+- Confirmed opt-in safety defect: several entries in `catalog/oss-registry.json` had per-tool `default: on` flags even though the registry and `bin/tzoss.py` say all optional adapters start OFF. The runtime uses those per-tool flags, so the top-level `default: off` was not sufficient.
+- No evidence in this metadata/documentation pass establishes that the AGPL-3.0 Claude Squad source is copied. The repository records behaviour-only use and retains a provenance note.
+- Context Mode and Serena are explicitly treated as clean-room/idea-only due to missing single SPDX licence metadata; do not vendor their source without a fresh licence review.
+- Some optional adapters execute third-party CLIs or load third-party scripts. Their safety, update, and allow-list boundaries deserve ongoing tests.
 
-The repository contains substantially more upstream material than the headline feature credits suggest:
-- 43 project rows in `docs/CREDITS.md`.
-- 62 top-level directories under `third_party/`.
-- 55 GitHub repository links in `NOTICE` (some repeated or grouped).
-- Core attribution is distributed across `NOTICE`, `docs/CREDITS.md`, `docs/UPSTREAM-INVENTORY.md`, source-file headers and optional adapter snapshots.
+## 1. Source inventory
 
-This audit reconciled the published provenance records and inspected the repository tree, the legal notices, the project credit table, selected source headers, the contributor/security rules and benchmark method. It is a first-pass provenance and repository-quality audit—not a full legal opinion or a line-by-line diff of every upstream source tree.
+### 1.1 Core adapted / referenced repositories (43)
+These are the repositories linked in the current `docs/CREDITS.md` core table. Their individual source-to-TZ mapping is recorded there and in `NOTICE`.
 
-## Complete third_party directory inventory
+1. 23blocks-OS/ai-maestro
+2. affaan-m/ECC
+3. Aider-AI/aider
+4. anthropics/skills
+5. ast-grep/ast-grep
+6. ccusage/ccusage
+7. DietrichGebert/ponytail
+8. EL4CTEO/fast-anything
+9. elementalsouls/Claude-BugHunter
+10. EveryInc/compound-engineering-plugin
+11. Fission-AI/OpenSpec
+12. gastownhall/beads
+13. harbor-framework/harbor
+14. harbor-framework/terminal-bench-1
+15. headroomlabs-ai/headroom
+16. HKUDS/CLI-Anything
+17. humanlayer/humanlayer
+18. jokim1/karpathy-skills
+19. kenryu42/cc-safety-net
+20. langfuse/langfuse
+21. mattpocock/skills
+22. microsoft/TokenEconomizer
+23. mksglu/context-mode
+24. morluto/rea
+25. obra/superpowers
+26. OpenHands/software-agent-sdk
+27. oraios/serena
+28. OthmanAdi/planning-with-files
+29. parcadei/Continuous-Claude-v3
+30. rtk-ai/rtk
+31. ruvnet/ruflo
+32. sirmalloc/ccstatusline
+33. smtg-ai/claude-squad
+34. SWE-agent/mini-swe-agent
+35. SWE-bench/SWE-bench
+36. SylphxAI/repomap
+37. thedotmack/claude-mem
+38. tree-sitter/tree-sitter
+39. ultraworkers/claw-code
+40. vercel-labs/agent-skills
+41. Yeachan-Heo/oh-my-claudecode
+42. yvgude/lean-ctx
+43. zilliztech/memsearch
 
-The 62 directories present in `third_party/` at the audited main snapshot:
+This is not a list of 43 copied libraries. The records mix adapted code, verbatim small functions, parity fixtures, behaviour ports, ideas only, and clean-room implementations. See the per-file descriptions in `docs/CREDITS.md` and `NOTICE`.
 
-`agent-skills`, `ai-maestro`, `aider`, `anthropic-skills`, `askills`, `ast-grep`, `beads`, `bughunter`, `cache-tax`, `caveman`, `cc-safety-net`, `ccstatusline`, `ccusage`, `claude-hud`, `claude-mem`, `claude-squad`, `claw-code`, `cli-anything`, `compound-engineering`, `context-mode`, `context7`, `continuous-claude`, `ecc`, `elephant-goldfish-model`, `everything-claude-code`, `fast-anything`, `gortex`, `graphify`, `harbor`, `harness2`, `harper`, `headroom`, `humanlayer`, `karpathy`, `langfuse`, `lean-ctx`, `liteparse`, `llama.cpp`, `llmlingua`, `markitdown`, `mattpocock-skills`, `memsearch`, `mini-swe-agent`, `oh-my-claudecode`, `openhands`, `openspec`, `planning-with-files`, `ponytail`, `rea`, `repomap`, `repomix`, `ripwire`, `rtk`, `ruflo`, `security-audit-skill`, `serena`, `single-agent-loop-kit`, `superpowers`, `swe-bench`, `tokeneconomizer`, `tokensave`, `tree-sitter`.
+### 1.2 Additional optional adapters and references in NOTICE
+The following projects are named in NOTICE beyond the 43 core rows. Optional adapter state is defined by `catalog/oss-registry.json`; most are on-demand, not automatically injected into a Claude Code session.
 
-A directory does not imply that its code is bundled into the default runtime. The project describes some as optional adapters, reference-only material, findings, provenance records or ideas. Check the relevant `NOTICE` entry and adapter registry before treating a directory as an active dependency.
-
-## Core projects and claimed TZ touchpoints
-
-The canonical project-by-project table remains [docs/CREDITS.md](CREDITS.md), and the legal notice remains [NOTICE](../NOTICE). The 43 rows cover:
-
-- 23blocks-OS/ai-maestro
-- affaan-m/ECC
-- Aider-AI/aider
-- anthropics/skills
-- ast-grep/ast-grep
-- ccusage/ccusage
-- DietrichGebert/ponytail
-- EL4CTEO/fast-anything
-- elementalsouls/Claude-BugHunter
-- EveryInc/compound-engineering-plugin
-- Fission-AI/OpenSpec
-- gastownhall/beads
-- harbor-framework/harbor
-- harbor-framework/terminal-bench-1
-- headroomlabs-ai/headroom
-- HKUDS/CLI-Anything
-- humanlayer/humanlayer
-- jokim1/karpathy-skills
-- kenryu42/cc-safety-net
-- langfuse/langfuse
-- mattpocock/skills
-- microsoft/TokenEconomizer
-- mksglu/context-mode
-- morluto/rea
-- obra/superpowers
-- OpenHands/software-agent-sdk
-- oraios/serena
-- OthmanAdi/planning-with-files
-- parcadei/Continuous-Claude-v3
-- rtk-ai/rtk
-- ruvnet/ruflo
-- sirmalloc/ccstatusline
-- smtg-ai/claude-squad
-- SWE-agent/mini-swe-agent
-- SWE-bench/SWE-bench
-- SylphxAI/repomap
-- thedotmack/claude-mem
-- tree-sitter/tree-sitter
-- ultraworkers/claw-code
-- vercel-labs/agent-skills
-- Yeachan-Heo/oh-my-claudecode
-- yvgude/lean-ctx
-- zilliztech/memsearch
-
-The source attribution table names the corresponding TZ files and describes whether code was copied, ported, independently rebuilt, or used only as an idea. The actual source headers should remain the final cross-check when a table and a file disagree.
-
-## Optional adapter / research sources
-
-The 62 vendored/reference directories also include optional or research integrations named in NOTICE, including Caveman, Ponytail, LLMLingua, Repomix, MarkItDown, single-agent-loop-kit, Graphify, Gortex, TokenSave, Claude-Mem, Planning with Files, ECC, Ripwire, Cache Tax, Claude HUD, Cloudflare security-audit-skill, llama.cpp and Headroom, plus related agent/rules repositories. Their presence must not be described as default dependencies without checking the registry and execution path.
-
-## Findings and corrections made on this branch
-
-### 1. Missing Terminal-Bench licence copy — corrected
-- `docs/UPSTREAM-INVENTORY.md` marked the Terminal-Bench modified port as having no licence copy.
-- The public `harbor-framework/terminal-bench-1` repository reports Apache-2.0 and contains a root `LICENSE`.
-- Added the retrieved Apache-2.0 text at `third_party/terminal-bench/LICENSE`.
-- Updated the inventory to record the copy.
-
-### 2. Terminal-Bench source identity mismatch — documented, not silently resolved
-- `bin/tztbench.py` and `NOTICE` historically named `laude-institute/terminal-bench`.
-- `docs/CREDITS.md` and `docs/UPSTREAM-INVENTORY.md` named `harbor-framework/terminal-bench-1`.
-- The currently inspected README in `harbor-framework/terminal-bench-1` still links to the historical Laude Institute URL, while its current repository reports Apache-2.0.
-- Updated the source header and NOTICE to show both the original project URL and the currently inspected public repository. The exact historical commit ancestry should still be verified before treating the two repository identities as legally identical.
-
-### 3. Langfuse licence classification — corrected
-- GitHub does not expose a simple SPDX licence field for Langfuse, but its root `LICENSE` is explicit: content outside `ee/` is MIT; the `ee/` directories are separately licensed.
-- TZ's `bin/tztrace.py` header identifies selected source paths and says no `ee/` code is used.
-- Updated the inventory to state the scoped MIT terms instead of saying the licence is unclear. This does not authorize use of any `ee/` content.
-
-### 4. Duplicate/malformed import comment in tzhandoff — cleaned
-- `bin/tzhandoff.py` had the `tzutf8` import comment and the regular import statement concatenated on one physical line, followed by the same import again.
-- Cleaned it to one standalone `tzutf8` import and one regular import line. This is a no-behaviour cleanup; the existing handoff test suite should still be run.
-
-## Licence and provenance risk register
-
-| Area | Observed state | Required follow-up |
+| Upstream | TZ use / disposition | Licence recorded in repository |
 |---|---|---|
-| Apache/MIT modified ports | NOTICE generally names source, licence, copyright and TZ touchpoint; licence copies are kept under third_party. | Check every modified port against the exact upstream revision it was derived from; retain required copyright and modification notices. |
-| Planning-with-files | NOTICE explicitly says `tail_lines` was copied verbatim and identifies the MIT permission notice. | Keep the MIT notice with the copied substantial portion; verify no additional copied functions are missing from attribution. |
-| anthropics/skills | Only the skill-creator component is claimed; NOTICE says Apache-2.0 for that component and no root licence. | Keep the scope narrow; confirm the bundled `third_party/askills/LICENSE` matches the exact skill-creator component and source revision. |
-| Langfuse | Root custom licence is MIT outside `ee/`; separate `ee/LICENSE` governs excluded paths. | Maintain a file-level allow-list and confirm no `ee/` code is included in TZ-derived code. |
-| context-mode / serena | NOTICE says no code, prompts or assets copied; clean-room behaviour rebuilds. | Preserve independent implementation history and avoid importing unlicensed text/code in future changes. |
-| claude-squad | AGPL-3.0 is named but the use is documented behaviour only; no source/text/assets copied. | Keep it clearly labelled idea/reference only and re-check if any implementation is later imported. |
-| third_party snapshots | 62 directories include licence, NOTICE, UPSTREAM, PROVENANCE, FINDINGS and reference-only content in different combinations. | Add a machine-checkable manifest with repo URL, commit SHA, retrieval date, licence path, inclusion mode and update policy. Current tree alone does not prove exact source revisions. |
-| trademarks/assets | NOTICE says project names/logos are not licensed as trademarks; third-party audio has a separate provenance note. | Keep trademark and asset permissions separate from software copyright licences; obtain evidence for any asset whose rights are based only on a public uploader's claim. |
+| JuliusBrussee/caveman | Optional local validation/style adapter; selected scripts vendored; compression command deliberately not used. | Apache-2.0 |
+| DietrichGebert/ponytail | Optional rules and codebase-map adapter; selected content/scripts vendored. | MIT |
+| microsoft/LLMLingua | Optional lossy prompt-compression adapter; model download on first use. | MIT |
+| yamadashy/repomix | Optional local-directory packing adapter; npm package installed separately. | MIT |
+| microsoft/markitdown | Optional local file-to-Markdown adapter; package installed separately. | MIT |
+| anthropics/single-agent-loop-kit | Offline smoke evaluation and on-demand skill reference. | Apache-2.0 |
+| Graphify-Labs/graphify | Optional graph adapter allow-list. | Apache-2.0 / MIT components |
+| zzet/gortex | Optional graph adapter allow-list; binary installed separately. | Apache-2.0 |
+| tokensave-dev/tokensave-cli | Optional graph adapter allow-list; binary installed separately. | MIT |
+| redhat-et/ripwire | Optional graph adapter allow-list; binary installed separately. | Apache-2.0 |
+| karanb192/cache-tax | Keep-warm cost-planning idea and price table; no automatic pings. | MIT |
+| jarrodwatts/claude-hud | Statusline layout reference; TZ renderer is independent and not wired by default. | MIT |
+| ggml-org/llama.cpp | Explicit local-model CLI adapter; not auto-run. | MIT |
+| headroomlabs-ai/headroom | Status-only adapter; proxy is not started and telemetry is explicitly discussed. | Apache-2.0 |
+| DeadInternetStudios/100x-engineer-skill | Optional adapter invokes the user's separately installed CLI; not vendored. | MIT |
+| cloudflare/security-audit-skill | Security checklist reference / selected skill material. | MIT |
+| ciembor/agent-rules-books | Condensed rewrite of clean-code rules in optional catalog skill. | MIT |
+| microsoft/FreeHand | Idea-only reference for one-tool/short-prompt design. | MIT |
+| vercel-labs/agent-browser | Idea-only reference for compact page snapshots; TZ implementation is original. | Apache-2.0 |
+| anthropics/claude-plugins-official | Public README conventions used for hookify / bounded-loop behaviour; TZ implementation is original. | Apache-2.0 |
+| qybaihe/bla | Idea-only reference for read-only decoys and restore workflow. | MIT |
+| Google Research / harness2 | Idea-only reference; no code copied according to NOTICE. | Apache-2.0 |
+| anthropics/single-agent-loop-kit | Also used as a method reference; own wording and implementation. | Apache-2.0 |
+| 100x / DeadInternetStudios | Also referenced for per-block verification; TZ implementation is original. | MIT |
+| alexgreensh/token-optimizer | Explicitly NOT copied; clean-room design only. | PolyForm Noncommercial |
+| mksglu/context-mode | Clean-room behaviour description only; no source, prompts or assets copied. | No single licence assertion recorded |
+| oraios/serena | Clean-room symbol-navigation behaviour only; no source, prompts or docstrings copied. | No single licence assertion recorded |
+| claude-code-setup | Idea-only reference for recommendations; TZ implementation is original. | Apache-2.0 (as recorded) |
+| Anthropic Claude Code docs / engineering articles | Public documentation references, not code bundles. | Documentation terms; no source copied |
 
-## Repository engineering review
+The optional catalog currently has 15 named tool entries. Its adapters must remain opt-in and the registry description must not imply every referenced tool is installed or enabled.
 
-### Positive controls observed
-- `.github/CONTRIBUTING.md` requires Python standard library only, fake HOME tests, no weakened tests, regression coverage, privacy disclosure for network calls, truthful MEASURED/EST/UNKNOWN metrics and redacted evidence.
-- `.github/SECURITY.md` documents private vulnerability reporting, local data storage, local-only server binding, token/Host checks, CSP, static-scan limitations and installer boundaries.
-- `docs/COMPAT.md` correctly limits verified integration claims to Claude Code; other host adapters are marked experimental/rules-only or explicitly untested.
-- `docs/BENCHMARK-METHOD.md` clearly states that the controlled real-session A/B has zero real trials recorded and that offline replay/matrix results do not establish provider-token savings or task quality.
+### 1.3 Top-level third_party directories (63)
+The current tree includes these 63 directories. This inventory is intentionally separate from the direct-adaptation table: several folders are only licence/provenance copies or research material, while others contain optional tool source trees.
 
-### Gaps / next audit phase
-1. There is no single machine-readable upstream manifest with immutable commit SHAs for all 62 directories.
-2. The inventory was generated from NOTICE wording and file-path checks; that does not prove code equivalence, licence compatibility or that every modified file header is complete.
-3. `docs/UPSTREAM-INVENTORY.md` reports some source files without direct test-name matches. That is a test-discovery signal, not proof of untested code; inspect test coverage and add focused regression tests for the specific functions.
-4. The test suite was not executed during this GitHub API-only pass. CI must pass before merge.
-5. Exact source revisions for several third_party snapshots and historical transfers remain unverified.
-6. The top-level Apache-2.0 licence and separate proprietary SUTRA INTELLIGENCE claims need a human legal review of scope, especially around copied MIT portions and prior MIT releases. This audit is not legal advice.
+`agent-skills`, `ai-maestro`, `aider`, `anthropic-skills`, `askills`, `ast-grep`, `beads`, `bughunter`, `cache-tax`, `caveman`, `cc-safety-net`, `ccstatusline`, `ccusage`, `claude-hud`, `claude-mem`, `claude-squad`, `claw-code`, `cli-anything`, `compound-engineering`, `context-mode`, `context7`, `continuous-claude`, `ecc`, `elephant-goldfish-model`, `everything-claude-code`, `fast-anything`, `gortex`, `graphify`, `harbor`, `harness2`, `harper`, `headroom`, `humanlayer`, `karpathy`, `langfuse`, `lean-ctx`, `liteparse`, `llama.cpp`, `llmlingua`, `markitdown`, `mattpocock-skills`, `memsearch`, `mini-swe-agent`, `oh-my-claudecode`, `openhands`, `openspec`, `planning-with-files`, `ponytail`, `rea`, `repomap`, `repomix`, `ripwire`, `rtk`, `ruflo`, `security-audit-skill`, `serena`, `single-agent-loop-kit`, `superpowers`, `swe-bench`, `terminal-bench`, `tokeneconomizer`, `tokensave`, `tree-sitter`.
 
-## Validation status
+A path-level check found licence or provenance evidence in 61 of the 63 top-level directories. The remaining `third_party/anthropic-skills/` contains only a README stating that GitHub reports no repository-level licence and that no skill text or scripts are copied; the separate `third_party/askills/LICENSE` covers the specifically adapted skill-creator validator. Keep this distinction explicit.
 
-- GitHub API reads confirmed the base-branch tree, credits, NOTICE, upstream inventory, contributor/security guidance, compatibility statement and benchmark caveats.
-- The Apache-2.0 licence was retrieved from the currently published Terminal-Bench repository and added to this branch.
-- Four source/docs files were updated on the audit branch; no change was made to `main`.
-- No local clone, shell test run, source-level test execution, dependency build, or live Claude Code session test was performed.
-- CI results must be checked after GitHub finishes the PR workflows.
+The exact vendored files, pinned commits and dependency closure should be maintained per directory. For example, Gortex, Graphify, Ripwire and Tokensave have explicit `UPSTREAM.md` pins and say full source is not vendored; caveman, LLMLingua, MarkItDown, Repomix, TokenEconomizer and single-agent-loop-kit have larger optional/reference trees. Do not describe the whole `third_party/` tree as one dependency set.
 
-## Next engineering priorities
+## 2. Upstream metadata checks
+GitHub repository metadata was queried for all 43 core rows on 2026-12-11. The snapshot showed all 43 repositories were non-archived at query time. It is not a source-code review and stars/push dates are not a quality score.
 
-**P0**
-- Create `third_party/UPSTREAM-MANIFEST.json` with immutable source URLs/commit SHAs, licence, local path, use mode (copied/modified/idea/reference/optional), TZ touchpoints, and retrieval date.
-- Add a checker that validates each manifest entry has a matching NOTICE entry, expected licence/NOTICE/PROVENANCE file and a real local directory.
-- Review the verbatim Planning-with-files function and every modified port against its source revision.
+Examples of metadata requiring careful interpretation:
+- GitHub returns `NOASSERTION` for Langfuse, Context Mode and Serena even though repository-local licence texts / component scopes are described in TZ's NOTICE. Preserve the component-level distinction; do not infer a whole-repository licence from one folder.
+- Anthropic Skills and Vercel Agent Skills have no root licence assertion in the API. TZ records the specific skill-creator subdirectory licence for the adapted validator, and records no copying from Agent Skills.
+- Claude Squad is AGPL-3.0. TZ says behaviour-only, no source/text/assets copied; keep it that way unless a separate compatibility and legal review is completed.
+- RTK has mixed licensing. TZ explicitly excludes the BUSL-1.1 engine/proxy and only adapts the Apache-2.0 CLI/OSS portion.
+- fast-anything's upstream repository contains both `LICENSE-MIT` and `LICENSE-APACHE`. The vendored `third_party/fast-anything/LICENSE` is MIT. The TZ source header's MIT attribution is valid; the index should describe the upstream as dual-licensed rather than say only Apache or only MIT.
 
-**P1**
-- Add targeted tests for files/functions flagged by the inventory, beginning with tzrules/tzlevel and the affected adapters.
-- Add a scheduled provenance refresh report that flags upstream changes but never auto-updates vendored code.
-- Verify all 62 snapshots' upstream remotes and immutable commits.
+## 3. Confirmed fixes applied in this audit branch
+1. Canonicalized Harbor and Terminal-Bench source URLs to the current GitHub repositories used by TZ: `harbor-framework/harbor` and `harbor-framework/terminal-bench-1`. Updated the Terminal-Bench source header to match.
+2. Clarified fast-anything as dual-licensed upstream (MIT OR Apache-2.0); retained the local MIT licence copy and MIT source attribution.
+3. Expanded the Credits page to explain its scope and link the complete provenance audit, including optional adapters and idea-only references.
+4. Removed all per-tool `default: on` values from the optional OSS registry so all 15 adapters now start OFF; users must explicitly run `tz oss on NAME` before `tz oss run NAME`.
+5. Added a regression check to `tests/test_oss_b.sh` for default-off, explicit enable and disable behaviour. The repository's test policy says these adapter tests are not to be run without owner approval, so this audit did not execute them.
 
-**P2**
-- Publish an upstream contribution policy and a per-upstream issue/PR tracker. Contribute fixes upstream only after maintainers' contribution rules and the exact reusable changes are checked.
+## 4. Findings and remediation priorities
 
-## Source of truth
-- [NOTICE](../NOTICE)
-- [Credits](CREDITS.md)
-- [Upstream inventory](UPSTREAM-INVENTORY.md)
-- [Contributing](../.github/CONTRIBUTING.md)
-- [Security](../.github/SECURITY.md)
-- [Compatibility](COMPAT.md)
-- [Benchmark method](BENCHMARK-METHOD.md)
+### P0 — release-blocking provenance hygiene
+- Keep `NOTICE`, `docs/CREDITS.md`, source headers, third-party licence copies, and optional registry in sync.
+- The default-off registry fix is important: do not reintroduce per-tool `default: on` values unless the product's opt-in contract is deliberately changed and reviewed.
+- For every adapted file, retain upstream URL, exact upstream file/function, copyright/licence, adaptation type and material changes. Do not label an idea-only implementation as copied code.
+- For every vendored source tree, pin a commit and preserve its licence and notices. If there is no licence, do not vendor source or assets.
+- Add an automated provenance consistency check that detects referenced repository/path mismatches, missing licence files, and uncredited source directories.
+- Review source-file headers against the exact upstream revisions, especially the larger ports: Aider, OpenSpec, CLI-Anything, HumanLayer, RTK, TokenEconomizer, Langfuse, Claude-Mem, Memsearch, ccusage and ccstatusline.
+
+### P1 — optional adapter security and supply chain
+- Preserve default-off/on-demand behaviour for external tools; test that adapters do not install plugins, register hooks, start daemons, open proxies or enable telemetry implicitly.
+- Review command allow-lists in `bin/tzoss_graph.py` per subcommand and per flag. Its own header notes the current allow-list is first-argument-only and should be tightened if upstream CLIs add dangerous flags.
+- Pin package versions and checksums for separately installed CLIs; make update and uninstall paths explicit.
+- Keep LLMLingua's model download, Repomix local-path restriction, MarkItDown plugin disabling and Headroom's status-only posture covered by tests.
+- Test file-path containment, symlink behaviour, subprocess argument handling, timeouts, environment inheritance and telemetry variables for every adapter.
+
+### P1 — vendored source and licence maintenance
+- Add a generated inventory containing directory, upstream URL, commit/tag, licence expression, vendored file count, runtime status and responsible adapter.
+- Separate `third_party/` into clear categories (adapted-source licences, optional tool source, fixtures, research-only notes) over time; avoid a disruptive move without updating paths/tests.
+- Verify all nested dependencies and notices for large upstream trees (especially Gortex/Ripwire, MarkItDown, Repomix, LLMLingua and TokenEconomizer).
+- Re-check the sound asset's permission evidence and retain the exact source, creator statement and allowed-use terms. A video description claiming "free to use" is not a substitute for a clear licence grant if the terms are ambiguous.
+
+### P2 — GitHub project quality
+- Keep Apache-2.0 root licence and NOTICE aligned; the separate SUTRA document must not imply proprietary terms override the root OSS licence.
+- Publish a clear "what is first-party vs optional upstream" page.
+- Add a scheduled upstream drift report for pinned source snapshots and licences.
+- Make CI run provenance checks alongside the existing test suite.
+- Ensure GitHub Security Policy, CODEOWNERS, issue templates and contribution instructions reflect the current maintainers and supported host matrix.
+
+## 5. Source-to-code map
+The primary mapping is in `docs/CREDITS.md` and the per-file headers. Key adaptation clusters include:
+- Ranking / repo maps: Aider, Repomap, Tree-sitter.
+- Tool output and compression: RTK, Headroom, lean-ctx, TokenEconomizer.
+- Planning / handoff / workflow: planning-with-files, OpenSpec, Continuous-Claude, HumanLayer, oh-my-claudecode, compound-engineering.
+- Safety / security: cc-safety-net, Harbor redaction, REA, Claude-BugHunter, Cloudflare security-audit-skill.
+- Usage / budget / telemetry: ccusage, ccstatusline, Ruflo, Langfuse.
+- Memory / observations: Claude-Mem, Memsearch.
+- Evaluation / agent loops: mini-swe-agent, OpenHands, SWE-bench, Terminal-Bench, single-agent-loop-kit.
+
+## 6. What this audit does not claim
+- It is not a legal opinion, SPDX certification, SBOM, malware scan, full dependency vulnerability scan or similarity-plagiarism scan.
+- It does not prove every adaptation is line-by-line equivalent or that every upstream branch is the exact revision originally studied.
+- GitHub stars, commit dates and API licence labels are metadata snapshots, not quality or legal conclusions.
+- The optional adapter directories are not all active dependencies. Many are opt-in or reference-only.
+- No local test suite was run through this GitHub API-only pass. CI status must be checked separately after the PR is opened.
+
+## 7. Primary repository records
+- `NOTICE`
+- `LICENSE`
+- `docs/CREDITS.md`
+- `catalog/oss-registry.json`
+- `docs/legal/LICENSE-SUTRA-INTELLIGENCE.md`
+- `third_party/*/UPSTREAM.md`, `PROVENANCE.txt`, `NOTICE` and `LICENSE` files
+- Source headers in `bin/tz*.py`

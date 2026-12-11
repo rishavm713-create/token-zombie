@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rishavm713-create/token-zombie/blob/main/third_party/UPSTREAM-MANIFEST.schema.json",
+  "title": "Token Zombie upstream manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "repository",
+    "snapshot_basis",
+    "counts",
+    "policy",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "repository": {
+      "type": "string",
+      "format": "uri"
+    },
+    "audit_branch": {
+      "type": "string"
+    },
+    "snapshot_basis": {
+      "type": "object",
+      "required": [
+        "ref",
+        "tree_sha",
+        "meaning"
+      ],
+      "properties": {
+        "ref": {
+          "type": "string"
+        },
+        "tree_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "meaning": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts": {
+      "type": "object",
+      "required": [
+        "third_party_directories",
+        "third_party_files",
+        "with_local_license_marker",
+        "with_explicit_provenance_record",
+        "with_upstream_commit_pin",
+        "with_upstream_url",
+        "with_upstream_latest_head",
+        "with_upstream_head_lookup_unresolved"
+      ],
+      "properties": {
+        "third_party_directories": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "third_party_files": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_local_license_marker": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_explicit_provenance_record": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_upstream_commit_pin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_upstream_url": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_upstream_latest_head": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_upstream_head_lookup_unresolved": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "policy": {
+      "type": "object",
+      "required": [
+        "unknown_upstream_commits",
+        "unknown_relationship",
+        "updates",
+        "license"
+      ],
+      "properties": {
+        "unknown_upstream_commits": {
+          "type": "string"
+        },
+        "unknown_relationship": {
+          "type": "string"
+        },
+        "updates": {
+          "type": "string"
+        },
+        "license": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "local_tree_sha",
+          "file_count",
+          "marker_files",
+          "licence_marker_present",
+          "provenance_record_present",
+          "provenance_record_files",
+          "upstream_url",
+          "upstream_commit",
+          "upstream_commit_status",
+          "relationship"
+        ],
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "local_tree_sha": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "file_count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "marker_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "licence_marker_present": {
+            "type": "boolean"
+          },
+          "provenance_record_present": {
+            "type": "boolean"
+          },
+          "provenance_record_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "upstream_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uri"
+          },
+          "upstream_commit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^([0-9a-f]{40})?$"
+          },
+          "upstream_commit_status": {
+            "enum": [
+              "pinned_in_local_provenance",
+              "not_recorded"
+            ]
+          },
+          "relationship": {
+            "enum": [
+              "explicitly_pinned_upstream",
+              "documented_reference_no_commit",
+              "idea_or_provenance_only",
+              "provenance_needs_review",
+              "unmapped_needs_review"
+            ]
+          },
+          "source_mapping_status": {
+            "enum": [
+              "mapped_from_existing_NOTICE_or_CREDITS_reference",
+              "review_required"
+            ]
+          },
+          "upstream_latest_head_sha": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "upstream_head_checked_at": {
+            "type": "string",
+            "format": "date"
+          },
+          "upstream_head_lookup_status": {
+            "enum": [
+              "observed_default_branch_head",
+              "lookup_unresolved"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

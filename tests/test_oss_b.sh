@@ -8,6 +8,12 @@ B=bin; T=$(mktemp -d); export TZ_HOME="$T/home" TZ_OSS_HOME="$T/none"; pass=0; f
 ok(){ if [ "$1" = 0 ]; then pass=$((pass+1)); else fail=$((fail+1)); echo "FAIL: $2"; fi; }
 has(){ grep -q -- "$1" <<<"$2"; }
 
+# registry defaults: every optional upstream adapter must start OFF
+o=$(python3 bin/tzoss.py status); if grep -q ' ON ' <<<"$o"; then ok 1 "all OSS adapters default off"; else ok 0 "all OSS adapters default off"; fi
+python3 bin/tzoss.py run ponytail rules >/dev/null 2>&1; [ $? -ne 0 ]; ok $? "OSS adapter run blocked until explicitly enabled"
+python3 bin/tzoss.py on ponytail >/dev/null; python3 bin/tzoss.py run ponytail rules | grep -q .; ok $? "OSS adapter runs after explicit enable"
+python3 bin/tzoss.py off ponytail >/dev/null; python3 bin/tzoss.py status | grep -q 'ponytail.*off'; ok $? "OSS adapter can be disabled again"
+
 # graph adapter: missing tools reported, refusals, howto
 o=$(python3 $B/tzoss_graph.py status); has "not installed" "$o"; ok $? "graph status"
 o=$(python3 $B/tzoss_graph.py run tokensave install 2>&1); has "not installed" "$o"; ok $? "graph run missing tool"

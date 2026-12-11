@@ -1,0 +1,1325 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-11",
+  "repository": "https://github.com/rishavm713-create/token-zombie",
+  "audit_branch": "audit/upstream-provenance-and-github-quality",
+  "snapshot_basis": {
+    "ref": "audit/upstream-provenance-and-github-quality",
+    "baseline_commit": "8f997437ce78132c754eecc6a94e5c9e7dfe54e1",
+    "baseline_tree_sha": "69c99abef9af842ec0a3c2eb665abf07fb67373e",
+    "meaning": "The baseline commit is the main branch snapshot used for the merge. Each local_tree_sha fingerprints the corresponding TZ third_party directory in the merged tree; these are not upstream commit IDs."
+  },
+  "counts": {
+    "third_party_directories": 63,
+    "third_party_files": 1609,
+    "with_local_license_marker": 59,
+    "with_explicit_provenance_record": 13,
+    "with_upstream_commit_pin": 8,
+    "with_upstream_url": 63,
+    "with_upstream_latest_head": 63,
+    "with_upstream_head_lookup_unresolved": 0
+  },
+  "policy": {
+    "unknown_upstream_commits": "null means no immutable upstream commit was found in the directory's local UPSTREAM/PROVENANCE record. Do not infer from local tree SHA.",
+    "unknown_relationship": "unmapped_needs_review means the source-to-directory mapping must be manually resolved against NOTICE, CREDITS, registry and file headers.",
+    "updates": "monitor-only; never auto-import upstream changes",
+    "license": "marker presence is not a licence compatibility conclusion; inspect exact component and scope",
+    "relationship_note": "documented_reference_no_commit means URL is sourced from NOTICE/CREDITS or a local UPSTREAM/PROVENANCE record, but no immutable source commit is recorded; review is required before upgrading to pinned.",
+    "manifest_validation": "scripts/check_upstream_manifest.py checks local directory SHA, file counts and marker inventory against a checked-out Git ref."
+  },
+  "entries": [
+    {
+      "path": "third_party/agent-skills",
+      "local_tree_sha": "a905f7005d37bac1eacda5767309ce902e4c9613",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/agent-skills/PROVENANCE.txt"
+      ],
+      "licence_marker_present": false,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/agent-skills/PROVENANCE.txt"
+      ],
+      "upstream_url": "https://github.com/vercel-labs/agent-skills",
+      "upstream_commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/ai-maestro",
+      "local_tree_sha": "7b7615e059779cafc7804bcc3879f8ce716b7b0f",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/ai-maestro/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/23blocks-OS/ai-maestro",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "3682686a14e3c16f7824dc2a5028da0731fc6f4b",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/aider",
+      "local_tree_sha": "f62665e97b24a03c9fef0c51bf9b3ce02b486410",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/aider/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/Aider-AI/aider",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/anthropic-skills",
+      "local_tree_sha": "c1059371cb8ad6758121b42f25da01205f07cc34",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/anthropic-skills/README.md"
+      ],
+      "licence_marker_present": false,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/anthropics/skills",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/askills",
+      "local_tree_sha": "b2ec49cbc6ba9f407ad91b73829704426bfc1435",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/askills/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/anthropics/skills",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/ast-grep",
+      "local_tree_sha": "c434099ac572cf6daf1c961ce6454fb8f9ab53ea",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/ast-grep/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/ast-grep/ast-grep",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "4a2f300d27b47a3bf2bf84acc4a8386d44485af9",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/beads",
+      "local_tree_sha": "be1995bdb2c5257ef7c81362293de73f0f3380a5",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/beads/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/gastownhall/beads",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "fe6d3ca86ee1e9094861287a89946509d819f38d",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/bughunter",
+      "local_tree_sha": "44b15546591d571839cebd14525f09109d9e8cab",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/bughunter/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "552974dfb47a9bc7f2911be581e79cb48ef43130",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/cache-tax",
+      "local_tree_sha": "13bf5341cde10fe719b397253714c60b950dfe87",
+      "file_count": 7,
+      "marker_files": [
+        "third_party/cache-tax/LICENSE",
+        "third_party/cache-tax/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/karanb192/cache-tax",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "e9446e02127edb7bd038faa8247ac6e1af5bba14",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/caveman",
+      "local_tree_sha": "a484eda94ede8570391ce957086adff7a504142c",
+      "file_count": 229,
+      "marker_files": [
+        "third_party/caveman/LICENSE",
+        "third_party/caveman/NOTICE",
+        "third_party/caveman/README.md",
+        "third_party/caveman/shrink/LICENSE",
+        "third_party/caveman/shrink/NOTICE",
+        "third_party/caveman/shrink/README.md",
+        "third_party/caveman/skills/cavecrew/README.md",
+        "third_party/caveman/skills/caveman-commit/README.md",
+        "third_party/caveman/skills/caveman-compress/README.md",
+        "third_party/caveman/skills/caveman-help/README.md",
+        "third_party/caveman/skills/caveman-learn/README.md",
+        "third_party/caveman/skills/caveman-review/README.md",
+        "third_party/caveman/skills/caveman-stats/README.md",
+        "third_party/caveman/skills/caveman/README.md",
+        "third_party/caveman/skills/megacave/README.md",
+        "third_party/caveman/skills/ultracave/README.md",
+        "third_party/caveman/src/hooks/README.md",
+        "third_party/caveman/src/mcp-servers/caveman-shrink/LICENSE",
+        "third_party/caveman/src/mcp-servers/caveman-shrink/NOTICE",
+        "third_party/caveman/src/mcp-servers/caveman-shrink/README.md",
+        "third_party/caveman/src/plugins/opencode/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/JuliusBrussee/caveman",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/cc-safety-net",
+      "local_tree_sha": "f8fcc61c1fa8b68873a67b08cc11df4d807a4233",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/cc-safety-net/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/kenryu42/cc-safety-net",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "02f8007344edf62bd464944c8c6bf746168b30bd",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/ccstatusline",
+      "local_tree_sha": "49c22a383829183378b13938e7150fb1db145aac",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/ccstatusline/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/sirmalloc/ccstatusline",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "0c94df755665ed7794f082863821fd5f428cdf60",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/ccusage",
+      "local_tree_sha": "e5cd699fae08fda07e099a8cbb81eb2f26ea7836",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/ccusage/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/ccusage/ccusage",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "a2861158ee48ab98359e2decd8a9bded5332ac55",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/claude-hud",
+      "local_tree_sha": "348c1de17c0b7694c19b11ec7e9254a1556e9b8a",
+      "file_count": 5,
+      "marker_files": [
+        "third_party/claude-hud/LICENSE",
+        "third_party/claude-hud/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/jarrodwatts/claude-hud",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "4669accbf2e8530a2dd80bd992787146cc43c987",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/claude-mem",
+      "local_tree_sha": "112b26e2958b8f1b88ed155a30a9233659c6d172",
+      "file_count": 4,
+      "marker_files": [
+        "third_party/claude-mem/LICENSE",
+        "third_party/claude-mem/NOTICE",
+        "third_party/claude-mem/README.md",
+        "third_party/claude-mem/UPSTREAM.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/claude-mem/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/thedotmack/claude-mem",
+      "upstream_commit": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "d29bfbbadd2b78a901b95b6b0ff1fe184c3b8a85",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/claude-squad",
+      "local_tree_sha": "5e98aa8f9b5b1f5c6939e9d4e7cda1004a167a52",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/claude-squad/PROVENANCE.txt"
+      ],
+      "licence_marker_present": false,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/claude-squad/PROVENANCE.txt"
+      ],
+      "upstream_url": "https://github.com/smtg-ai/claude-squad",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "070eb9387cda2be2e64aa1a32ee81be160c457a1",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/claw-code",
+      "local_tree_sha": "f229c1d0f10a6363d786fff13f9846ead0dff111",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/claw-code/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/ultraworkers/claw-code",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "584e554fce03aa95299ae2491b8cef1fbfc02ae0",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/cli-anything",
+      "local_tree_sha": "e94a6aff36c1c06e7e753cbf21733a644a9e8d80",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/cli-anything/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/HKUDS/CLI-Anything",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "34f519533bc175d2fe287ab8316b0dd99bb9cc43",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/compound-engineering",
+      "local_tree_sha": "582e5e456043d1efab714b79a73e651b3676ea56",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/compound-engineering/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/EveryInc/compound-engineering-plugin",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "6e78c80ad2dfeb225c4a22ddaa1eb77ee14840d2",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/context-mode",
+      "local_tree_sha": "0082cc6d6517d2b83889203eb0dee1bdc7fe9c90",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/context-mode/LICENSE",
+        "third_party/context-mode/NOTICE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/mksglu/context-mode",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "46924fac6703d6169e9268184703e59f4b52550b",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/context7",
+      "local_tree_sha": "f83acc9712c1aaf7d82af95a67c5ad9c3f09f849",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/context7/LICENSE",
+        "third_party/context7/UPSTREAM.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/context7/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/upstash/context7",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "bd79dd99ee929d0dacd0265d69255c8955529b11",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/continuous-claude",
+      "local_tree_sha": "66474b616eccef7659fc1d05c40a188d8423a942",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/continuous-claude/LICENSE",
+        "third_party/continuous-claude/NOTICE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/parcadei/Continuous-Claude-v3",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "d07ff4b06b62f43771bc0c927d0211b734d6149e",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/ecc",
+      "local_tree_sha": "5a8c5ee22262d48abb21cd36ea4a20e292fcead0",
+      "file_count": 4,
+      "marker_files": [
+        "third_party/ecc/LICENSE",
+        "third_party/ecc/README.md",
+        "third_party/ecc/UPSTREAM.md",
+        "third_party/ecc/hooks/memory-persistence/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/ecc/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/affaan-m/ECC",
+      "upstream_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/elephant-goldfish-model",
+      "local_tree_sha": "5857b21072343391bc1330745d91a2acea204d24",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/elephant-goldfish-model/LICENSE",
+        "third_party/elephant-goldfish-model/UPSTREAM.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/elephant-goldfish-model/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/google/elephant-goldfish-model",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "239a763c596f45c9365de702320c29ddf9ab71fd",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/everything-claude-code",
+      "local_tree_sha": "4113898a863d495c37a273cda5c0f4770a2db714",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/everything-claude-code/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/affaan-m/ECC",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/fast-anything",
+      "local_tree_sha": "2048fe7b518b920f55486285f01593b0ff819af2",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/fast-anything/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/EL4CTEO/fast-anything",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "27cb75353acedd90265336cb78297d2052f60275",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/gortex",
+      "local_tree_sha": "6253537b6468144a87fdeb0a26c3ec633f235aa8",
+      "file_count": 5,
+      "marker_files": [
+        "third_party/gortex/NOTICE",
+        "third_party/gortex/README.md",
+        "third_party/gortex/UPSTREAM.md"
+      ],
+      "licence_marker_present": false,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/gortex/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/zzet/gortex",
+      "upstream_commit": "7fb34814f2a084799b9006c096eea77fc4b91d6d",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "e7ebcfeda4ee9aa535f1490bc7e668639d46fa82",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/graphify",
+      "local_tree_sha": "10e0955da6224df55885c11f91c5254321cefd51",
+      "file_count": 5,
+      "marker_files": [
+        "third_party/graphify/LICENSE",
+        "third_party/graphify/NOTICE",
+        "third_party/graphify/README.md",
+        "third_party/graphify/UPSTREAM.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/graphify/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/Graphify-Labs/graphify",
+      "upstream_commit": "da1245e367935c31d41d6ec99d9d9b6f6f213134",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "10e7522ede1b4ddd1421bdc6c710988dfe9bc35a",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/harbor",
+      "local_tree_sha": "f546ea0f26d5a88ec598a7f354583493a79356a8",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/harbor/LICENSE",
+        "third_party/harbor/NOTICE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/harbor-framework/harbor",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "77a3a305cda7b78305caf605c9ef21a883695344",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/harness2",
+      "local_tree_sha": "27a8a8feccf00fe5eb89ed37c204e5b2eaa78f4c",
+      "file_count": 3,
+      "marker_files": [
+        "third_party/harness2/LICENSE",
+        "third_party/harness2/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/google-research/harness2",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "6868817518876de8fd170c6a8354daca273b6191",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/harper",
+      "local_tree_sha": "61b8a7809d0b3d200cd253604ab034806cc641ff",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/harper/LICENSE",
+        "third_party/harper/UPSTREAM.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/harper/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/Automattic/harper",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "a08c1db84af25b524fe7737b4ae02f6eb297a83d",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/headroom",
+      "local_tree_sha": "6a567061df6891ffa0c28c881bc7ad2d81aa1584",
+      "file_count": 5,
+      "marker_files": [
+        "third_party/headroom/LICENSE",
+        "third_party/headroom/NOTICE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/headroomlabs-ai/headroom",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "b3efcc954d55287763bdae3a826624ae883e7d95",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/humanlayer",
+      "local_tree_sha": "f62665e97b24a03c9fef0c51bf9b3ce02b486410",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/humanlayer/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/humanlayer/humanlayer",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "08f6748f390ce95281da36eb2e568ae04f55b09f",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/karpathy",
+      "local_tree_sha": "4d7a9d8bcc9a3ef8cbdd4523f53f67423d9d0b92",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/karpathy/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/jokim1/karpathy-skills",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "55b9f0a9e5f08e94e5ad1b7c2cd5fbd3fe6fa0e3",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/langfuse",
+      "local_tree_sha": "ae845e53d1fa1585918f4fe3f9b47d63538cd863",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/langfuse/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/langfuse/langfuse",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "11019d90c26e378da924f9f91557aba193d62fe1",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/lean-ctx",
+      "local_tree_sha": "6a3f530d00ff36aeb6656a7fdb05d4264457169a",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/lean-ctx/LICENSE",
+        "third_party/lean-ctx/NOTICE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/yvgude/lean-ctx",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "0c60f094dc3e0d165f1b088804ab7e4e7881f792",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/liteparse",
+      "local_tree_sha": "d53eb871f0f263e1f9aa7b476d081853bad2b6c3",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/liteparse/LICENSE",
+        "third_party/liteparse/UPSTREAM.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/liteparse/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/run-llama/liteparse",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "idea_or_provenance_only",
+      "upstream_latest_head_sha": "cb4ae524cdc1235226fb2e0e4b7002560ef05f57",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/llama.cpp",
+      "local_tree_sha": "91817400d5d519e07dae901ea93ddd1bdc594b7c",
+      "file_count": 4,
+      "marker_files": [
+        "third_party/llama.cpp/LICENSE",
+        "third_party/llama.cpp/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/ggml-org/llama.cpp",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "e43fe3ba5c48839c749b328a44ea35cd85ce93df",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/llmlingua",
+      "local_tree_sha": "87ec65910a9dbbe4653c5a38c9db43ebd56284a4",
+      "file_count": 65,
+      "marker_files": [
+        "third_party/llmlingua/LICENSE",
+        "third_party/llmlingua/README.md",
+        "third_party/llmlingua/experiments/llmlingua2/README.md",
+        "third_party/llmlingua/experiments/llmlingua2/data_collection/README.md",
+        "third_party/llmlingua/experiments/securitylingua/readme.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/microsoft/LLMLingua",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "2c6af3f84b9a8f85d6b0903ec13dbed26b7dccf8",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/markitdown",
+      "local_tree_sha": "78e2eadb5d5885f458fe948d92c4cc108d5180bb",
+      "file_count": 177,
+      "marker_files": [
+        "third_party/markitdown/LICENSE",
+        "third_party/markitdown/README.md",
+        "third_party/markitdown/packages/markitdown-mcp/README.md",
+        "third_party/markitdown/packages/markitdown-ocr/LICENSE",
+        "third_party/markitdown/packages/markitdown-ocr/README.md",
+        "third_party/markitdown/packages/markitdown-sample-plugin/README.md",
+        "third_party/markitdown/packages/markitdown/README.md",
+        "third_party/markitdown/packages/markitdown/tests/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/microsoft/markitdown",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "06dd724d5ea980f03a25de87a02f5d25c68addd3",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/mattpocock-skills",
+      "local_tree_sha": "1d68e241d3905ff440f8e819aad3d65e5c0f1bec",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/mattpocock-skills/LICENSE",
+        "third_party/mattpocock-skills/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/mattpocock/skills",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "5bcbabacf49c8158152a05ce361e0b5b846dd888",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/memsearch",
+      "local_tree_sha": "cd1c173a31ea4732aa2532318f4d035eb5fd7f70",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/memsearch/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/zilliztech/memsearch",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "e40301d10f668249a1a3c8b350d94c46a10348bd",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/mini-swe-agent",
+      "local_tree_sha": "b22c75c0bcae92ad99c61a3b0e6a35b7b45f1f93",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/mini-swe-agent/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/SWE-agent/mini-swe-agent",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "04d809ceab9df28f9adaed044884180159172930",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/oh-my-claudecode",
+      "local_tree_sha": "facb490a0cbf78f6ba1a8d6f46e752a8214d12c7",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/oh-my-claudecode/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "a1ae209c28689111e35f71886a04f4ebf61d3188",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/openhands",
+      "local_tree_sha": "b76c821c21f4e3e039303d898e88e90dac7ceac5",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/openhands/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/OpenHands/software-agent-sdk",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "6b9d1f4b05f77eab229b1b8decdeb80bb29aa1ee",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/openspec",
+      "local_tree_sha": "9c807e987a2b254ac483b3b5401f6935b1a63795",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/openspec/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/Fission-AI/OpenSpec",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "e6dd0c847fca55c3569f7c95a814fc7933ea4c0d",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/planning-with-files",
+      "local_tree_sha": "73b83e069153a865a5683dfa27aa39867fe50295",
+      "file_count": 11,
+      "marker_files": [
+        "third_party/planning-with-files/LICENSE",
+        "third_party/planning-with-files/README.md",
+        "third_party/planning-with-files/UPSTREAM.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/planning-with-files/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/OthmanAdi/planning-with-files",
+      "upstream_commit": "33994b7ba5cbf4cd6c8c2dd5ef8d5b6c78846793",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "e400c9c974a2c955d3b50ec00e3b5025ecd670ec",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/ponytail",
+      "local_tree_sha": "d4b50d662881a0e1a26f8aef742d274c55900d5a",
+      "file_count": 107,
+      "marker_files": [
+        "third_party/ponytail/LICENSE",
+        "third_party/ponytail/README.md",
+        "third_party/ponytail/examples/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/DietrichGebert/ponytail",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "14f133a35df6c6e629faaec19135c0aa79d05665",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/rea",
+      "local_tree_sha": "b88da1647d937c52aa2b6a8e2c66d248790adb4a",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/rea/LICENSE",
+        "third_party/rea/NOTICE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/morluto/rea",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "0b1760d30b9f272c4e674f518f029c8022db4551",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/repomap",
+      "local_tree_sha": "2855c3fe57bfd158d5d4f28e46e4b87dcf2f9dbd",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/repomap/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/SylphxAI/repomap",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "cbf7f4b5f15ebb37b35b7370630c9d7cd3d456cd",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/repomix",
+      "local_tree_sha": "a73aa0fda6e0c8301c58190a04d7f7e503a55a2e",
+      "file_count": 605,
+      "marker_files": [
+        "third_party/repomix/.carnet/README.md",
+        "third_party/repomix/LICENSE",
+        "third_party/repomix/README.md",
+        "third_party/repomix/browser/README.md",
+        "third_party/repomix/scripts/memory/README.md",
+        "third_party/repomix/src/core/treeSitter/queries/README.md",
+        "third_party/repomix/tests/integration-tests/fixtures/packager/inputs/simple-project/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/yamadashy/repomix",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "597d8773d6e8dd21203df1da02b9f17b957a4dd9",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/ripwire",
+      "local_tree_sha": "dbbb80711204b62214c315591350994ed17f033a",
+      "file_count": 4,
+      "marker_files": [
+        "third_party/ripwire/LICENSE",
+        "third_party/ripwire/README.md",
+        "third_party/ripwire/UPSTREAM.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/ripwire/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/redhat-et/ripwire",
+      "upstream_commit": "d0d7aabfa8251b7c3dba4806d5b1a162a3c24fbf",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "633c6927f24d4a27d085e97ba2cc7245d9b0c1c3",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/rtk",
+      "local_tree_sha": "73217c80880a48956167e20f7d1fb1af01660b09",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/rtk/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/rtk-ai/rtk",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "771733e79b5c1b654554a9344cabd14c75f32db1",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/ruflo",
+      "local_tree_sha": "d88620dbecb3576e03086a35c36e1eab104f6d7c",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/ruflo/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/ruvnet/ruflo",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "cff6df2693016e87e055058e05f3f622d87a37f2",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/security-audit-skill",
+      "local_tree_sha": "48f2db0bf0a2720d4b272b0a5128f49f50a1cca4",
+      "file_count": 21,
+      "marker_files": [
+        "third_party/security-audit-skill/LICENSE",
+        "third_party/security-audit-skill/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/cloudflare/security-audit-skill",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/serena",
+      "local_tree_sha": "b6b7a9bf6f7a454a737a00e4dd81802b0f059c35",
+      "file_count": 3,
+      "marker_files": [
+        "third_party/serena/LICENSE",
+        "third_party/serena/NOTICE",
+        "third_party/serena/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/oraios/serena",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "1ec1a711125928cdcc6bbb92acaac5b5893399bc",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/single-agent-loop-kit",
+      "local_tree_sha": "0b75c0c5e4448fbaf4d6f41d99398a4c1dc96c85",
+      "file_count": 214,
+      "marker_files": [
+        "third_party/single-agent-loop-kit/LICENSE",
+        "third_party/single-agent-loop-kit/README.md",
+        "third_party/single-agent-loop-kit/examples/support-desk/README.md",
+        "third_party/single-agent-loop-kit/examples/support-desk/example-run/README.md",
+        "third_party/single-agent-loop-kit/examples/support-desk/example-run/as-tool/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/anthropics/single-agent-loop-kit",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "c43796287b83bec847db923f07131d1cc8de750d",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/superpowers",
+      "local_tree_sha": "a7dd54af8d4f6b7bcebbd1190f6abaff6ca61bd2",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/superpowers/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/obra/superpowers",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/swe-bench",
+      "local_tree_sha": "f621b3ab015b09e23522f26e27c731bdc00254e4",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/swe-bench/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/SWE-bench/SWE-bench",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "02e7a74ffd0b707aab73d203fe87bdc7c76afc8e",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/terminal-bench",
+      "local_tree_sha": "8f57a99980891ccc68701b94b94342f7ae0e02d6",
+      "file_count": 1,
+      "marker_files": [
+        "third_party/terminal-bench/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/harbor-framework/terminal-bench-1",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "d28711d0da2675d0bb1d56de45ae5df6082438a3",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/tokeneconomizer",
+      "local_tree_sha": "dadec908dcfdccb9eea8003c2d6cefd24e1fafbb",
+      "file_count": 73,
+      "marker_files": [
+        "third_party/tokeneconomizer/LICENSE",
+        "third_party/tokeneconomizer/lib/tokeneconomizer/loopguard/README.md",
+        "third_party/tokeneconomizer/lib/tokeneconomizer/microskills/README.md",
+        "third_party/tokeneconomizer/lib/tokeneconomizer/plugin/README.md",
+        "third_party/tokeneconomizer/lib/tokeneconomizer/toolprune/README.md",
+        "third_party/tokeneconomizer/lib/tokeneconomizer/trace/README.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/microsoft/TokenEconomizer",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "7993da53b42288263e2837c96707a2fc30f90066",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/tokensave",
+      "local_tree_sha": "e087f4c784729dcdcf20134831c0a5f4b0fa4d49",
+      "file_count": 3,
+      "marker_files": [
+        "third_party/tokensave/LICENSE",
+        "third_party/tokensave/README.md",
+        "third_party/tokensave/UPSTREAM.md"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": true,
+      "provenance_record_files": [
+        "third_party/tokensave/UPSTREAM.md"
+      ],
+      "upstream_url": "https://github.com/tokensave-dev/tokensave-cli",
+      "upstream_commit": "90f8107f1ef5d428cc9de3e36503b605ac6cc55d",
+      "upstream_commit_status": "pinned_in_local_provenance",
+      "relationship": "explicitly_pinned_upstream",
+      "upstream_latest_head_sha": "18d90ca92efa4959a4b611caaf8f67b479198bfb",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    },
+    {
+      "path": "third_party/tree-sitter",
+      "local_tree_sha": "5e8372bfe98ea7a5bc8193b55c3a9ec3b0d14f5c",
+      "file_count": 2,
+      "marker_files": [
+        "third_party/tree-sitter/LICENSE"
+      ],
+      "licence_marker_present": true,
+      "provenance_record_present": false,
+      "provenance_record_files": [],
+      "upstream_url": "https://github.com/tree-sitter/tree-sitter",
+      "upstream_commit": null,
+      "upstream_commit_status": "not_recorded",
+      "relationship": "documented_reference_no_commit",
+      "source_mapping_status": "mapped_from_existing_NOTICE_or_CREDITS_reference",
+      "upstream_latest_head_sha": "da65989db879090f13ef4dc46fa77b5ea81a7d63",
+      "upstream_head_checked_at": "2026-12-11",
+      "upstream_head_lookup_status": "observed_default_branch_head"
+    }
+  ]
+}
