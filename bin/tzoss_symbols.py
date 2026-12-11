@@ -140,8 +140,13 @@ def main(argv):
             print('%d matches for %s' % (len(hits), a[1]))
             return 1
         _, s, e, _ = hits[0]
-        for i, l in enumerate(src.split('\n')[s - 1:e], s):
-            print('%d: %s' % (i, l))
+        shown = ['%d: %s' % (i, l) for i, l in enumerate(src.split('\n')[s - 1:e], s)]
+        print('\n'.join(shown))
+        try:  # [EST] reading one symbol instead of the whole file
+            import tzopt
+            tzopt.ledger('sym-body', max(0, len(src) - sum(len(x) + 1 for x in shown)), 'est', os.environ.get('CLAUDE_SESSION_ID', 'x'), 'sym body ' + a[1])
+        except Exception:
+            pass
         return 0
     if cmd == 'refs' and a:
         rx, n = re.compile(r'\b%s\b' % re.escape(a[0].split('.')[-1])), 0

@@ -322,14 +322,20 @@ def economizer(per, home=None):
     return int(tot)
 
 
-def block_reuse(since):
-    """[EST] tokens not re-written because a saved block was re-run (ledger kind block-reuse, written by tz block run)."""
+EST_KINDS = ('block-reuse', 'ctx-spill', 'sym-body')  # [EST] ledger kinds written by tz block run, ctx and sym
+
+
+def est_kinds(since):
+    """{kind: tokens} of the [EST] savings written by the optional tools in the window."""
+    out = dict.fromkeys(EST_KINDS, 0)
     try:
         led = json.load(open(os.path.expanduser('~/.claude/token-zombie/ledger.json'), encoding='utf-8'))
     except (OSError, ValueError):
-        return 0
-    return int(sum(e.get('tok', 0) for e in led if isinstance(e, dict) and e.get('kind') == 'block-reuse'
-                   and isinstance(e.get('t'), (int, float)) and e['t'] >= since))
+        return out
+    for e in led if isinstance(led, list) else []:
+        if isinstance(e, dict) and e.get('kind') in out and isinstance(e.get('t'), (int, float)) and e['t'] >= since:
+            out[e['kind']] += int(e.get('tok', 0))
+    return out
 
 
 def record(root=None, now=None, hours=24, out=None):
@@ -352,7 +358,7 @@ def record(root=None, now=None, hours=24, out=None):
             r[k] += t[k2]
         pd = os.path.basename(os.path.dirname(p))
         per[pd] = per.get(pd, 0) + t['turns']
-    parts = {'repeat': carry(root, since), 'economizer': economizer(per), 'block_reuse': block_reuse(since)}
+    parts = {'repeat': carry(root, since), 'economizer': economizer(per), **est_kinds(since)}
     r['parts'] = parts  # every source of saving [EST], one total: panel adds r['carry']
     r['carry'] = sum(parts.values())
     out = out or os.path.expanduser('~/.claude/token-zombie/usage.json')

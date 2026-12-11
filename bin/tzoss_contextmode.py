@@ -80,11 +80,23 @@ def digest(text, i):
     return '\n'.join(out)
 
 
+def _est_saving(kind, chars, src=''):
+    """[EST] chars kept out of the chat -> ledger (the bar adds est kinds into the one total). Never raises."""
+    try:
+        if chars > 0:
+            import tzopt
+            tzopt.ledger(kind, chars, 'est', os.environ.get('CLAUDE_SESSION_ID', 'x'), src)
+    except Exception:
+        pass
+
+
 def emit(text, limit):
     if len(text) <= limit:
         print(text, end='' if text.endswith('\n') else '\n')
         return
-    print(digest(text, save(text)))
+    d = digest(text, save(text))
+    print(d)
+    _est_saving('ctx-spill', len(text) - len(d), 'ctx: output kept out of chat')
 
 
 def bm25(chunks, q):
