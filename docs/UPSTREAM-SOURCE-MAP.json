@@ -1,0 +1,530 @@
+{
+  "schema_version": 1,
+  "generated_from": "docs/CREDITS.md",
+  "generated_at": "2026-12-11",
+  "scope": "43 core credits rows; optional adapters and idea-only references are listed separately in NOTICE and UPSTREAM-AUDIT.",
+  "counts": {
+    "core_projects": 43,
+    "local_paths": 45,
+    "with_historical_source_commit": 4,
+    "without_historical_source_commit": 39
+  },
+  "entries": [
+    {
+      "project": "23blocks-OS/ai-maestro",
+      "upstream_url": "https://github.com/23blocks-OS/ai-maestro",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzbackoff.py"
+      ],
+      "source_reference_notes": "bin/tzbackoff.py (crash restart adapted from lib/crash-restart.ts and services/crash-restart-service.ts).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "affaan-m/ECC",
+      "upstream_url": "https://github.com/affaan-m/ECC",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzbudget.py"
+      ],
+      "source_reference_notes": "bin/tzbudget.py (response-depth table and 25/50/75/100% options from skills/token-budget-advisor; stdlib rebuild, no code vendored).",
+      "historical_source_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+      "historical_source_revision_status": "recorded_in_local_provenance"
+    },
+    {
+      "project": "Aider-AI/aider",
+      "upstream_url": "https://github.com/Aider-AI/aider",
+      "licence_as_credited": "Apache-2.0",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzrank.py"
+      ],
+      "source_reference_notes": "bin/tzrank.py (definition/reference graph weighting and ranking adapted from aider/repomap.py RepoMap.get_ranked_tags; networkx PageRank replaced by a pure-Python power i",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "anthropics/skills",
+      "upstream_url": "https://github.com/anthropics/skills",
+      "licence_as_credited": "see NOTICE",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzaskills.py"
+      ],
+      "source_reference_notes": "bin/tzaskills.py validate_text, adapted from skills/skill-creator/scripts/quick_validate.py (modified: stdlib frontmatter reader, Claude Code keys accepted unless strict)",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "ast-grep/ast-grep",
+      "upstream_url": "https://github.com/ast-grep/ast-grep",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzsg.py"
+      ],
+      "source_reference_notes": "bin/tzsg.py (metavariable grammar and parity cases; the matcher is new).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "ccusage/ccusage",
+      "upstream_url": "https://github.com/ccusage/ccusage",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzusage.py"
+      ],
+      "source_reference_notes": "bin/tzusage.py blocks() (5-hour block rules) and usable() (auto-compact usable-context share); behaviour rebuilt, no code copied.",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "DietrichGebert/ponytail",
+      "upstream_url": "https://github.com/DietrichGebert/ponytail",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzdebt.py",
+        "bin/tz-start.py"
+      ],
+      "source_reference_notes": "bin/tzdebt.py (adapted from skills/ponytail-debt/SKILL.md) and the shortcut-comment rule in bin/tz-start.py.",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "EL4CTEO/fast-anything",
+      "upstream_url": "https://github.com/EL4CTEO/fast-anything",
+      "licence_as_credited": "MIT OR Apache-2.0 (dual-licensed; TZ retains MIT)",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzfast.py"
+      ],
+      "source_reference_notes": "bin/tzfast.py (adapted).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "elementalsouls/Claude-BugHunter",
+      "upstream_url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzscope.py"
+      ],
+      "source_reference_notes": "bin/tzscope.py (host matching adapted from engine/scope.py; test cases from its self-test).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "EveryInc/compound-engineering-plugin",
+      "upstream_url": "https://github.com/EveryInc/compound-engineering-plugin",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzcompound.py"
+      ],
+      "source_reference_notes": "bin/tzcompound.py (adapted from ce-compound and ce-code-review scripts).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "Fission-AI/OpenSpec",
+      "upstream_url": "https://github.com/Fission-AI/OpenSpec",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzspec.py"
+      ],
+      "source_reference_notes": "bin/tzspec.py (adapted from src/core parsers, specs-apply, validation and schemas/spec-driven; ported to Python and cut down).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "gastownhall/beads",
+      "upstream_url": "https://github.com/gastownhall/beads",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzsup.py"
+      ],
+      "source_reference_notes": "bin/tzsup.py ready()/blocked_by (dependency-edge + ready-query idea; source is Go, TZ code independent, no source copied).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "harbor-framework/harbor",
+      "upstream_url": "https://github.com/harbor-framework/harbor",
+      "licence_as_credited": "Apache-2.0",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzscrub.py"
+      ],
+      "source_reference_notes": "bin/tzscrub.py (adapted from harbor redaction.py, changed).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "harbor-framework/terminal-bench-1",
+      "upstream_url": "https://github.com/harbor-framework/terminal-bench-1",
+      "licence_as_credited": "Apache-2.0",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tztbench.py"
+      ],
+      "source_reference_notes": "bin/tztbench.py (task parsing, resolve rule and pass@k, ported to Python stdlib and changed).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "headroomlabs-ai/headroom",
+      "upstream_url": "https://github.com/headroomlabs-ai/headroom",
+      "licence_as_credited": "Apache-2.0",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzcrush.py"
+      ],
+      "source_reference_notes": "bin/tzcrush.py (outlier retention for JSON arrays: idea from the SmartCrusher; its implementation is Rust-backed, so TZ's code is independent pure Python, no source copie",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "HKUDS/CLI-Anything",
+      "upstream_url": "https://github.com/HKUDS/CLI-Anything",
+      "licence_as_credited": "Apache-2.0",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzclihelp.py"
+      ],
+      "source_reference_notes": "bin/tzclihelp.py (adapted from cli-anything-plugin/skill_generator.py; modified, changes listed in the file header). Upstream has no NOTICE file.",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "humanlayer/humanlayer",
+      "upstream_url": "https://github.com/humanlayer/humanlayer",
+      "licence_as_credited": "Apache-2.0",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzhumanlayer.py"
+      ],
+      "source_reference_notes": "bin/tzhumanlayer.py, a modified Python port of .claude/hooks/block-test-output-filtering.sh, plus a rebuild of the phase workflow in apps/riptide-rpi-claude-plugin (imple",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "jokim1/karpathy-skills",
+      "upstream_url": "https://github.com/jokim1/karpathy-skills",
+      "licence_as_credited": "MIT",
+      "relationship": "review_required",
+      "local_paths": [
+        "bin/tzreplayrank.py"
+      ],
+      "source_reference_notes": "bin/tzreplayrank.py (token-size x replay ranking and verified-slice baseline/snapshot/auto-revert rules from skills/karpathy-audit and karpathy-refactor SKILL.md; Python",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "kenryu42/cc-safety-net",
+      "upstream_url": "https://github.com/kenryu42/cc-safety-net",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzops.py"
+      ],
+      "source_reference_notes": "bin/tzops.py (RULES: destructive-command catalogue adapted from src/core/rules/destructive.ts, rewritten as regexes; no code run or vendored).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "langfuse/langfuse",
+      "upstream_url": "https://github.com/langfuse/langfuse",
+      "licence_as_credited": "see NOTICE",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tztrace.py"
+      ],
+      "source_reference_notes": "bin/tztrace.py (trace model and cost details, changed). Nothing from ee/ directories.",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "mattpocock/skills",
+      "upstream_url": "https://github.com/mattpocock/skills",
+      "licence_as_credited": "MIT",
+      "relationship": "review_required",
+      "local_paths": [
+        "bin/tzgitguard.py",
+        "skills/tz-craft"
+      ],
+      "source_reference_notes": "bin/tzgitguard.py (blocked-command list from git-guardrails-claude-code, changed), skills/tz-craft references.",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "microsoft/TokenEconomizer",
+      "upstream_url": "https://github.com/microsoft/TokenEconomizer",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tztoolprune.py",
+        "bin/tzmatrix.py"
+      ],
+      "source_reference_notes": "bin/tztoolprune.py (evidence rule from plugin/fold.py enough_evidence, protected tool set, deny-list apply/restore bookkeeping; ported to Python with changes). bin/tzmatr",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "mksglu/context-mode",
+      "upstream_url": "https://github.com/mksglu/context-mode",
+      "licence_as_credited": "see NOTICE",
+      "relationship": "review_required",
+      "local_paths": [],
+      "source_reference_notes": "idea / reference (see NOTICE)",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "morluto/rea",
+      "upstream_url": "https://github.com/morluto/rea",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzscrub.py"
+      ],
+      "source_reference_notes": "bin/tzscrub.py mark_untrusted() (idea of labelling target output as untrusted data; no source copied).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "obra/superpowers",
+      "upstream_url": "https://github.com/obra/superpowers",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzclaim.py",
+        "skills/tz-craft"
+      ],
+      "source_reference_notes": "bin/tzclaim.py (adapted from verification-before-completion), skills/tz-craft references.",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "OpenHands/software-agent-sdk",
+      "upstream_url": "https://github.com/OpenHands/software-agent-sdk",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzstuck.py"
+      ],
+      "source_reference_notes": "bin/tzstuck.py (stuck patterns and thresholds adapted from stuck_detector.py; parity cases from tests/cross/test_stuck_detector.py).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "oraios/serena",
+      "upstream_url": "https://github.com/oraios/serena",
+      "licence_as_credited": "see NOTICE",
+      "relationship": "review_required",
+      "local_paths": [],
+      "source_reference_notes": "idea / reference (see NOTICE)",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "OthmanAdi/planning-with-files",
+      "upstream_url": "https://github.com/OthmanAdi/planning-with-files",
+      "licence_as_credited": "MIT",
+      "relationship": "verbatim_copy",
+      "local_paths": [
+        "bin/tzhandoff.py"
+      ],
+      "source_reference_notes": "bin/tzhandoff.py tail_lines (function copied verbatim from scripts/inject-plan.py; used to bound reading of MASTER.md). MIT permission notice as above applies.",
+      "historical_source_commit": "33994b7ba5cbf4cd6c8c2dd5ef8d5b6c78846793",
+      "historical_source_revision_status": "recorded_in_local_provenance"
+    },
+    {
+      "project": "parcadei/Continuous-Claude-v3",
+      "upstream_url": "https://github.com/parcadei/Continuous-Claude-v3",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzfit.py"
+      ],
+      "source_reference_notes": "bin/tzfit.py plan_inject() startup policy (pointer only on a fresh start; behaviour only).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "rtk-ai/rtk",
+      "upstream_url": "https://github.com/rtk-ai/rtk",
+      "licence_as_credited": "Apache-2.0",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzcrush.py"
+      ],
+      "source_reference_notes": "bin/tzcrush.py clean (strip ANSI / progress redraws / blank runs: idea only, no source copied).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "ruvnet/ruflo",
+      "upstream_url": "https://github.com/ruvnet/ruflo",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzbudget.py"
+      ],
+      "source_reference_notes": "bin/tzbudget.py (alert_level / is_raised / budget_of adapted from plugins/ruflo-mods/hooks/cost/budget.ts, ported to Python).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "sirmalloc/ccstatusline",
+      "upstream_url": "https://github.com/sirmalloc/ccstatusline",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzusage.py"
+      ],
+      "source_reference_notes": "bin/tzusage.py blocks() (5-hour block rules) and usable() (auto-compact usable-context share); behaviour rebuilt, no code copied.",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "smtg-ai/claude-squad",
+      "upstream_url": "https://github.com/smtg-ai/claude-squad",
+      "licence_as_credited": "AGPL-3.0",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzsquad.py"
+      ],
+      "source_reference_notes": "bin/tzsquad.py (documented behaviour only; original code, no code, text or assets copied).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "SWE-agent/mini-swe-agent",
+      "upstream_url": "https://github.com/SWE-agent/mini-swe-agent",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzagent.py"
+      ],
+      "source_reference_notes": "bin/tzagent.py (--wall and --max-errors run limits, idea from agents/default.py; own code).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "SWE-bench/SWE-bench",
+      "upstream_url": "https://github.com/SWE-bench/SWE-bench",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzswebench.py"
+      ],
+      "source_reference_notes": "bin/tzswebench.py (test-log parsers and FAIL_TO_PASS/PASS_TO_PASS grading adapted from the upstream harness; no Docker, no dataset).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "SylphxAI/repomap",
+      "upstream_url": "https://github.com/SylphxAI/repomap",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzimpact.py"
+      ],
+      "source_reference_notes": "bin/tzimpact.py (idea of the `impact` output only; independent code).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "thedotmack/claude-mem",
+      "upstream_url": "https://github.com/thedotmack/claude-mem",
+      "licence_as_credited": "Apache-2.0",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzfit.py"
+      ],
+      "source_reference_notes": "bin/tzfit.py fit() (hook-output budget idea from ContextBudget.ts; own code).",
+      "historical_source_commit": "b1887292f0eb8026d74f7c23f32c1ca879291e70",
+      "historical_source_revision_status": "recorded_in_local_provenance"
+    },
+    {
+      "project": "tree-sitter/tree-sitter",
+      "upstream_url": "https://github.com/tree-sitter/tree-sitter",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzts.py"
+      ],
+      "source_reference_notes": "bin/tzts.py (tag rules adapted from crates/tags/src/tags.rs). py-tree-sitter (MIT, Copyright (c) 2019 Max Brunsfeld, GitHub) is optional at runtime; neither it nor any gr",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "ultraworkers/claw-code",
+      "upstream_url": "https://github.com/ultraworkers/claw-code",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzclaw.py"
+      ],
+      "source_reference_notes": "bin/tzclaw.py (documented behaviour \"stale-branch detection before broad verification\" only; original code).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "vercel-labs/agent-skills",
+      "upstream_url": "https://github.com/vercel-labs/agent-skills",
+      "licence_as_credited": "see NOTICE",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzskillcheck.py"
+      ],
+      "source_reference_notes": "nothing copied. bin/tzskillcheck.py and skills/tz-craft/references/ are original.",
+      "historical_source_commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "historical_source_revision_status": "recorded_in_local_provenance"
+    },
+    {
+      "project": "Yeachan-Heo/oh-my-claudecode",
+      "upstream_url": "https://github.com/Yeachan-Heo/oh-my-claudecode",
+      "licence_as_credited": "MIT",
+      "relationship": "adapted_or_ported",
+      "local_paths": [
+        "bin/tzteam.py"
+      ],
+      "source_reference_notes": "bin/tzteam.py (staged flow, claim recovery and verify gate; ported to stdlib Python).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "yvgude/lean-ctx",
+      "upstream_url": "https://github.com/yvgude/lean-ctx",
+      "licence_as_credited": "Apache-2.0",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzout.py"
+      ],
+      "source_reference_notes": "bin/tzout.py _reread (unchanged re-read stub: idea; source is Rust, TZ code independent, no source copied).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    },
+    {
+      "project": "zilliztech/memsearch",
+      "upstream_url": "https://github.com/zilliztech/memsearch",
+      "licence_as_credited": "MIT",
+      "relationship": "idea_or_independent_rebuild",
+      "local_paths": [
+        "bin/tzmem.py"
+      ],
+      "source_reference_notes": "bin/tzmem.py (chunker: 1500 chars, 2-line overlap, sha256[:16] ids; own code, SQLite FTS5 instead of Milvus).",
+      "historical_source_commit": null,
+      "historical_source_revision_status": "not_reconstructed"
+    }
+  ]
+}
