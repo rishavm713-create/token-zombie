@@ -69,9 +69,10 @@ def main() -> int:
         "licence_marker_present", "provenance_record_present",
         "provenance_record_files", "upstream_url", "upstream_commit",
         "upstream_commit_status", "relationship", "source_mapping_status",
+        "upstream_latest_head_sha", "upstream_head_checked_at", "upstream_head_lookup_status",
     }
     seen: set[str] = set()
-    dir_count = file_count = licence_count = provenance_count = pin_count = url_count = 0
+    dir_count = file_count = licence_count = provenance_count = pin_count = url_count = latest_head_count = unresolved_head_count = 0
 
     for entry in entries:
         if not isinstance(entry, dict) or required_fields - set(entry):
@@ -153,6 +154,17 @@ def main() -> int:
         if entry["relationship"] == "explicitly_pinned_upstream" and not upstream_commit:
             errors.append(f"pinned relationship without commit for {path}")
 
+        latest_head = entry["upstream_latest_head_sha"]
+        if latest_head is not None:
+            if not isinstance(latest_head, str) or not SHA_RE.fullmatch(latest_head):
+                errors.append(f"invalid observed upstream head SHA for {path}")
+            latest_head_count += 1
+        else:
+            unresolved_head_count += 1
+        expected_lookup = "observed_default_branch_head" if latest_head else "lookup_unresolved"
+        if entry["upstream_head_lookup_status"] != expected_lookup:
+            errors.append(f"upstream head lookup status mismatch for {path}")
+
         if upstream_url is None and entry["source_mapping_status"] != "review_required":
             errors.append(f"missing upstream URL must be marked review_required: {path}")
         if upstream_url is not None and entry["source_mapping_status"] == "review_required":
@@ -172,6 +184,8 @@ def main() -> int:
         "with_explicit_provenance_record": provenance_count,
         "with_upstream_commit_pin": pin_count,
         "with_upstream_url": url_count,
+        "with_upstream_latest_head": latest_head_count,
+        "with_upstream_head_lookup_unresolved": unresolved_head_count,
     }
     # Count evidence directly from validated entries so counts cannot drift silently.
     licence_count = sum(bool(entry.get("licence_marker_present")) for entry in entries if isinstance(entry, dict))
@@ -189,7 +203,8 @@ def main() -> int:
     print(
         f"OK: {dir_count} directories, {file_count} files, {licence_count} licence markers, "
         f"{provenance_count} provenance records, {pin_count} immutable upstream pins, "
-        f"{url_count} upstream URLs."
+        f"{url_count} upstream URLs, {latest_head_count} observed current heads, "
+        f"{unresolved_head_count} unresolved lookups."
     )
     print("NOTE: this consistency check does not prove licence compatibility, attribution completeness, or source equivalence.")
     return 0
