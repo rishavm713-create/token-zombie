@@ -384,6 +384,12 @@ try:
                 tzusage.record()
         except Exception:
             _diag('usage', ev)
+    if ev == 'SessionEnd':  # keep the state folder from growing: drop per-session files older than 14 days (once a day)
+        try:
+            import tzprune
+            tzprune.prune()
+        except Exception:
+            _diag('prune', ev)
     if ev == 'SessionEnd':  # opt-in (micro_skills): learn facts from the finished transcript
         try:
             import tzfacts
