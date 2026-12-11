@@ -26,7 +26,9 @@ def scan(path):
     for raw in open(path, encoding='utf-8', errors='ignore'):
         try:
             d = json.loads(raw)
-        except ValueError:
+        except (ValueError, RecursionError):
+            continue
+        if not isinstance(d, dict):
             continue
         m = d.get('message')
         if not isinstance(m, dict) or d.get('type') not in ('user', 'assistant'):

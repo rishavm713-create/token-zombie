@@ -17,4 +17,5 @@ echo "$out" | grep -q "tool results" ; ok kinds $?
 echo "$out" | grep -q "Read 5,000" ; ok per-tool $?
 echo "$out" | grep -q "old heavy results (>20" ; ok stale $?
 python3 "$D/bin/tz" ctxmap --transcript /nonexistent >/dev/null 2>&1; [ $? = 2 ]; ok missing $?
+printf '5\n[1,2]\nnull\n' > "$T/o.jsonl"; python3 "$D/bin/tz" ctxmap --transcript "$T/o.jsonl" >/dev/null 2>&1; ok non-object-json-lines $?
 rm -rf "$T"; echo "ctxmap: pass $pass fail $fail"; [ $fail = 0 ]
