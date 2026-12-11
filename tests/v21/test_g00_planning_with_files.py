@@ -4,8 +4,8 @@ from harness import ok, done, Z
 import tzplanfiles as P
 import tzhandoff as H
 
-ok('copied tail_lines keeps last N', H.tail_lines(b'a\\nb\\nc\\n', 2) == b'b\\nc\\n')
-ok('copied tail_lines preserves final partial line', H.tail_lines(b'a\\nb', 1) == b'b')
+ok('copied tail_lines keeps last N', H.tail_lines(b'a\nb\nc\n', 2) == b'b\nc\n')
+ok('copied tail_lines preserves final partial line', H.tail_lines(b'a\nb', 1) == b'b')
 ok('copied tail_lines handles empty input', H.tail_lines(b'', 3) == b'')
 
 cases = json.load(open(os.path.join(Z, 'third_party', 'planning-with-files', 'phase-counts-cases.json'), encoding='utf-8'))
