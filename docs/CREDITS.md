@@ -80,4 +80,11 @@ These projects are not all core runtime dependencies. Their state is described i
 | [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | Optional reference only in the file-based memory adapter; no daemon is wired by that adapter. |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | Optional/reference source; separately credited in the core table for the budget-advisor adaptation. |
 
+| [upstash/context7](https://github.com/upstash/context7) | Idea-only reference for fetching only relevant documentation passages; no source copied. |
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | Idea-only reference for fresh-context reviewer patterns; no source copied. |
+| [Automattic/harper](https://github.com/Automattic/harper) | Idea-only reference for local text linting; no source copied. |
+| [run-llama/liteparse](https://github.com/run-llama/liteparse) | Idea-only reference for local document parsing; no source copied. |
+| [claude-code-setup](https://github.com/search?q=claude-code-setup&type=repositories) | Idea-only reference for `tz recommend`; exact upstream repository identity should be confirmed before this credit is treated as a canonical source link. |
+| [Anthropic Claude Code documentation](https://docs.anthropic.com/en/docs/claude-code/overview) | Documentation and engineering-pattern references; no source code copied. |
+
 For all optional integrations, consult the registry and each adapter's own help text. A directory under `third_party/` does not mean the code is automatically executed, installed, injected into context or enabled by default.
