@@ -253,3 +253,4 @@ TZ absorb 2026-12-08 (part 3: verify + security), ideas only, no code copied:
 qybaihe/bla, MIT: read-only decoys with restore (`tz trap harden|restore|apply`). cloudflare/security-audit-skill, MIT: disprove pass for findings.
 token-optimizer (alexgreensh, PolyForm Noncommercial): NOT copied. bin/tzctxmap.py is a clean-room design from the public feature list only; no code or text taken.
 caveman (JuliusBrussee, Apache-2.0): idea of saved re-runnable scripts (Blocks); bin/tzblock.py is our own code.
+100x (DeadInternetStudios/100x-engineer-skill, MIT): idea of per-block checks before the whole check; blocks field in bin/tzverify.py is our own code.

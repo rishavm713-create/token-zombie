@@ -11,3 +11,9 @@ ok "empty claim is refused" "$V '' '{\"no_test_reason\":\"x\"}' | grep -q 'claim
 ok "missing file is refused" "$V 'done' '{\"no_test_reason\":\"x\",\"files\":[\"/no/such/file\"]}' | grep -q 'file missing'"
 ok "stale proof is refused" "$V 'done' '{\"no_test_reason\":\"x\",\"stale\":2}' | grep -q 'stale'"
 echo "verify: pass $P fail $F"; [ $F = 0 ]
+# blocks (100x-style per-block checks)
+V="$(dirname "$0")/../bin/tzverify.py"
+python3 "$V" --json c '{"test":{"exit":0},"blocks":[{"name":"a","check":{"exit":0}},{"name":"b","check":{"exit":0}}]}' | grep -q '"ok": true' && echo "blocks ok: pass" || echo "FAIL blocks ok"
+python3 "$V" c '{"test":{"exit":0},"blocks":[{"name":"a","check":{"exit":1,"cmd":"t"}}]}' | grep -q "block a failed" && echo "block fail: pass" || echo "FAIL block fail"
+python3 "$V" c '{"test":{"exit":0},"blocks":[{"name":"a"}]}' | grep -q "no check result" && echo "block unchecked: pass" || echo "FAIL block unchecked"
+python3 "$V" c '{"test":{"exit":0},"blocks":[]}' | grep -q "non-empty" && echo "blocks empty: pass" || echo "FAIL blocks empty"
