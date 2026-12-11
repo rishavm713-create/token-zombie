@@ -55,6 +55,43 @@ A pin in an `UPSTREAM.md` file is not by itself proof that the corresponding sou
 5. Add tests for the local behavioural contract rather than assuming upstream tests cover TZ's port.
 6. For unresolved historical source revisions, retain an explicit `unresolved` status. Never substitute today's upstream HEAD.
 
+## Function-level spot checks from the follow-up pass
+
+These checks narrow the six shared-path collisions. They compare the local implementation with the named upstream files or current upstream snapshots; where no historical source pin exists, they do **not** establish the exact version originally consulted.
+
+### `bin/tzbudget.py`
+- `alert_level`, `is_raised`, and `budget_of` correspond to the three small functions in Ruflo's `plugins/ruflo-mods/hooks/cost/budget.ts`. TZ ports the same threshold ladder and finite-positive budget handling into Python. This is a genuine adapted/ported relationship.
+- The second Credits row currently associates `affaan-m/ECC` with this same local file for a response-depth choice table. The fetched local `bin/tzbudget.py` is instead a spend-budget monitor and contains no 25/50/75/100 response-depth table. The ECC source pin at `4adeee6732a12d1540f49a4d50a38ce8c97f9a53` contains a standalone `token-budget-advisor` skill, but no matching local path was found in the recorded map. Treat the ECC-to-`bin/tzbudget.py` mapping as **unverified / likely incorrect** until the actual local artifact is identified. The ECC directory's `UPSTREAM.md` also does not enumerate the files it says are copied.
+- Ruflo's historical source commit remains unresolved; the current upstream file was inspected only as a comparison reference.
+
+### `bin/tzusage.py`
+- The local `_parse` comment attributes duplicate-reply handling (keep the fullest streamed reply count) to ccusage.
+- `blocks()` is documented as a behaviour rebuild from ccusage; it is not claimed as copied source.
+- `usable()` is the ccstatusline relationship: the current ccstatusline `ContextPercentageUsable` / `model-context` implementation and usage docs describe the 80% auto-compaction estimate and configurable lower threshold. This should be attributed to ccstatusline, not duplicated across both projects.
+- The current source map currently assigns both `blocks()` and `usable()` to both projects; split the function-level notes. Historical source revisions for both remain unresolved.
+
+### `bin/tzscrub.py`
+- Harbor's current `src/harbor/utils/redaction.py` and TZ's `scrub()` share the JSON-string-only replacement rule for digit-only secrets and the same JSON/JSONL validity goal. TZ changes the interface and adds environment-secret discovery, a length floor and local CLI handling. The Harbor adaptation is credible at function level, but the historical source commit is unresolved.
+- `mark_untrusted()` is separately an REA-inspired wrapper convention; it is not Harbor code and is documented as an idea-only rebuild.
+
+### `bin/tzcrush.py`
+- TZ's `_outliers()` keeps dictionary entries whose numeric fields are at least three standard deviations from the mean. Headroom's current SmartCrusher describes a much broader adaptive process (Kneedle sizing, SimHash, zlib validation, multiple array strategies and a two-sigma anomaly rule). The local implementation is **not a port of SmartCrusher**; retain only a narrow idea-level attribution for anomaly retention.
+- TZ's `clean()` independently implements ANSI stripping, carriage-return progress-frame cleanup and blank-line collapse. RTK documents separate ANSI and progress methods; the overlap is functional inspiration, not evidence of copied source.
+
+### `skills/tz-craft`
+- The specific Superpowers-derived text is `skills/tz-craft/references/verify.md`; the separate runtime adaptation is `bin/tzclaim.py`. Credits should name those exact scopes rather than the whole `skills/tz-craft` directory.
+- The Matt Pocock-derived runtime scope is `bin/tzgitguard.py`, whose blocked-command set is based on the upstream `block-dangerous-git.sh` patterns but uses TZ's shell parser instead of the upstream jq/grep hook. The generic `skills/tz-craft/references/git-safety.md` is broader original guidance; the current blanket attribution of the whole skill directory to Matt is too broad.
+- The local `third_party/mattpocock-skills/README.md` describes the Grill Me concept as idea-only and says no source was copied. Reconcile that note with the separate, actual `tzgitguard.py` adaptation.
+
+### `bin/tzfit.py`
+- TZ's `fit()` is a simple head/tail character cap. The pinned Claude-Mem `ContextBudget.ts` is a different iterative render-and-reduce algorithm that drops content in a priority order. Record the relationship as conceptual inspiration only; do not imply a port or source equivalence.
+- `plan_inject()` is a behaviour-only pointer-on-startup pattern attributed to Continuous-Claude-v3. Its exact historical source revision remains unresolved.
+
+### Verification and scope
+- The checks above use the recorded ECC and Claude-Mem pins where available; the other upstream comparisons use the 2026-12-11 observed current HEADs (not historical source pins).
+- No licence compatibility conclusion is made. Licence scope, complete copied-file inventories, and exact historical revisions for adapted rows remain open.
+- The source-map validator checks bookkeeping and path collisions; it does not validate function-level attribution. The map and Credits wording still need to be reconciled to these findings before the provenance audit can be called complete.
+
 ## Shared local-path attribution candidates
 
 A follow-up structural check found **45 project-to-path references across 39 distinct local paths**. Six local paths are referenced by more than one Credits row:
