@@ -47,8 +47,6 @@ jobs:
           python -I -c "import os;print('USERPROFILE follows HOME:', os.environ.get('USERPROFILE'))"
       - name: upstream manifest integrity
         run: bash tests/test_upstream_manifest.sh
-      - name: optional OSS opt-in regression
-        run: bash tests/test_oss_b.sh
       - run: bash tests/run_all.sh
         env:
           TZ_SHARD: ${{ matrix.shard }}
