@@ -2,15 +2,15 @@
   "schema_version": 1,
   "generated_from": "docs/CREDITS.md",
   "generated_at": "2026-12-11",
-  "scope": "43 core credits rows; optional adapters and idea-only references are listed separately in NOTICE and UPSTREAM-AUDIT. Shared local paths are multi-source attribution candidates, not one-to-one copied files; function-level attribution remains unverified unless separately recorded.",
+  "scope": "43 Credits rows covering adapted code, independent rebuilds, idea-only references and optional adapter provenance. Local paths are function-level scopes where known; shared paths are multi-source attribution candidates, not one-to-one copied files.",
   "counts": {
     "core_projects": 43,
-    "local_paths": 45,
+    "local_paths": 43,
     "with_historical_source_commit": 4,
     "without_historical_source_commit": 39,
     "with_third_party_directory": 43,
     "without_third_party_directory": 0,
-    "shared_local_path_candidates": 6,
+    "shared_local_path_candidates": 4,
     "unique_local_paths": 39
   },
   "entries": [
@@ -31,11 +31,9 @@
       "project": "affaan-m/ECC",
       "upstream_url": "https://github.com/affaan-m/ECC",
       "licence_as_credited": "MIT",
-      "relationship": "idea_or_independent_rebuild",
-      "local_paths": [
-        "bin/tzbudget.py"
-      ],
-      "source_reference_notes": "bin/tzbudget.py (response-depth table and 25/50/75/100% options from skills/token-budget-advisor; stdlib rebuild, no code vendored).",
+      "relationship": "review_required",
+      "local_paths": [],
+      "source_reference_notes": "Optional adapter provenance only: third_party/ecc retains upstream documentation and licence files; no matching TOKEN ZOMBIE Core implementation of the token-budget-advisor skill has been identified. The previous bin/tzbudget.py path was incorrect (that file's budget ladder is adapted from ruvnet/ruflo). Reconcile this row with the optional-adapter inventory.",
       "historical_source_commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "historical_source_revision_status": "recorded_in_local_provenance",
       "third_party_directory_record": true
@@ -87,7 +85,7 @@
       "local_paths": [
         "bin/tzusage.py"
       ],
-      "source_reference_notes": "bin/tzusage.py blocks() (5-hour block rules) and usable() (auto-compact usable-context share); behaviour rebuilt, no code copied.",
+      "source_reference_notes": "bin/tzusage.py _parse() duplicate streamed-reply handling (fullest count wins) and blocks() (5-hour block rules); behaviour rebuilt, no code copied.",
       "historical_source_commit": null,
       "historical_source_revision_status": "not_reconstructed",
       "third_party_directory_record": true
@@ -281,10 +279,9 @@
       "licence_as_credited": "MIT",
       "relationship": "adapted_or_ported",
       "local_paths": [
-        "bin/tzgitguard.py",
-        "skills/tz-craft"
+        "bin/tzgitguard.py"
       ],
-      "source_reference_notes": "bin/tzgitguard.py (blocked-command list from git-guardrails-claude-code, changed), skills/tz-craft references.",
+      "source_reference_notes": "bin/tzgitguard.py blocked-command list adapted from skills/misc/git-guardrails-claude-code/scripts/block-dangerous-git.sh; TZ uses its own parsed-shell matcher. skills/tz-craft/references/git-safety.md is original guidance and is not attributed to this source.",
       "historical_source_commit": null,
       "historical_source_revision_status": "not_reconstructed",
       "third_party_directory_record": true
@@ -334,9 +331,9 @@
       "relationship": "adapted_or_ported",
       "local_paths": [
         "bin/tzclaim.py",
-        "skills/tz-craft"
+        "skills/tz-craft/references/verify.md"
       ],
-      "source_reference_notes": "bin/tzclaim.py (adapted from verification-before-completion), skills/tz-craft references.",
+      "source_reference_notes": "bin/tzclaim.py adapted from skills/verification-before-completion/SKILL.md; skills/tz-craft/references/verify.md is a condensed, rewritten guidance reference derived from the same skill.",
       "historical_source_commit": null,
       "historical_source_revision_status": "not_reconstructed",
       "third_party_directory_record": true
@@ -425,7 +422,7 @@
       "local_paths": [
         "bin/tzusage.py"
       ],
-      "source_reference_notes": "bin/tzusage.py blocks() (5-hour block rules) and usable() (auto-compact usable-context share); behaviour rebuilt, no code copied.",
+      "source_reference_notes": "bin/tzusage.py usable() (80% auto-compaction usable-context estimate and lower override); behaviour rebuilt, no code copied.",
       "historical_source_commit": null,
       "historical_source_revision_status": "not_reconstructed",
       "third_party_directory_record": true
@@ -576,17 +573,17 @@
   ],
   "shared_local_path_candidates": [
     {
-      "path": "bin/tzbudget.py",
+      "path": "bin/tzcrush.py",
       "projects": [
-        "affaan-m/ECC",
-        "ruvnet/ruflo"
+        "headroomlabs-ai/headroom",
+        "rtk-ai/rtk"
       ]
     },
     {
-      "path": "bin/tzusage.py",
+      "path": "bin/tzfit.py",
       "projects": [
-        "ccusage/ccusage",
-        "sirmalloc/ccstatusline"
+        "parcadei/Continuous-Claude-v3",
+        "thedotmack/claude-mem"
       ]
     },
     {
@@ -597,24 +594,10 @@
       ]
     },
     {
-      "path": "bin/tzcrush.py",
+      "path": "bin/tzusage.py",
       "projects": [
-        "headroomlabs-ai/headroom",
-        "rtk-ai/rtk"
-      ]
-    },
-    {
-      "path": "skills/tz-craft",
-      "projects": [
-        "mattpocock/skills",
-        "obra/superpowers"
-      ]
-    },
-    {
-      "path": "bin/tzfit.py",
-      "projects": [
-        "parcadei/Continuous-Claude-v3",
-        "thedotmack/claude-mem"
+        "ccusage/ccusage",
+        "sirmalloc/ccstatusline"
       ]
     }
   ]
