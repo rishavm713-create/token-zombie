@@ -61,7 +61,7 @@ not reach, and any code paths you skipped.
 Before posting this report:
 
 - [ ] No API keys, tokens, passwords, or session cookies (grep for `key`, `token`, `secret`, `password`).
-- [ ] No real file paths that identify you (replace `/Users/<you>/` with `~` and company paths with `~/…`).
+- [ ] No real file paths that identify you (replace your home folder path with `~` and company paths with `~/…`).
 - [ ] No full transcripts — quote single trimmed lines only.
 - [ ] No names, email addresses, or phone numbers.
 
