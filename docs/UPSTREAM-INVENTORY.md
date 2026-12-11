@@ -17,7 +17,7 @@ Phase 1 of the audit plan. Generated from [NOTICE](../NOTICE) by script and chec
 | [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) | MIT | MODIFIED PORT | tzclihelp.py, tzcompound.py, tzfast.py, tzplanfiles.py, tzspec.py | yes |
 | [gastownhall/beads](https://github.com/gastownhall/beads) | MIT | INDEPENDENT / IDEA | tzbeads.py, tznext.py, tzreplayrank.py, tzsup.py | yes |
 | [harbor-framework/harbor](https://github.com/harbor-framework/harbor) | Apache-2.0 | MODIFIED PORT | tzscrub.py, tztbench.py | yes |
-| [harbor-framework/terminal-bench-1](https://github.com/harbor-framework/terminal-bench-1) | Apache-2.0 | MODIFIED PORT | tzscrub.py, tztbench.py | NO |
+| [harbor-framework/terminal-bench-1](https://github.com/harbor-framework/terminal-bench-1) | Apache-2.0 | MODIFIED PORT | tzscrub.py, tztbench.py | yes |
 | [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) | Apache-2.0 | MODIFIED PORT | tzcrush.py, tzlogc.py, tzout.py, tzrules.py | yes |
 | [HKUDS/CLI-Anything](https://github.com/HKUDS/CLI-Anything) | Apache-2.0 | MODIFIED PORT | tzclihelp.py, tzcompound.py, tzfast.py, tzplanfiles.py, tzswebench.py | yes |
 | [humanlayer/humanlayer](https://github.com/humanlayer/humanlayer) | Apache-2.0 | MODIFIED PORT | tzhumanlayer.py, tzscope.py | yes |
@@ -55,5 +55,4 @@ Phase 1 of the audit plan. Generated from [NOTICE](../NOTICE) by script and chec
 - headroomlabs-ai/headroom: no test mentions ['tzrules.py']
 - kenryu42/cc-safety-net: no test mentions ['tzrules.py']
 - langfuse/langfuse: no clear licence on GitHub but NOTICE says MODIFIED PORT: OWNER MUST VERIFY
-- harbor-framework/terminal-bench-1: MODIFIED PORT but no licence copy found under third_party/
 - zilliztech/memsearch: no test mentions ['tzlevel.py']
