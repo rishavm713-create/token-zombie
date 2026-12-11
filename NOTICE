@@ -251,3 +251,4 @@ vercel-labs/agent-browser, Apache-2.0: idea only (compact page snapshot with ref
 claude-code-setup, Apache-2.0: idea only; `tz recommend` (bin/tzcapabilitiesrec.py) is our own code.
 TZ absorb 2026-12-08 (part 3: verify + security), ideas only, no code copied:
 qybaihe/bla, MIT: read-only decoys with restore (`tz trap harden|restore|apply`). cloudflare/security-audit-skill, MIT: disprove pass for findings.
+token-optimizer (alexgreensh, PolyForm Noncommercial): NOT copied. bin/tzctxmap.py is a clean-room design from the public feature list only; no code or text taken.
