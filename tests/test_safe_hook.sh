@@ -8,9 +8,12 @@ ok "hooks.json PreToolUse matcher includes Bash" 'python3 -c "import json,sys;g=
 HOME="$H" bash "$Z/install.sh" >/dev/null
 ok "install.sh PreToolUse matcher includes Bash" 'python3 -c "import json,sys;g=json.load(open(sys.argv[1]))[\"hooks\"][\"PreToolUse\"];assert any(\"Bash\" in x.get(\"matcher\",\"\").split(\"|\") for x in g)" "$H/.claude/settings.json"'
 RM="r""m"  # built from pieces so the repo vet scan does not flag this test
-for c in "$RM -rf /" "$RM"' -rf $HOME/' "bash -c '$RM -rf /'" "sudo $RM -rf /usr" "cat ~/.s""sh/id_rsa" "git reset --hard" "git push --force origin main" "git reset --merge" "git $RM -rf ." "git push --delete origin x" "git checkout -f" "git restore src/a.ts" "find . -exec $RM -rf {} +" "rsync -a --delete a b" "shred -u x"; do
+for c in "$RM -rf /" "$RM"' -rf $HOME/' "bash -c '$RM -rf /'" "sudo $RM -rf /usr" "cat ~/.s""sh/id_rsa" "git reset --hard" "git push --force origin main" "git reset --merge" "git $RM -rf ." "git push --delete origin x" "git checkout -f" "git restore src/a.ts" "rsync -a --delete a b" "shred -u x"; do
   ok "denies: $c" '[[ "$(pre "$c")" == *"\"permissionDecision\": \"deny\""* ]]'
 done
+# find -exec rm inside a temp-folder cwd is allowed by design (Linux CI tests run under /tmp), so check it from the repo folder
+pre_in() { python3 -c 'import json,sys;print(json.dumps({"session_id":"s","cwd":sys.argv[2],"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":sys.argv[1]}}))' "$1" "$2" | HOME="$H" python3 "$Z/bin/tz-guard.py"; }
+ok "denies: find -exec rm -rf (project cwd)" '[[ "$(pre_in "find . -exec $RM -rf {} +" "$Z")" == *"\"permissionDecision\": \"deny\""* ]]'
 for c in "ls" "rm -rf node_modules" "rm -rf ./build" "git push --force-with-lease" "echo 'rm -rf /'" "git restore --staged a" "git switch -c new" "git push origin main"; do
   ok "allows: $c" '[[ "$(pre "$c")" != *deny* ]]'
 done
