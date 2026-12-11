@@ -3,7 +3,8 @@
 <h3 align="center">Keep Claude Code's context lean. Keep the original one command away.</h3>
 
 <p align="center">
-A free, local-first <b>Claude Code workflow plugin</b>: trim oversized tool output, retrieve the original locally,<br>
+A free, local-first <b>Claude Code workflow plugin</b>: trim oversized tool output,<br>
+retrieve the original locally,<br>
 track context and usage, add handoff continuity,<br>
 and apply selected pre-tool safety checks.
 </p>
