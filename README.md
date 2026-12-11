@@ -1,10 +1,10 @@
 <p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="docs/img/logo-light.svg"><img src="docs/img/logo.svg" width="380" alt="TOKEN ZOMBIE"></picture></p>
 
-<h3 align="center">Stop paying for tokens Claude Code wastes.</h3>
+<h3 align="center">Keep Claude Code's context lean. Keep the original one command away.</h3>
 
 <p align="center">
-A free, local <b>Claude Code plugin</b> that saves tokens: it trims noisy output and keeps the full text,<br>
-warns before a chat gets expensive, and saves your place for the next chat.
+A free, local-first <b>Claude Code workflow plugin</b>: trim oversized tool output, retrieve the original locally,<br>
+track context and usage, add handoff continuity, and apply selected pre-tool safety checks.
 </p>
 
 <p align="center">
@@ -31,9 +31,9 @@ warns before a chat gets expensive, and saves your place for the next chat.
 
 ## Why
 
-Every message re-sends the whole chat to Claude. You pay again for a long test log, a big file read or a noisy build output on every step after it, and it pushes your chat towards its plan limit.
+Claude Code sends conversation context with each model request. Prompt caching can reduce the cost of repeated context, but oversized tool output still occupies context and can be carried into later turns.
 
-TOKEN ZOMBIE trims that output as it happens, keeps the error lines it finds, and saves the full text so you can recall it.
+TOKEN ZOMBIE runs through local Claude Code hooks. It shortens selected noisy tool output before it enters the conversation, stores the original on your machine, and provides a recall path when more detail is needed. It does not make a model call to perform the core trimming.
 
 <br>
 
@@ -85,8 +85,8 @@ A short handoff note (done, left, next step) lets a fresh chat continue without 
 </td>
 <td valign="top">
 
-### Blocks risky commands
-TZ stops risky commands and reads of secret files (`.env`, SSH keys). Everything else is advice. It can't catch everything, so keep backups.
+### Adds a pre-tool safety layer
+Checks selected destructive-command patterns and secret-file reads (`.env`, SSH keys) before tool execution. This is best-effort guardrail logic, not a sandbox or a complete security boundary.
 
 </td>
 </tr>
@@ -124,7 +124,7 @@ flowchart LR
     F -->|tz recall| A
 ```
 
-Everything runs on your computer through Claude Code's plugin hooks. Nothing is sent to the author, and no model call is made to do the trimming.
+Core hooks and local storage run on your computer. Core output trimming makes no model call and sends no telemetry to the author. Some optional adapters can invoke separately installed tools or download models only when explicitly enabled; review each adapter before use. See the [privacy notice](docs/legal/PRIVACY.md) and [optional adapter registry](catalog/oss-registry.json).
 
 <br>
 
@@ -174,21 +174,40 @@ Full list: [All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.m
 
 <br>
 
-## Measured, not promised
+## Measured honestly
 
-TOKEN ZOMBIE's **own** notices cost tokens too. I replayed real chats offline to measure them, with no model calls (`tz hooktext --after`):
+The public offline benchmark runs the same 409-log corpus through the actual Claude Code Bash hook and an unchanged control path. It needs no model, account, network call or paid usage.
 
-| Period | TZ's own text before | After | Saved |
-|---|---:|---:|---:|
-| Last 14 days (438 chats) | 979,858 tokens | 647,826 tokens | **34%** |
-| Last 2 days | 196,700 tokens | 75,304 tokens | **62%** |
+| Automatic Bash hook result | Measured value |
+|---|---:|
+| Input text | 5,697,003 characters |
+| Output text | 3,341,083 characters |
+| Character reduction | **41.35%** |
+| Error-line occurrences retained in the shortened output | **84.93%** |
+| Original files preserved byte-for-byte in local storage | **212 / 212** |
 
-> [!NOTE]
-> This measures only the text TOKEN ZOMBIE adds, not the total saving of a chat. End-to-end savings (same task with and without TZ) are not measured yet, so no total percentage is claimed. Tokens are estimated as characters ÷ 4. [How we measure](docs/BENCHMARK-METHOD.md) · [Test evidence](docs/TEST_EVIDENCE.md)
+**Limitations are part of the result:** the automatic Bash summary omitted 940 error-line occurrences across the cases it shortened. Those originals remain stored locally, but the current `tz recall` CLI is byte-exact in only 81 of 212 cases because carriage-return line endings are normalized. The explicit `tz logc` path retained 100% of the benchmark's error-line occurrences, with a 31.32% character reduction. These are known product limitations, not hidden from the benchmark.
 
-**Rerun it yourself:** the [public benchmark](docs/BENCHMARK.md) runs the same local logs with and without the TZ hooks. It compares size, errors kept, exact recall, hook time, CPU and memory. It is one command and needs no model or account. Raw results are in [`bench/results/`](bench/results/).
+> **Not yet proven:** end-to-end model-token or bill savings on matched real-agent tasks. Character counts are not provider-token counts; `characters ÷ 4` is only an estimate. Do not interpret the table as a 41.35% reduction in Claude usage or cost.
+
+**Reproduce it:** run `python3 bench/run.py --out bench/results/mine`, then `python3 bench/misses.py`. See the [benchmark method](docs/BENCHMARK.md), [A/B protocol](docs/BENCHMARK-METHOD.md), [test evidence](docs/TEST_EVIDENCE.md), and [raw results](bench/results/).
 
 <br>
+
+## How TOKEN ZOMBIE compares
+
+These projects solve adjacent problems. This is a scope comparison, not a performance ranking; each project has its own benchmarks and supported environments.
+
+| Project | Primary focus | Where TOKEN ZOMBIE differs |
+|---|---|---|
+| [RTK](https://github.com/rtk-ai/rtk) | Fast command-output filtering, reusable pipelines and an optional API proxy across coding agents. | TZ is built around Claude Code hooks and combines output trimming with local recall, handoffs, usage visibility and selected pre-tool guardrails. |
+| [Headroom](https://github.com/headroomlabs-ai/headroom) | Reversible context compression through a library, proxy, middleware and MCP tools; supports multiple agent stacks. | TZ is a Claude Code plugin with workflow continuity and a native status surface, rather than a general-purpose compression proxy. |
+| [Claude-Mem](https://github.com/thedotmack/claude-mem) | Persistent cross-session observations, memory search and context injection for multiple coding agents. | TZ focuses on tool-output control and explicit handoff/recall workflows; it is not a semantic memory database replacement. |
+| [Repomix](https://github.com/yamadashy/repomix) | Packs a repository into an AI-friendly context bundle. | TZ operates during a live Claude Code session; repository packing is a different, complementary workflow. |
+
+**Choose the tool for the job.** If you need a cross-agent proxy or reversible compression layer, evaluate RTK and Headroom directly. If durable searchable session memory is the main requirement, evaluate Claude-Mem. If you need a portable snapshot of a codebase, use Repomix. TOKEN ZOMBIE's focus is the local Claude Code workflow: reduce noisy context, preserve the source, and make the next step easier to continue.
+
+See the dated [competitive review](docs/COMPETITIVE-REVIEW-2026-12-11.md) for scope notes and the [upstream audit](docs/UPSTREAM-AUDIT-2026-12-11.md) for provenance.
 
 ## FAQ
 
@@ -208,7 +227,7 @@ TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no 
 
 ## Licence
 
-Open source under the **Apache License 2.0**. The design and glue that make its parts work together are **SUTRA INTELLIGENCE**; keep the [NOTICE](NOTICE) credits when you share it. Open-source parts from others keep their own licences, and versions released earlier under MIT stay MIT. [LICENSE](LICENSE) · [NOTICE](NOTICE) · [Terms](docs/legal/TERMS.md) Every project TZ credits, with its licence and what TZ takes: [docs/CREDITS.md](docs/CREDITS.md).
+Open source under the **Apache License 2.0**. The design and glue that make its parts work together are **SUTRA INTELLIGENCE**; keep the [NOTICE](NOTICE) credits when you share it. Open-source parts from others keep their own licences, and versions released earlier under MIT stay MIT. [LICENSE](LICENSE) · [NOTICE](NOTICE) · [Terms](docs/legal/TERMS.md) Every project TZ credits, with its licence and what TZ takes: [docs/CREDITS.md](docs/CREDITS.md). See the [62-directory upstream manifest](third_party/UPSTREAM-MANIFEST.json) and [dated provenance audit](docs/UPSTREAM-AUDIT-2026-12-11.md).
 
 ## Contributing
 
