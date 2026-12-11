@@ -45,6 +45,8 @@ jobs:
           # temp dirs as D:/... so paths inside python -c strings resolve on Windows Python
           mkdir -p "$RUNNER_TEMP/tzt"; echo "TMPDIR=$(cygpath -m "$RUNNER_TEMP/tzt")" >> "$GITHUB_ENV"
           python -I -c "import os;print('USERPROFILE follows HOME:', os.environ.get('USERPROFILE'))"
+      - name: upstream manifest integrity
+        run: bash tests/test_upstream_manifest.sh
       - run: bash tests/run_all.sh
         env:
           TZ_SHARD: ${{ matrix.shard }}
