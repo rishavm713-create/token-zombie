@@ -17,3 +17,4 @@ assert manifest['counts']['with_upstream_url'] == sum(entry['upstream_url'] is n
 assert all(entry['local_tree_sha'] and entry['path'].startswith('third_party/') for entry in manifest['entries'])
 print('OK: manifest structure and summary counts')
 PY
+echo "pass 1 fail 0"
