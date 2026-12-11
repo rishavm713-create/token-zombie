@@ -2,7 +2,7 @@
 
 Token Zombie stands on open-source work. The table below lists core upstream projects that informed adapted code and behaviour. It is not a complete dependency or vendored-source inventory: optional adapters, idea-only references and bundled upstream trees are catalogued in [the dated upstream audit](UPSTREAM-AUDIT-2026-12-11.md). [NOTICE](../NOTICE) is the legal attribution record; per-directory licence and provenance files under `third_party/` govern those upstream materials. Where a record says "idea only" or "no source copied", the TZ implementation is original.
 
-For the broader 62-directory inventory, audit findings and follow-up priorities, see [the upstream audit](UPSTREAM-AUDIT-2026-12-11.md) and [the upstream inventory](UPSTREAM-INVENTORY.md).
+For the broader 63-directory inventory, audit findings and follow-up priorities, see [the upstream audit](UPSTREAM-AUDIT-2026-12-11.md) and [the upstream inventory](UPSTREAM-INVENTORY.md).
 
 If a maintainer would like the credit worded differently, please open an issue and it will be changed.
 
