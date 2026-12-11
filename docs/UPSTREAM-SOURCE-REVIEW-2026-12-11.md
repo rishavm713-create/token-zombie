@@ -79,9 +79,9 @@ These checks narrow the six shared-path collisions. They compare the local imple
 - TZ's `clean()` independently implements ANSI stripping, carriage-return progress-frame cleanup and blank-line collapse. RTK documents separate ANSI and progress methods; the overlap is functional inspiration, not evidence of copied source.
 
 ### `skills/tz-craft`
-- The specific Superpowers-derived text is `skills/tz-craft/references/verify.md`; the separate runtime adaptation is `bin/tzclaim.py`. Credits should name those exact scopes rather than the whole `skills/tz-craft` directory.
-- The Matt Pocock-derived runtime scope is `bin/tzgitguard.py`, whose blocked-command set is based on the upstream `block-dangerous-git.sh` patterns but uses TZ's shell parser instead of the upstream jq/grep hook. The generic `skills/tz-craft/references/git-safety.md` is broader original guidance; the current blanket attribution of the whole skill directory to Matt is too broad.
-- The local `third_party/mattpocock-skills/README.md` describes the Grill Me concept as idea-only and says no source was copied. Reconcile that note with the separate, actual `tzgitguard.py` adaptation.
+- The specific Superpowers-derived text is `skills/tz-craft/references/verify.md`; the separate runtime adaptation is `bin/tzclaim.py`. Credits and the source map now name those exact scopes rather than the whole `skills/tz-craft` directory.
+- The Matt Pocock-derived runtime scope is `bin/tzgitguard.py`, whose blocked-command set is based on the upstream `block-dangerous-git.sh` patterns but uses TZ's shell parser instead of the upstream jq/grep hook. The generic `skills/tz-craft/references/git-safety.md` is broader original guidance; the earlier blanket attribution of the whole skill directory to Matt was too broad; Credits and the source map now scope Matt to `bin/tzgitguard.py`.
+- The local `third_party/mattpocock-skills/README.md` describes only the Grill Me concept as idea-only; it does not document the separate `tzgitguard.py` adaptation. A dedicated provenance record for that adapted script is still needed.
 
 ### `bin/tzfit.py`
 - TZ's `fit()` is a simple head/tail character cap. The pinned Claude-Mem `ContextBudget.ts` is a different iterative render-and-reduce algorithm that drops content in a priority order. Record the relationship as conceptual inspiration only; do not imply a port or source equivalence.
@@ -90,7 +90,7 @@ These checks narrow the six shared-path collisions. They compare the local imple
 ### Verification and scope
 - The checks above use the recorded ECC and Claude-Mem pins where available; the other upstream comparisons use the 2026-12-11 observed current HEADs (not historical source pins).
 - No licence compatibility conclusion is made. Licence scope, complete copied-file inventories, and exact historical revisions for adapted rows remain open.
-- The source-map validator checks bookkeeping and path collisions; it does not validate function-level attribution. The map and Credits wording still need to be reconciled to these findings before the provenance audit can be called complete.
+- The source-map validator checks bookkeeping and path collisions; it does not validate function-level attribution. The map, Credits and NOTICE were partially reconciled to these findings. Remaining historical pins, function comparisons, licence-scope checks and complete copied-file inventories still block completion.
 
 ## Shared local-path attribution candidates
 
