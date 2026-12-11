@@ -26,8 +26,10 @@ def main() -> int:
         if project in seen:
             errors.append(f"duplicate project record: {project}")
         seen.add(project)
-        if entry.get("upstream_url") not in urls:
-            errors.append(f"{project}: upstream URL absent from third_party manifest")
+        if entry.get("third_party_directory_record") and entry.get("upstream_url") not in urls:
+            errors.append(f"{project}: directory-backed upstream URL absent from third_party manifest")
+        if not entry.get("third_party_directory_record") and entry.get("historical_source_commit"):
+            errors.append(f"{project}: historical source pin requires a directory-backed manifest record")
         if entry.get("relationship") not in {
             "verbatim_copy", "adapted_or_ported", "idea_or_independent_rebuild", "review_required"
         }:
