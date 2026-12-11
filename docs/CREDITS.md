@@ -1,6 +1,6 @@
 # Credits
 
-Token Zombie stands on open-source work. This page lists every project credited in [NOTICE](../NOTICE), with its licence and what TZ takes from it. NOTICE is the legal source of truth (licence texts are kept in `third_party/`); where it says "idea only" or "no source copied", the TZ code is our own.
+Token Zombie stands on open-source work. The table below lists core upstream projects that informed adapted code and behaviour. It is not a complete dependency or vendored-source inventory: optional adapters, idea-only references and bundled upstream trees are catalogued in [the dated upstream audit](UPSTREAM-AUDIT-2026-12-11.md). [NOTICE](../NOTICE) is the legal attribution record; per-directory licence and provenance files under `third_party/` govern those upstream materials. Where a record says "idea only" or "no source copied", the TZ implementation is original.
 
 For the broader 62-directory inventory, audit findings and follow-up priorities, see [the upstream audit](UPSTREAM-AUDIT-2026-12-11.md) and [the upstream inventory](UPSTREAM-INVENTORY.md).
 
@@ -15,7 +15,7 @@ If a maintainer would like the credit worded differently, please open an issue a
 | [ast-grep/ast-grep](https://github.com/ast-grep/ast-grep) | MIT | bin/tzsg.py (metavariable grammar and parity cases; the matcher is new). |
 | [ccusage/ccusage](https://github.com/ccusage/ccusage) | MIT | bin/tzusage.py blocks() (5-hour block rules) and usable() (auto-compact usable-context share); behaviour rebuilt, no code copied. |
 | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT | bin/tzdebt.py (adapted from skills/ponytail-debt/SKILL.md) and the shortcut-comment rule in bin/tz-start.py. |
-| [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) | Apache-2.0 | bin/tzfast.py (adapted). |
+| [EL4CTEO/fast-anything](https://github.com/EL4CTEO/fast-anything) | MIT OR Apache-2.0 (dual-licensed; TZ retains MIT) | bin/tzfast.py (adapted). |
 | [elementalsouls/Claude-BugHunter](https://github.com/elementalsouls/Claude-BugHunter) | MIT | bin/tzscope.py (host matching adapted from engine/scope.py; test cases from its self-test). |
 | [EveryInc/compound-engineering-plugin](https://github.com/EveryInc/compound-engineering-plugin) | MIT | bin/tzcompound.py (adapted from ce-compound and ce-code-review scripts). |
 | [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) | MIT | bin/tzspec.py (adapted from src/core parsers, specs-apply, validation and schemas/spec-driven; ported to Python and cut down). |
@@ -52,4 +52,41 @@ If a maintainer would like the credit worded differently, please open an issue a
 | [yvgude/lean-ctx](https://github.com/yvgude/lean-ctx) | Apache-2.0 | bin/tzout.py _reread (unchanged re-read stub: idea; source is Rust, TZ code independent, no source copied). |
 | [zilliztech/memsearch](https://github.com/zilliztech/memsearch) | MIT | bin/tzmem.py (chunker: 1500 chars, 2-line overlap, sha256[:16] ids; own code, SQLite FTS5 instead of Milvus). |
 
-Licences are as GitHub reports them; "see NOTICE" means GitHub shows no single clear licence file, so only ideas or behaviour were used, never copied source.
+Licences are recorded per the specific upstream component used, not inferred from repository-wide metadata alone. "See NOTICE" means the relevant licence scope or file is documented there; it does not imply that the whole upstream repository has one uniform licence.
+
+## Optional adapters, bundled tools and idea-only references
+
+These projects are not all core runtime dependencies. Their state is described in [catalog/oss-registry.json](../catalog/oss-registry.json) and [the full upstream audit](UPSTREAM-AUDIT-2026-12-11.md).
+
+| Project | TZ relationship |
+|---|---|
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) | Optional local validation/style adapter; selected scripts are bundled; compression command is not used. |
+| [microsoft/LLMLingua](https://github.com/microsoft/LLMLingua) | Optional lossy prompt-compression adapter; model download is explicit. |
+| [yamadashy/repomix](https://github.com/yamadashy/repomix) | Optional local-only repository packing adapter. |
+| [microsoft/markitdown](https://github.com/microsoft/markitdown) | Optional local file-to-Markdown conversion adapter. |
+| [anthropics/single-agent-loop-kit](https://github.com/anthropics/single-agent-loop-kit) | Offline smoke evaluation and on-demand method reference. |
+| [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify), [zzet/gortex](https://github.com/zzet/gortex), [tokensave-dev/tokensave-cli](https://github.com/tokensave-dev/tokensave-cli), [redhat-et/ripwire](https://github.com/redhat-et/ripwire) | Optional graph CLI adapters; telemetry is disabled/guarded and commands are allow-listed. |
+| [karanb192/cache-tax](https://github.com/karanb192/cache-tax) | Keep-warm cost-planning reference; TZ planner sends no pings. |
+| [jarrodwatts/claude-hud](https://github.com/jarrodwatts/claude-hud) | Statusline layout reference; TZ renderer is original and not wired by default. |
+| [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | Explicit local-model CLI adapter; never auto-run. |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | Security checklist reference and optional skill material. |
+| [ciembor/agent-rules-books](https://github.com/ciembor/agent-rules-books) | Condensed clean-code rules rewrite in the optional catalog. |
+| [microsoft/FreeHand](https://github.com/microsoft/FreeHand) | Idea-only reference; TZ prompt text is original. |
+| [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) | Idea-only reference for compact browser snapshots; TZ implementation is original. |
+| [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official) | Public README behaviour reference for hookify and bounded loops; TZ implementation is original. |
+| [qybaihe/bla](https://github.com/qybaihe/bla) | Idea-only reference for read-only decoys and restore workflow. |
+| [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) | Optional adapter invokes a separately installed CLI; no source is vendored. |
+| [alexgreensh/token-optimizer](https://github.com/alexgreensh/token-optimizer) | Explicitly not copied; clean-room implementation from public feature descriptions only. |
+| [mksglu/context-mode](https://github.com/mksglu/context-mode), [oraios/serena](https://github.com/oraios/serena) | Clean-room behaviour references; no source, prompts or docstrings copied. |
+| [Google Research harness2](https://github.com/google-research/harness2) | Idea-only reference; no code copied. |
+| [thedotmack/claude-mem](https://github.com/thedotmack/claude-mem) | Optional reference only in the file-based memory adapter; no daemon is wired by that adapter. |
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | Optional/reference source; separately credited in the core table for the budget-advisor adaptation. |
+
+| [upstash/context7](https://github.com/upstash/context7) | Idea-only reference for fetching only relevant documentation passages; no source copied. |
+| [google/elephant-goldfish-model](https://github.com/google/elephant-goldfish-model) | Idea-only reference for fresh-context reviewer patterns; no source copied. |
+| [Automattic/harper](https://github.com/Automattic/harper) | Idea-only reference for local text linting; no source copied. |
+| [run-llama/liteparse](https://github.com/run-llama/liteparse) | Idea-only reference for local document parsing; no source copied. |
+| claude-code-setup (exact repository URL not recorded in NOTICE) | Idea-only reference for `tz recommend`; exact upstream repository identity should be confirmed before this credit is treated as a canonical source link. |
+| [Anthropic Claude Code documentation](https://docs.anthropic.com/en/docs/claude-code/overview) | Documentation and engineering-pattern references; no source code copied. |
+
+For all optional integrations, consult the registry and each adapter's own help text. A directory under `third_party/` does not mean the code is automatically executed, installed, injected into context or enabled by default.
