@@ -1,5 +1,10 @@
 # Changelog
 ## v2.6.0 (2026-12-11)
+- TOKENS SAVED is one total from every source (measured cuts + labelled estimates: repeat saving on later replies, Token Economizer left-out tools, saved scripts, ctx, sym, maps, Headroom proxy if used); `usage.json` keeps the split.
+- Usage scan reads only changed chats (cached per log): 0.55 s -> 0.05 s, same numbers.
+- `tz ctxmap` (where a chat's context goes), `tz block` (save and re-run scripts; refuses symlinks and untrusted or changed blocks), `tz verify` blocks (check each part first).
+- State cleanup: old per-session files pruned daily at SessionEnd; `tz oss off` deletes that tool's install; markitdown and repomix off by default; test runner removes its temp dirs.
+- Skill packs match only the user's own words (pasted text is ignored).
 - `tz slop`: log what had to be undone or fixed (learnings.md) with a weekly count; keep tasks that could not be finished (IMPOSSIBLE.md) to retry on a new model.
 - `tz note recall` also searches both logs, and `tz findway ask` points to the not-done list.
 - Skills: tz-ambition can ask big and sort blockers (real, inherited, no check yet); tz-prove-the-work writes tests first and logs corrections. Ideas: Addy Osmani, Lauren Tan. Not measured to save tokens.
