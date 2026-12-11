@@ -18,7 +18,7 @@
       "third_party": "third_party/ponytail",
       "group": "trimmer",
       "note": "rules text + codebase map",
-      "default": "on"
+      "default": "off"
     },
     {
       "name": "llmlingua",
@@ -51,7 +51,7 @@
       "third_party": "third_party/single-agent-loop-kit",
       "group": "eval",
       "note": "offline smoke only",
-      "default": "on"
+      "default": "off"
     },
     {
       "name": "graph",
@@ -60,7 +60,7 @@
       "third_party": "third_party/graphify",
       "group": "graph",
       "note": "Graphify/gortex/tokensave/ripwire allow-listed; telemetry forced off",
-      "default": "on"
+      "default": "off"
     },
     {
       "name": "mem",
@@ -69,7 +69,7 @@
       "third_party": "third_party/planning-with-files",
       "group": "mem",
       "note": "plan trio + gate; claude-mem not wired",
-      "default": "on"
+      "default": "off"
     },
     {
       "name": "ctx",
@@ -78,7 +78,7 @@
       "third_party": "",
       "group": "output",
       "note": "large output out of chat, search later",
-      "default": "on"
+      "default": "off"
     },
     {
       "name": "sym",
@@ -87,7 +87,7 @@
       "third_party": "",
       "group": "symbols",
       "note": "symbol-level outline/find/body/replace",
-      "default": "on"
+      "default": "off"
     },
     {
       "name": "cachetax",
@@ -96,7 +96,7 @@
       "third_party": "third_party/cache-tax",
       "group": "cache",
       "note": "plan only, keep-warm off",
-      "default": "on"
+      "default": "off"
     },
     {
       "name": "hud",
