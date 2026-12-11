@@ -157,6 +157,7 @@ There is nothing to run. After install, these happen through Claude Code's hooks
 |---|---|
 | `/token-zombie:tz status` | Chat size and usage; anything it can't measure is marked unknown |
 | `tz handoff --task … --done … --left … --next …` | Write a handoff note yourself, any time |
+| `<command> \| tz trim` | Trim any command's output from a shell pipe; the full text stays recallable with `tz recall` |
 | `tz web fetch <url> --q "question"` | Read only the part of a page that answers your question |
 | `tz note remember` · `tz note recall` | Add or look up a project note by hand |
 | `tz trap plant .` | Plant decoy "secrets" as a leak tripwire (manual on purpose: it adds files to your project) |
@@ -229,7 +230,7 @@ See the dated [competitive review](docs/COMPETITIVE-REVIEW-2026-12-11.md) for sc
 |---|---|
 | Claude Code (macOS, Linux, Windows) | Supported and tested: hooks, status bar, safety checks |
 | Codex CLI | Usage reading only; rules file for the rest |
-| Cursor, Windsurf, Gemini, Cline, Roo, Antigravity | Rules file only, experimental. No TZ hooks run there |
+| Cursor, Windsurf, Gemini, Cline, Roo, Antigravity, OpenCode | Rules file only, experimental. No TZ hooks run there |
 
 Details and how to file a compatibility report: [Compatibility](docs/COMPAT.md).
 
