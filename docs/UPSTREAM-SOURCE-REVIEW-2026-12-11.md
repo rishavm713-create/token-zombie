@@ -9,6 +9,8 @@
 - `upstream_latest_head_sha` is resolved for all 62 directory records (60 unique upstream URLs; two duplicate upstream URLs share their observed head). The ccusage URL was updated to the canonical `ccusage/ccusage` repository after its transfer.
 - Eight historical upstream commit pins remain recorded in local provenance. Do not replace them with current branch HEADs.
 
+The source map contains 43 core project records and 45 local path references. Forty-two projects have a matching `third_party/` directory record; Terminal-Bench is a Credits-only upstream source and has no separate directory in the current tree. Four of the 43 core rows inherit a historical commit from a directory-level provenance record; this does not mean all four are direct copied-source rows.
+
 ## Direct source comparison completed
 
 ### planning-with-files: exact copied helper
