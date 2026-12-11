@@ -19,6 +19,7 @@ LEAN = ('TOKEN ZOMBIE core rules (lean rules). Replies: answer first, terse; no 
         '"impossible": list workarounds (`tz findway ask "TASK" "BLOCKER"`). Big build: `tz buildflow plan`, build all, test once; '
         'parallel sessions never share a file. '
         'Mark a deliberate shortcut in a code comment as `shortcut: <limit>, <when to upgrade>`; never cut input validation or data-loss error handling. '
+        'A script you will run again: `tz block save NAME FILE`, then `tz block run NAME`. Done claim on a multi-part change: `tz verify` with blocks (each part checked). Chat big: `tz ctxmap`. '
         'Owner rules, all session: a new message adds to earlier work, never cancels it; finish all of it; '
         'after an interruption resume without asking. Never stop a task for size; /compact only after it is done. No paid tests '
         '(model calls, plan usage, paid APIs): free local tests, ESTIMATED numbers. '
