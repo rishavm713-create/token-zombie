@@ -11,7 +11,7 @@
   },
   "counts": {
     "third_party_directories": 62,
-    "third_party_files": 1606,
+    "third_party_files": 1608,
     "with_local_license_marker": 58,
     "with_explicit_provenance_record": 13,
     "with_upstream_commit_pin": 8,
