@@ -17,5 +17,13 @@ done
 # Codex-shaped payload (fields from the Codex hooks docs: tool_name "Bash", turn_id, tool_input.command string). Fixture only; a live Codex session is UNTESTED.
 codex_pre() { python3 -c 'import json,sys;print(json.dumps({"session_id":"s","turn_id":"t1","cwd":sys.argv[2],"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":sys.argv[1]}}))' "$1" "$T" | HOME="$H" python3 "$Z/bin/tz-guard.py"; }
 ok "denies Codex-shaped Bash payload" '[[ "$(codex_pre "$RM -rf /")" == *"\"permissionDecision\": \"deny\""* ]]'
+# Gemini (run_shell_command) and Cursor (Shell) tool names, list commands. Payload shapes are fixtures only: live hosts UNTESTED (docs/COMPAT.md).
+tool_pre() { python3 -c 'import json,sys;print(json.dumps({"session_id":"s","cwd":sys.argv[3],"hook_event_name":"PreToolUse","tool_name":sys.argv[1],"tool_input":{"command":json.loads(sys.argv[2])}}))' "$1" "$2" "$T" | HOME="$H" python3 "$Z/bin/tz-guard.py"; }
+for n in run_shell_command Shell; do
+  ok "denies $n rm -rf /" '[[ "$(tool_pre $n "\"$RM -rf /\"")" == *"\"permissionDecision\": \"deny\""* ]]'
+done
+ok "denies list command" '[[ "$(tool_pre Shell "[\"$RM\",\"-rf\",\"/\"]")" == *"\"permissionDecision\": \"deny\""* ]]'
+ok "denies non-text command" '[[ "$(tool_pre Shell "5")" == *"\"permissionDecision\": \"deny\""* ]]'
+ok "allows ls as list" '[[ "$(tool_pre Shell "[\"ls\"]")" != *deny* ]]'
 ok "TZ_SAFE=0 disables" '[[ "$(TZ_SAFE=0 pre "rm -rf /")" != *deny* ]]'
 rm -rf "$T"; echo "test_safe_hook: $pass passed, $fail failed"; [ $fail = 0 ]

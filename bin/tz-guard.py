@@ -485,10 +485,17 @@ try:
             emit({'hookSpecificOutput': {'hookEventName': 'PreToolUse', 'permissionDecision': 'deny', 'permissionDecisionReason': why}})
             _pflush()
     if ev == 'PreToolUse' and data.get('tool_name', 'Read') != 'Read':
-        if data.get('tool_name') == 'Bash' and os.environ.get('TZ_SAFE') != '0':  # destructive-command guard (tz safe); TZ_SAFE=0 turns it off
+        if data.get('tool_name') in ('Bash', 'run_shell_command', 'Shell') and os.environ.get('TZ_SAFE') != '0':  # destructive-command guard (tz safe); Gemini/Cursor shell names too; TZ_SAFE=0 turns it off
             try:
                 import tzops
-                ok, why = tzops.safe((data.get('tool_input') or {}).get('command') or '', data.get('cwd'))
+                cmd = (data.get('tool_input') or {}).get('command') or ''
+                if isinstance(cmd, list):  # argv-style command: join it so the same rules see it
+                    import shlex
+                    cmd = shlex.join(str(x) for x in cmd)
+                if not isinstance(cmd, str):
+                    ok, why = False, 'command is not text (fail closed)'
+                else:
+                    ok, why = tzops.safe(cmd, data.get('cwd'))
             except Exception:  # v2.1: fail closed (only a crash in tzops itself lands here; tzshell errors fall back to RULES)
                 ok, why = False, 'safety check crashed (fail closed); retry, or run with TZ_SAFE=0'
                 _diag('safe', ev)

@@ -16,3 +16,5 @@ Rules (skills/token-zombie/SKILL.md sections 1-6) are plain text and work anywhe
 
 ## Adapters (v0.2.0)
 `tz adapters` lists capabilities. claude = real. codex = real for usage reading; its `hooks` capability stays `False` because TZ installs no hooks in Codex. cursor/windsurf/gemini/cline/roo/antigravity = declared, UNVERIFIED; `tz adapters --rules <name> --out FILE` generates a rules file from skills/token-zombie/SKILL.md sections 1-5.
+
+- Safety guard payloads (UNTESTED on live hosts, fixtures only): the destructive-command check also runs for tool names `run_shell_command` (Gemini CLI) and `Shell` (Cursor), joins a list command with `shlex.join`, and denies a command that is neither text nor a list. TZ installs no hooks in those tools, so this only matters if you wire the guard in yourself.
