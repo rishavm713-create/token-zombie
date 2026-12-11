@@ -2,14 +2,16 @@
   "schema_version": 1,
   "generated_from": "docs/CREDITS.md",
   "generated_at": "2026-12-11",
-  "scope": "43 core credits rows; optional adapters and idea-only references are listed separately in NOTICE and UPSTREAM-AUDIT.",
+  "scope": "43 core credits rows; optional adapters and idea-only references are listed separately in NOTICE and UPSTREAM-AUDIT. Shared local paths are multi-source attribution candidates, not one-to-one copied files; function-level attribution remains unverified unless separately recorded.",
   "counts": {
     "core_projects": 43,
     "local_paths": 45,
     "with_historical_source_commit": 4,
     "without_historical_source_commit": 39,
     "with_third_party_directory": 43,
-    "without_third_party_directory": 0
+    "without_third_party_directory": 0,
+    "shared_local_path_candidates": 6,
+    "unique_local_paths": 39
   },
   "entries": [
     {
@@ -570,6 +572,50 @@
       "historical_source_commit": null,
       "historical_source_revision_status": "not_reconstructed",
       "third_party_directory_record": true
+    }
+  ],
+  "shared_local_path_candidates": [
+    {
+      "path": "bin/tzbudget.py",
+      "projects": [
+        "affaan-m/ECC",
+        "ruvnet/ruflo"
+      ]
+    },
+    {
+      "path": "bin/tzusage.py",
+      "projects": [
+        "ccusage/ccusage",
+        "sirmalloc/ccstatusline"
+      ]
+    },
+    {
+      "path": "bin/tzscrub.py",
+      "projects": [
+        "harbor-framework/harbor",
+        "morluto/rea"
+      ]
+    },
+    {
+      "path": "bin/tzcrush.py",
+      "projects": [
+        "headroomlabs-ai/headroom",
+        "rtk-ai/rtk"
+      ]
+    },
+    {
+      "path": "skills/tz-craft",
+      "projects": [
+        "mattpocock/skills",
+        "obra/superpowers"
+      ]
+    },
+    {
+      "path": "bin/tzfit.py",
+      "projects": [
+        "parcadei/Continuous-Claude-v3",
+        "thedotmack/claude-mem"
+      ]
     }
   ]
 }
