@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Learn practical ways to reduce Claude Code token usage: understand context growth, trim noisy tool output, avoid repeated reads, preserve cache efficiency and measure real usage.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Rishav Mishra">
+<meta name="theme-color" content="#070b08">
+<title>How to Reduce Claude Code Token Usage | Practical Guide</title>
+<link rel="canonical" href="https://rishavm713-create.github.io/token-zombie/guide/reduce-claude-code-token-usage.html">
+<link rel="icon" type="image/svg+xml" href="../img/mascot.svg">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Token Zombie">
+<meta property="og:title" content="How to Reduce Claude Code Token Usage">
+<meta property="og:description" content="A practical guide to context waste, tool outputs, repeated reads, prompt caching and honest measurement in Claude Code.">
+<meta property="og:url" content="https://rishavm713-create.github.io/token-zombie/guide/reduce-claude-code-token-usage.html">
+<meta property="og:image" content="https://rishavm713-create.github.io/token-zombie/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Reduce Claude Code Token Usage">
+<meta name="twitter:description" content="Understand what grows context and which optimizations actually help.">
+<style>
+:root{color-scheme:dark;--bg:#070b08;--panel:#0e1610;--line:#22342a;--fg:#eef7f0;--muted:#a3b7a8;--green:#7cfc00}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.75 Inter,ui-sans-serif,-apple-system,"Segoe UI",system-ui,sans-serif}a{color:var(--green)}.wrap{width:min(850px,calc(100% - 36px));margin:auto}.nav{padding:18px 0;border-bottom:1px solid var(--line)}.nav a{margin-right:18px;text-decoration:none}.brand{color:var(--fg);font-weight:900;letter-spacing:.1em}main{padding:55px 0 90px}h1,h2,h3{line-height:1.2;letter-spacing:-.025em}h1{font-size:clamp(36px,6vw,60px)}h2{font-size:30px;margin-top:48px}h3{font-size:21px}.eyebrow{font-size:13px;color:var(--green);font-weight:800;letter-spacing:.15em;text-transform:uppercase}.lead{font-size:21px;color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;border-radius:14px;margin:22px 0}code,pre{background:#121d15;border-radius:5px}code{padding:2px 5px}pre{padding:15px;overflow-x:auto;color:#dff5e3}li{margin:9px 0}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--green)}td{color:var(--muted)}.cta{display:inline-block;background:var(--green);color:#04110a;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:800}.muted,small{color:var(--muted)}footer{padding:25px 0;border-top:1px solid var(--line);color:var(--muted)}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How to Reduce Claude Code Token Usage","description":"A practical guide to understanding and reducing Claude Code context waste.","mainEntityOfPage":"https://rishavm713-create.github.io/token-zombie/guide/reduce-claude-code-token-usage.html","author":{"@type":"Person","name":"Rishav Mishra"},"publisher":{"@type":"Organization","name":"SUTRA INTELLIGENCE"},"datePublished":"2026-12-11","dateModified":"2026-12-11"}
+</script>
+</head>
+<body>
+<header class="nav"><div class="wrap"><a class="brand" href="../">TOKEN ZOMBIE</a> &nbsp; <a href="../">Home</a><a href="../compare.html">Compare tools</a><a href="https://github.com/rishavm713-create/token-zombie">GitHub</a></div></header>
+<main class="wrap">
+<p class="eyebrow">Practical guide · Claude Code</p>
+<h1>How to reduce Claude Code token usage</h1>
+<p class="lead">The best optimization depends on what is using your context. Long tool outputs, repeated reads, oversized project instructions, screenshots, model-generated summaries and cold prompt caches are different costs. Start by finding the source instead of installing every token-saving tool.</p>
+
+<div class="panel"><strong>The rule:</strong> a reduction in terminal output is not automatically the same percentage reduction in provider-billed tokens or in the cost of completing a task. Count the tool's own overhead, retries and cache usage.</div>
+
+<h2>1. Understand what is being counted</h2>
+<p>Claude Code sessions contain system instructions, project instructions, conversation history, tool definitions, tool results, file content and model replies. On later turns, parts of the existing context are reused through prompt caching when eligible. A token counter, a context-window meter and a cost report therefore answer related but different questions.</p>
+<table><thead><tr><th>Metric</th><th>What it tells you</th><th>Common mistake</th></tr></thead><tbody>
+<tr><td>Characters / bytes</td><td>Size of text or output before tokenization.</td><td>Calling chars divided by four an exact tokenizer result.</td></tr>
+<tr><td>Estimated tokens</td><td>A rough planning proxy when a real tokenizer is unavailable.</td><td>Comparing estimates from different formulas as exact data.</td></tr>
+<tr><td>Provider input/output tokens</td><td>Usage reported by the provider/runtime.</td><td>Ignoring cache-read and cache-creation input.</td></tr>
+<tr><td>Cost per successful task</td><td>Spend or usage needed to pass an independent acceptance test.</td><td>Celebrating fewer tokens when retries or task failures increased.</td></tr>
+</tbody></table>
+
+<h2>2. Reduce oversized tool outputs</h2>
+<p>Build logs, test output, recursive listings, verbose search results and large JSON responses can be much longer than the useful evidence they contain. Prefer commands that show the relevant slice and preserve failure diagnostics.</p>
+<pre># Prefer a bounded view
+git log -8 --oneline
+git diff --stat
+pytest -q
+
+# Narrow a search to the relevant path or pattern
+rg -n "functionName" src/</pre>
+<p>Do not automatically truncate output that contains exact source text, identifiers, hashes, file paths, line numbers, failing assertions or security evidence. Any transformation should preserve what is needed to diagnose and verify the task.</p>
+
+<h2>3. Avoid reading the same files repeatedly</h2>
+<p>Before opening a large file again, check whether it changed and whether a focused range or symbol outline is enough. Keep a short project map and task handoff with file paths, decisions, current status and next action. A handoff should point to evidence, not replace it with vague summaries.</p>
+
+<h2>4. Keep project instructions useful and small</h2>
+<p>Large always-loaded instruction files consume context every session. Keep durable, project-wide rules concise. Put detailed workflows in skills or documentation that load only when needed. Remove duplicated, obsolete or contradictory rules, but do not delete safety requirements merely to shrink the file.</p>
+
+<h2>5. Protect prompt-cache efficiency</h2>
+<p>Repeatedly changing the beginning of a prompt or system context can reduce cache reuse. Keep stable instructions stable, avoid injecting changing counters or timestamps into cache-sensitive prefixes, and inspect cache-read and cache-write usage where the runtime exposes it. Cache behaviour is provider- and configuration-dependent; do not assume every token is billed at the same rate.</p>
+
+<h2>6. Use smaller models for bounded work—carefully</h2>
+<p>Model routing can help with mechanical, well-scoped tasks such as simple lookups or formatting. It can also create rework when a weaker model misses requirements. Compare quality-adjusted usage: tokens per task that passes the same independent acceptance test. Never treat a failed cheap attempt as a saving.</p>
+
+<h2>7. Choose tools for the layer you need</h2>
+<ul>
+<li><strong>Command-output filtering:</strong> useful when repeated CLI output is the main source of noise.</li>
+<li><strong>Tool-output compression:</strong> useful when large tool results need to be shortened before entering context.</li>
+<li><strong>Conversation compression:</strong> useful when long histories themselves are the problem; inspect the proxy and data-handling model carefully.</li>
+<li><strong>Memory and handoff:</strong> useful when repeated project rediscovery is causing waste.</li>
+<li><strong>Usage reporting:</strong> useful for finding which sessions, tools and cache states dominate consumption.</li>
+</ul>
+<p>See the <a href="../compare.html">Claude Code token saver comparison</a> for a dated overview of products and the layers they target.</p>
+
+<h2>8. Measure before and after</h2>
+<ol>
+<li>Choose a small set of representative tasks with independent acceptance tests.</li>
+<li>Use the same starting repository, model, settings and task instructions in control and optimized runs.</li>
+<li>Alternate run order and keep failed runs in the dataset.</li>
+<li>Record input, output, cache-read and cache-creation usage where available.</li>
+<li>Include plugin overhead, summarization calls, retries and latency.</li>
+<li>Report medians and spread, plus pass rate and quality—not only the best run.</li>
+</ol>
+<div class="panel"><strong>Token Zombie's current evidence:</strong> its offline benchmark measures tool-output characters, error-line retention, exact recall and hook cost. Token estimates are explicitly labelled estimates. A controlled end-to-end model-usage and task-quality A/B is still required before claiming a typical total-bill reduction. <a href="https://github.com/rishavm713-create/token-zombie/blob/main/docs/BENCHMARK.md">Read the benchmark</a>.</div>
+
+<h2>How Token Zombie fits</h2>
+<p>Token Zombie is a local-first Claude Code plugin that trims noisy tool output, keeps full text available for <code>tz recall</code>, warns about context pressure and saves handoff notes. It also includes safety checks and reports its numbers with measurement labels. It does not claim to replace every CLI filter, proxy or memory system.</p>
+<a class="cta" href="https://github.com/rishavm713-create/token-zombie#install">Install Token Zombie</a>
+<p><small>Last reviewed: 11 December 2026. This guide is educational, not a promise of a particular token or cost reduction. Product behaviour and provider pricing can change; verify current documentation before changing workflows.</small></p>
+</main>
+<footer><div class="wrap">Token Zombie · <a href="../compare.html">Compare token-saving tools</a> · <a href="../">Home</a></div></footer>
+</body></html>
