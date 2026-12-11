@@ -8,6 +8,23 @@ import json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 REG = os.path.join(os.path.dirname(HERE), 'catalog', 'oss-registry.json')
 TRIMMERS = ('caveman', 'ponytail', 'llmlingua')
+INSTALLED = {'llmlingua': ('ll-venv',), 'markitdown': ('md-venv',), 'repomix': ('repomix',)}  # tool -> user-level install folders under the oss home
+
+
+def purge(name):
+    """Delete the user-level install of a tool that is OFF (frees disk; reinstall per the adapter's --help if it is switched on again).
+    Only the known folders directly under the oss home, never a symlink, never anything outside it. Returns MB freed."""
+    import shutil
+    home = os.path.realpath(os.environ.get('TZ_OSS_HOME') or os.path.expanduser('~/.tz/oss'))
+    freed = 0
+    for d in INSTALLED.get(name, ()):
+        p = os.path.join(home, d)
+        if os.path.islink(p) or not os.path.isdir(p) or os.path.dirname(os.path.realpath(p)) != home:
+            continue
+        size = sum(os.path.getsize(os.path.join(r, f)) for r, _, fs in os.walk(p) for f in fs if os.path.isfile(os.path.join(r, f)))
+        shutil.rmtree(p)
+        freed += size // 1048576
+    return freed
 
 
 def _state_path():
@@ -49,6 +66,10 @@ def main(argv=None):
         st[n] = cmd == 'on'
         json.dump(st, open(_state_path(), 'w', encoding='utf-8'))
         print(f"{n}: {cmd}")
+        if cmd == 'off':  # auto-delete: a tool that is off keeps no install on disk
+            mb = purge(n)
+            if mb:
+                print(f"{n}: install removed, {mb} MB freed")
         return 0
     print(__doc__, file=sys.stderr)
     return 2

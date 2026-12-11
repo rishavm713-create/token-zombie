@@ -34,8 +34,7 @@
       "licence": "MIT",
       "third_party": "third_party/repomix",
       "group": "pack",
-      "note": "local dirs only",
-      "default": "on"
+      "note": "local dirs only"
     },
     {
       "name": "markitdown",
@@ -43,8 +42,7 @@
       "licence": "MIT",
       "third_party": "third_party/markitdown",
       "group": "convert",
-      "note": "local file to markdown",
-      "default": "on"
+      "note": "local file to markdown"
     },
     {
       "name": "loopkit",
