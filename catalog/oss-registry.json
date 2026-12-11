@@ -17,8 +17,7 @@
       "licence": "MIT",
       "third_party": "third_party/ponytail",
       "group": "trimmer",
-      "note": "rules text + codebase map",
-      "default": "on"
+      "note": "rules text + codebase map"
     },
     {
       "name": "llmlingua",
@@ -50,8 +49,7 @@
       "licence": "Apache-2.0",
       "third_party": "third_party/single-agent-loop-kit",
       "group": "eval",
-      "note": "offline smoke only",
-      "default": "on"
+      "note": "offline smoke only"
     },
     {
       "name": "graph",
@@ -59,8 +57,7 @@
       "licence": "Apache-2.0/MIT",
       "third_party": "third_party/graphify",
       "group": "graph",
-      "note": "Graphify/gortex/tokensave/ripwire allow-listed; telemetry forced off",
-      "default": "on"
+      "note": "Graphify/gortex/tokensave/ripwire allow-listed; telemetry forced off"
     },
     {
       "name": "mem",
@@ -68,8 +65,7 @@
       "licence": "MIT",
       "third_party": "third_party/planning-with-files",
       "group": "mem",
-      "note": "plan trio + gate; claude-mem not wired",
-      "default": "on"
+      "note": "plan trio + gate; claude-mem not wired"
     },
     {
       "name": "ctx",
@@ -77,8 +73,7 @@
       "licence": "clean-room",
       "third_party": "",
       "group": "output",
-      "note": "large output out of chat, search later",
-      "default": "on"
+      "note": "large output out of chat, search later"
     },
     {
       "name": "sym",
@@ -86,8 +81,7 @@
       "licence": "clean-room",
       "third_party": "",
       "group": "symbols",
-      "note": "symbol-level outline/find/body/replace",
-      "default": "on"
+      "note": "symbol-level outline/find/body/replace"
     },
     {
       "name": "cachetax",
@@ -95,8 +89,7 @@
       "licence": "MIT",
       "third_party": "third_party/cache-tax",
       "group": "cache",
-      "note": "plan only, keep-warm off",
-      "default": "on"
+      "note": "plan only, keep-warm off"
     },
     {
       "name": "hud",
