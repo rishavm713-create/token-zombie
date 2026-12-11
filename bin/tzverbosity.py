@@ -64,7 +64,7 @@ def main(argv=None):
     if a[:1] == ['apply']:
         if lv == 'brief':
             os.makedirs(os.path.dirname(_state()), exist_ok=True)
-            json.dump({'level': lv, 'cap': CAP, 'median': med, 'cut': cut, 'ts': int(time.time())}, open(_state(), 'w'))
+            json.dump({'level': lv, 'cap': CAP, 'median': med, 'cut': cut, 'ts': int(time.time())}, open(_state(), 'w', encoding='utf-8'))
             print('verbosity: applied (tz-start adds the reply-length line; `tz verbosity off` removes it)')
         else:
             print('verbosity: nothing to apply (replies are already short enough)')

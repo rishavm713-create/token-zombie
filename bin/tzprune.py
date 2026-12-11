@@ -24,7 +24,7 @@ def prune(state=None, days=14, now=None, force=False):
             if (SESSION.match(f) and age > days * 86400) or (STALE_TMP.search(f) and age > 86400):
                 os.remove(p)
                 n += 1
-        open(stamp, 'w').close()
+        open(stamp, 'w', encoding='utf-8').close()
         return n
     except Exception:
         return 0
