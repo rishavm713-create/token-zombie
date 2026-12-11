@@ -168,7 +168,8 @@ harbor (https://github.com/laude-institute/harbor), Apache License 2.0
 Used in: bin/tzscrub.py (adapted from harbor redaction.py, changed).
 
 terminal-bench (original project URL: https://github.com/laude-institute/terminal-bench; current public repository inspected: https://github.com/harbor-framework/terminal-bench-1), Apache License 2.0
-Used in: bin/tztbench.py (task parsing, resolve rule and pass@k, ported to Python stdlib and changed). Licence text: third_party/terminal-bench-1/LICENSE.
+Used in: bin/tztbench.py (task parsing, resolve rule and pass@k, ported to Python stdlib and changed).
+Licence text: third_party/terminal-bench/LICENSE
 
 REA (https://github.com/morluto/rea), MIT licence, Copyright (c) 2026 morluto
 Used in: bin/tzscrub.py mark_untrusted() (idea of labelling target output as untrusted data; no source copied).

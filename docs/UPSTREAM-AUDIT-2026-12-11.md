@@ -81,7 +81,7 @@ The 62 vendored/reference directories also include optional or research integrat
 ### 1. Missing Terminal-Bench licence copy — corrected
 - `docs/UPSTREAM-INVENTORY.md` marked the Terminal-Bench modified port as having no licence copy.
 - The public `harbor-framework/terminal-bench-1` repository reports Apache-2.0 and contains a root `LICENSE`.
-- Added the retrieved Apache-2.0 text at `third_party/terminal-bench-1/LICENSE`.
+- Added the retrieved Apache-2.0 text at `third_party/terminal-bench/LICENSE`.
 - Updated the inventory to record the copy.
 
 ### 2. Terminal-Bench source identity mismatch — documented, not silently resolved
