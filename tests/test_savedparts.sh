@@ -31,4 +31,18 @@ printf '{"v":2,"ts":"%s","saved":3296}\nnot json\n{"v":2,"ts":"2020-01-01T00:00:
 r=$(PYTHONPATH="$D/bin" python3 -c "
 import tzusage,time;print(tzusage.headroom(time.time()-86400, home='$T/h'), tzusage.headroom(0, home='$T/none'))")
 [ "$r" = "3296 0" ]; ok headroom-reader-window-and-bad-lines $?
+export TZ_STATE="$T/cs"; r=$(PYTHONPATH="$D/bin" python3 - "$T" <<'P'
+import sys, json, os, tzusage
+T = sys.argv[1]; f = T + '/big.jsonl'
+def line(i, out=5, ts='2026-12-11T12:00:%02d.000Z'):
+    return json.dumps({'timestamp': ts % (i % 60), 'message': {'id': 'm%d' % i, 'model': 'x', 'usage': {'input_tokens': 1, 'output_tokens': out, 'cache_read_input_tokens': 100 + i, 'cache_creation_input_tokens': 2}, 'content': [{'type': 'text', 'text': 'x' * 400}]}})
+open(f, 'w').write('\n'.join(line(i) for i in range(400)) + '\n' + line(3, out=9) + '\n')
+a = tzusage.totals(f); tzusage.flush_cache(); cached = os.path.exists(T + '/cs/scancache.json')
+tzusage._MEM.clear(); b = tzusage.totals(f)          # second read comes from the disk cache
+open(f, 'a').write(line(400) + '\n')                  # log grew: cache must be ignored
+c = tzusage.totals(f)
+print(a['turns'] == b['turns'] == 400, a['out'] == b['out'] == 399 * 5 + 9, a['pts'] == b['pts'], cached, c['turns'] == 401)
+P
+)
+[ "$r" = "True True True True True" ]; ok scan-cache-identical-and-invalidates $?
 rm -rf "$T"; echo "savedparts: pass $pass fail $fail"; [ $fail = 0 ]

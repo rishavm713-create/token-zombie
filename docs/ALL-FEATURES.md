@@ -11,6 +11,9 @@ TOKEN ZOMBIE saves tokens, tightens coding output and speeds up your chats. The 
 | Tokens | `tz web fetch URL --q "question"` | Web page in, only the passages that answer the question out; full text saved, `tz recall` gets it back |
 | Tokens | `tz graph q WORDS` | Project map built once, refreshed for changed files only (no LLM) |
 | Tokens | `tz tasks` | Context growth per task |
+| Tokens | `tz ctxmap` | Where this chat's context goes (your messages, replies, thinking, tool results by tool) and old heavy results still re-sent on every message [EST] |
+| Tokens | `tz block save NAME FILE` / `tz block run NAME` | Keep a script the agent wrote and re-run it by name (a few tokens instead of re-writing it); only blocks saved on this machine and unchanged will run |
+| Quality | `tz verify` with `blocks` | Check each small part of a change first, then the whole (idea from 100x) |
 | Coding | `tz diffcheck` | Dead or duplicate code, unused imports, secrets in added lines, oversized diffs; shortcuts logged to `handoffs/DEBT.md` (`tz debt`) |
 | Coding | `tz level`, `tz delegate`, `tz findway`, `tz buildflow` | Write-less levels, Opus plans / Sonnet builds / Haiku bulk, workaround search, build-first plan |
 | Speed | `tz sessions plan "A" "B"` | Independent tasks grouped by files, at most 4 in parallel |

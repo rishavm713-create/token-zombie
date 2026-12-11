@@ -9,13 +9,56 @@ from tzlib import cfg
 SPAN = {'five_hour': ('5h', 18000), 'seven_day': ('7d', 604800)}
 
 
-def totals(path, prior=None, since=None):
-    """Sum real usage from a chat log: dict in/out/cache_read/cache_write/last_ctx/turns + first/last timestamps + ctx points.
-    prior {message id: counts} = replies already summed by an earlier scan: only their growth is added (and it is updated)."""
-    t = dict(inp=0, out=0, cr=0, cw=0, last=0, turns=0, t0=None, t1=None, pts=[], ents=[], w5=0, w1h=0, think=0)
-    got = {}  # reply key -> [input, output, cache_read, cache_write, 5m, 1h, thinking, time]
-    if not path or not os.path.isfile(path):
-        return t
+_MEM = {}
+
+
+def _cache_file():
+    return os.path.join(os.environ.get('TZ_STATE') or os.path.expanduser('~/.claude/token-zombie'), 'scancache.json')
+
+
+def _replies(path):
+    """_parse(), but a log that has not changed (same mtime + size) comes from the cache instead of being read again. Same result either way."""
+    try:
+        st = os.stat(path)
+    except OSError:
+        return _parse(path)
+    sig = [st.st_mtime_ns, st.st_size]
+    if not _MEM.get('_loaded'):
+        _MEM['_loaded'] = True
+        try:
+            _MEM.update(json.load(open(_cache_file(), encoding='utf-8')))
+        except (OSError, ValueError):
+            pass
+    hit = _MEM.get(path)
+    if isinstance(hit, list) and len(hit) == 2 and hit[0] == sig:
+        return {k: v for k, v in hit[1]}
+    got = _parse(path)
+    if st.st_size > 100000:  # small logs are cheap to read; only cache the big ones
+        _MEM[path] = [sig, [[k, v] for k, v in got.items()]]
+        _MEM['_dirty'] = True
+    return got
+
+
+def flush_cache(keep_days=3):
+    """Write the cache back (only entries for logs touched in the last keep_days); never raises."""
+    if not _MEM.get('_dirty'):
+        return
+    try:
+        import time
+        lim = time.time() - keep_days * 86400
+        out = {k: v for k, v in _MEM.items() if k[:1] == '/' and isinstance(v, list) and v[0][0] / 1e9 >= lim}
+        p = _cache_file()
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p + '.tmp', 'w', encoding='utf-8').write(json.dumps(out))
+        os.replace(p + '.tmp', p)
+        _MEM['_dirty'] = False
+    except Exception:
+        pass
+
+
+def _parse(path):
+    """Replies of one chat log: {reply key: [input, output, cache_read, cache_write, 5m, 1h, thinking, time]}, deduped (fullest count wins)."""
+    got = {}
     with open(path, 'rb') as f:
         for n, raw in enumerate(f):
             line = raw.decode('utf-8', 'ignore')
@@ -48,6 +91,16 @@ def totals(path, prior=None, since=None):
             if sum(v[:4]) > sum(old[:4]):
                 old[:6] = v[:6]
             old[6] = think
+    return got
+
+
+def totals(path, prior=None, since=None):
+    """Sum real usage from a chat log: dict in/out/cache_read/cache_write/last_ctx/turns + first/last timestamps + ctx points.
+    prior {message id: counts} = replies already summed by an earlier scan: only their growth is added (and it is updated)."""
+    t = dict(inp=0, out=0, cr=0, cw=0, last=0, turns=0, t0=None, t1=None, pts=[], ents=[], w5=0, w1h=0, think=0)
+    if not path or not os.path.isfile(path):
+        return t
+    got = _replies(path) if prior is None else _parse(path)
     for key, v in got.items():
         ts = v[7]
         if since and ts and ts < since:
@@ -381,6 +434,7 @@ def record(root=None, now=None, hours=24, out=None):
     parts = {'repeat': carry(root, since), 'economizer': economizer(per), 'headroom': headroom(since), **est_kinds(since)}
     r['parts'] = parts  # every source of saving [EST], one total: panel adds r['carry']
     r['carry'] = sum(parts.values())
+    flush_cache()
     out = out or os.path.expanduser('~/.claude/token-zombie/usage.json')
     try:
         os.makedirs(os.path.dirname(out), exist_ok=True)
