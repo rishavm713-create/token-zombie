@@ -480,7 +480,7 @@
     },
     {
       "path": "third_party/ecc",
-      "local_tree_sha": "5a8c5ee22262d48abb21cd36ea4a20e292fcead0",
+      "local_tree_sha": "e2d59e7c2df2d952f40edb32bd5cc9e3c2cec227",
       "file_count": 4,
       "marker_files": [
         "third_party/ecc/LICENSE",
@@ -562,7 +562,7 @@
     },
     {
       "path": "third_party/gortex",
-      "local_tree_sha": "6253537b6468144a87fdeb0a26c3ec633f235aa8",
+      "local_tree_sha": "824577e496d579f5c038d0f4892b8e9bd6ac3941",
       "file_count": 5,
       "marker_files": [
         "third_party/gortex/NOTICE",
