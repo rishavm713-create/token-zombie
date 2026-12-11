@@ -55,7 +55,8 @@
         "third_party_files",
         "with_local_license_marker",
         "with_explicit_provenance_record",
-        "with_upstream_commit_pin"
+        "with_upstream_commit_pin",
+        "with_upstream_url"
       ],
       "properties": {
         "third_party_directories": {
@@ -75,6 +76,10 @@
           "minimum": 0
         },
         "with_upstream_commit_pin": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "with_upstream_url": {
           "type": "integer",
           "minimum": 0
         }
@@ -179,6 +184,12 @@
               "idea_or_provenance_only",
               "provenance_needs_review",
               "unmapped_needs_review"
+            ]
+          },
+          "source_mapping_status": {
+            "enum": [
+              "mapped_from_existing_NOTICE_or_CREDITS_reference",
+              "review_required"
             ]
           }
         },
