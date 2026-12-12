@@ -1,5 +1,5 @@
 # Changelog
-## Unreleased
+## v2.8.1 (2026-12-12)
 - Core rules upgraded with the merged reply and code rules; README and website list the rule set.
 - New `tz-compress-rules`: keep big output small without losing it.
 - A switched-on caveman or ponytail no longer loads its own rules on top of TZ's merged set.

@@ -1,6 +1,6 @@
 {
   "name": "token-zombie",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "description": "Stop paying for tokens Claude Code wastes. Local-first token tracking, trimming and handoffs.",
   "license": "Apache-2.0",
   "author": "Rishav Mishra",
