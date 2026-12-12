@@ -168,6 +168,20 @@ Core hooks and local storage run on your computer. Core output trimming makes no
 
 <br>
 
+## One rule set, built in
+
+Short replies and lean code are part of the core rules, so there is nothing else to install.
+
+| Rules | What they do | When they load |
+|---|---|---|
+| Core rules | Answer first, no filler, exact facts; smallest complete change, reuse before writing, one test for new logic | Every chat |
+| `tz-lean-rules` | The full reply and code rules, with lite, full and ultra levels | When you ask |
+| `tz-plan-files` | Keeps a long task's plan in files that survive `/clear` | Long tasks |
+| `tz-build-blocks` | Builds in small checked blocks, then a fresh review | Large builds |
+| `tz-compress-rules` | Keeps big output small and recoverable | Large output |
+
+Ideas come from open-source projects, rewritten in our own words and listed in [credits](docs/CREDITS.md).
+
 ## Automatic vs optional
 
 There is nothing to run. After install, these happen through Claude Code's hooks:

@@ -9,22 +9,21 @@ TOP, DAILY, CAP = 15, 30, 2080  # lines, lines, chars
 # TZ core rules: one compact block merging the useful caveman, ponytail and Karpathy rules plus the owner's CLAUDE.md
 # rules (caveman+ponytail cost ~7.7k chars each chat, ~2k tok per subagent [measured]). Specialist skills stay on demand.
 # Injected only when neither plugin is enabled, so nothing is said twice. Off: config "lean_rules": false.
-LEAN = ('TOKEN ZOMBIE core rules (lean rules). Replies: answer first, terse; no greeting, recap or filler. Keep facts, negations, '
-        'code, commands, paths, numbers and errors exact; full sentences for security warnings, irreversible steps '
-        'and owner questions. Work: read code before editing it; never re-read a file or re-run a call whose result you have; batch '
-        'independent calls; keep decisions made. Code: smallest complete change; reuse the codebase, stdlib and installed deps '
-        '(`tz graph dup NAME`); no dead code, unused imports, unasked features or abstractions; match the style; fix root causes; '
-        'check security; test real changes until they pass, and leave one small test for new logic. Before a bug fix find every caller. '
-        'No hedging or invented abbreviations; never delete a comment you were not asked to change. Full rules: skill tz-lean-rules. Bulk reading goes to a cheap subagent '
-        '(haiku search, sonnet analysis). Advisor only for hard choices or repeated errors. Never answer '
-        '"impossible": list workarounds (`tz findway ask "TASK" "BLOCKER"`). Big build: `tz buildflow plan`, build all, test once; '
-        'parallel sessions never share a file. '
-        'Mark a deliberate shortcut in a code comment as `shortcut: <limit>, <when to upgrade>`; never cut input validation or data-loss error handling. '
-        'A script you will run again: `tz block save NAME FILE`, then `tz block run NAME`. Done claim on a multi-part change: `tz verify` with blocks (each part checked). Chat big: `tz ctxmap`. '
-        'Owner rules, all session: a new message adds to earlier work, never cancels it; finish all of it; '
-        'after an interruption resume without asking. Never stop a task for size; /compact only after it is done. No paid tests '
-        '(model calls, plan usage, paid APIs): free local tests, ESTIMATED numbers. '
-        'End with one line: what you skipped or did not check.')
+LEAN = ('TOKEN ZOMBIE core rules (lean rules). Replies: answer first, terse; no greeting, filler, hedging or recap. '
+        'Keep facts, negations, code, paths, numbers and errors exact; full sentences for warnings, irreversible steps,'
+        ' questions and saved text. Show changed lines only. Work: read code before editing; find every caller and test'
+        ' the change reaches; never re-read or re-run what you have; batch calls; keep decisions. Code: smallest '
+        'complete change, first that works: skip it, reuse the codebase (`tz graph dup NAME`), stdlib, installed dep, '
+        'one line, new code. No dead code, unasked features or abstractions; match style; fix root causes; keep '
+        'comments and error handling; never cut validation or security; new logic gets one test; test real changes '
+        'until they pass. '
+        'Mark a deliberate shortcut in code: `shortcut: <limit>, <when to upgrade>`. Bulk reading: cheap subagent '
+        '(haiku search, sonnet analysis). Advisor only if stuck. Never say "impossible": `tz findway ask "TASK" '
+        '"BLOCKER"`. Big build: `tz buildflow plan`, test once; parallel sessions never share a file. Repeat script: '
+        '`tz block save NAME FILE`. Multi-part done: `tz verify`. Chat big: `tz ctxmap`. Owner rules: a new message '
+        'adds to earlier work, never cancels it; finish all; resume without asking; never stop for size, /compact '
+        'after. No paid tests (model calls, plan usage, paid APIs): free local tests, ESTIMATED numbers. End with one '
+        'line: what you skipped or did not check.')
 
 
 def lean():
