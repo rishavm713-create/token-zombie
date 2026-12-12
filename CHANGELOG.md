@@ -1,5 +1,5 @@
 # Changelog
-## Unreleased
+## v2.8.0 (2026-12-12)
 - New rule sets: `tz-lean-rules` (short replies and lean code in one), `tz-plan-files` (plans that survive /clear), `tz-build-blocks` (checked blocks and judge rounds); key points added to the core rules.
 - A tool you switch on is now announced at chat start (caveman and ponytail load their rules). Nothing is added by default.
 - `tz oss run NAME skills` reads a tool's bundled guides; repomix and markitdown `run` pass local-only options through.
@@ -62,7 +62,7 @@ Plain words: one command (`tz do`) now does most jobs, a set of optional free to
 - Bar: clicking the TOKEN ZOMBIE title, or typing `/scratch`, makes the zombie scratch. The grey block over the zombie is gone (the desktop app draws a box on any button over the picture).
 - Licence: Apache 2.0, final. Licences of every adopted tool are in NOTICE.
 - Tests: full suite 3957 pass, 0 fail (baseline 3841); `claude plugin test` 25/0; bar guard 8/0. Open-source test files are no longer vendored.
-## Unreleased
+## v2.8.0 (2026-12-12)
 - New skills (always-loaded text +268 words, bodies load only on use): `tz-cache-habits`, `tz-prove-the-work`, `tz-agent-design`, `tz-permissions`, `tz-lean-claudemd`, `tz-tool-eval`, `tz-workflow-packs`; `tz-delegate` gets rule 8 (no subagent per task type, no chains). Claims from videos are marked UNVERIFIED in each skill.
 - `skills/token-zombie/references/lessons.md`: 25 rules from the saved notes plus docs facts, one file, no extra always-loaded text.
 - `bin/tzcache.py`: cache timer (time left, cold re-send size); nudge once per event in the prompt hook; off switch `tzautolog.py off cache-nudge`.

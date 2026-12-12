@@ -1,6 +1,6 @@
 {
   "name": "token-zombie",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Local-first token saver for Claude Code: guard hooks, supervisor, handoffs, checkpoints, optimizer, skill audit. No telemetry; optional weekly check of GitHub for tool updates (off by default).",
   "author": {
     "name": "Rishav Mishra",
