@@ -88,6 +88,24 @@ The chat box takes one command at a time:
 
 <br>
 
+## Updates
+
+**Auto-update is on for everyone** (from version 2.8.3). It runs silently in the background once a day; the new version is used after a restart.
+
+**To turn auto-update off**, run this in the Claude Code chat box:
+
+```text
+/token-zombie:tz selfupdate off
+```
+
+To turn it back on: `/token-zombie:tz selfupdate on`
+
+**On an older copy?** Update once by hand in your Terminal; after that it updates itself:
+
+```bash
+claude plugin marketplace update token-zombie && claude plugin update token-zombie@token-zombie
+```
+
 ## Quick start
 
 1. **Install** with the command above, then restart Claude Code.
@@ -313,7 +331,7 @@ TOKEN ZOMBIE credits every open-source project it uses or learned from, with its
 
 ## Privacy
 
-TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no analytics to its author. The weekly check of GitHub for tool updates is off unless you turn it on. Some commands you run yourself use the internet. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and where.
+TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no analytics to its author. **The plugin updates itself:** once a day it downloads the newest version from GitHub, used after your next restart ([how to turn it off](#updates)). The weekly check for tool updates is off unless you turn it on. Some commands you run yourself use the internet. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and where.
 
 ## Licence
 

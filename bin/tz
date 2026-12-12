@@ -92,6 +92,7 @@ HELP = """tz <command> [args]
   sessions [merge|plan "A" "B"|handoff]       auto handoff, session policy, disjoint parallel plan, child-branch merge list
   loopguard status|reset                         loop guard counters: repeated calls/errors, retries, session spawn depth, cooldowns
   graph build|refresh|q WORDS|dup NAME             project map, built once, changed files only (own parser, no LLM)
+  selfupdate on|off|status                        plugin auto-update (on by default, once a day)
   update [status|check|pin|apply NAME|log|list]   tool version check + safe auto-update (daily, detached, rollback; else asks in chat)
   choice list|get|set|forget                     remembered owner choices (asked once, in chat)
   read FILE [mode]                               outline, diff, line range or task windows of a file
@@ -271,7 +272,7 @@ def main(argv):
                 return 0
             print('usage: tz overlay build | run   (run needs a prior build)', file=sys.stderr)
             return 2
-        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'slop': 'tzslop', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck', 'do': 'tzdo', 'oss': 'tzoss', 'cache': 'tzcache', 'planfiles': 'tzplanfiles', 'ledger': 'tzledger', 'skillaudit': 'tzskillaudit', 'hookcap': 'tzhookcap', 'handoffcheck': 'tzhandoffcheck', 'logchain': 'tzlogchain',
+        mods2 = {'sessions': 'tzsession', 'graph': 'tzgraph', 'update': 'tzupdate', 'pr': 'tzpr', 'progress': 'tzprogress', 'standards': 'tzstandards', 'features': 'tzfeatures', 'tokens': 'tztokens', 'toolprune': 'tztoolprune', 'mem': 'tzmem', 'selfupdate': 'tzselfupdate', 'find-code': 'tzfind2', 'choice': 'tzchoice', 'doc': 'tzdoc', 'web': 'tzweb', 'loopguard': 'tzloopguard', 'trap': 'tztrap', 'findway': 'tzfindway', 'slop': 'tzslop', 'buildflow': 'tzbuildflow', 'money': 'tzmoney', 'radar': 'tzradar', 'autolog': 'tzautolog', 'diffscan': 'tzdiffcheck', 'do': 'tzdo', 'oss': 'tzoss', 'cache': 'tzcache', 'planfiles': 'tzplanfiles', 'ledger': 'tzledger', 'skillaudit': 'tzskillaudit', 'hookcap': 'tzhookcap', 'handoffcheck': 'tzhandoffcheck', 'logchain': 'tzlogchain',
                  'measure': 'tzmeasure', 'variants': 'tzvariants', 'cachealign': 'tzcachealign', 'verify': 'tzverify', 'fallback': 'tzfallback', 'advisor': 'tzadvisor', 'setup': 'tzadvisor', 'note': 'tzremember', 'hooktext': 'tzhooktext'}  # TZ absorb p1-p5
         if c in ('reuse', 'gaps', 'missing', 'contract', 'api', 'dbschema', 'coord', 'stack'):
             import tzbuild

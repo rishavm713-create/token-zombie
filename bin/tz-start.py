@@ -188,6 +188,12 @@ try:
             last = ''
     if last:
         parts.append(last)
+    if d.get('source') == 'startup' and os.environ.get('TZ_FRESH_BG') != '0' and _tzl.mode() != 'off':  # plugin self-update, detached
+        try:
+            import tzselfupdate
+            tzselfupdate.start()
+        except Exception:
+            pass
     master = os.path.join(cwd, 'HANDOFF.md')
     if os.path.isfile(master) and _tzl.inside(cwd, master):
         parts.append(f'## {master} (top block only)\n' + head(master, TOP, True))

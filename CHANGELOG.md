@@ -1,4 +1,8 @@
 # Changelog
+## v2.8.3 (2026-12-13)
+- The plugin now updates itself: on by default, once a day in the background, used after a restart. Turn it off with `/token-zombie:tz selfupdate off`.
+- On an older copy, update once by hand: `claude plugin marketplace update token-zombie && claude plugin update token-zombie@token-zombie`.
+
 ## v2.8.2 (2026-12-13)
 Security release. Please update.
 - A file in an opened project (such as `json.py` or an `aider/` folder) could run as you. Fixed.
