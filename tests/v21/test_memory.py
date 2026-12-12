@@ -53,6 +53,19 @@ tznext.add(H2, 'old1', 'ancient work', prio=4)
 o = tznext.load(H2)['old1']; o['created'] = int(time.time()) - 72 * 3600; tznext.save(H2, o)
 ok('hybrid order', [t['id'] for t in tznext.ready(tznext.load(H2))] == ['old1', 'new2', 'new1'])
 
+# tz mem check: report only
+import datetime, os, tempfile
+C = tempfile.mkdtemp()
+os.makedirs(os.path.join(C, 'handoffs'))
+open(os.path.join(C, 'real.py'), 'w', encoding='utf-8').close()
+long = 'the same long decision line that was copied into two different notes by mistake, twice over'
+open(os.path.join(C, 'HANDOFF.md'), 'w', encoding='utf-8').write('[a](real.py:3) [b](gone.py) [w](https://x.y/z.md) `no/such.js`\n' + long + '\n')
+open(os.path.join(C, 'handoffs', '2026-01-01.md'), 'w', encoding='utf-8').write(long + '\n')
+rc = tzmem.check(C, datetime.date(2026, 3, 1))
+ok('check missing', [x.split(' -> ')[1] for x in rc['missing']] == ['gone.py', 'no/such.js'])
+ok('check repeated', len(rc['repeated']) == 1)
+ok('check old', rc['old'] == ['handoffs/2026-01-01.md (59 days)'])
+
 # tzmem
 M = tempfile.mkdtemp(); db = os.path.join(M, 'mem.db')
 os.makedirs(os.path.join(M, 'handoffs')); os.makedirs(os.path.join(M, 'docs'))

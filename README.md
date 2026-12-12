@@ -1,6 +1,6 @@
-<p align="center"><picture><source media="(prefers-color-scheme: light)" srcset="docs/img/logo-light.svg"><img src="docs/img/logo.svg" width="380" alt="TOKEN ZOMBIE"></picture></p>
+<p align="center"><img src="docs/img/readme-hero.svg" width="900" alt="TOKEN ZOMBIE: stop paying for tokens Claude Code wastes. A free plugin that runs on your own computer."></p>
 
-<h3 align="center">Stop paying for tokens Claude Code wastes.</h3>
+<h3 align="center">Trim the output. Keep the full text. Start fresh on time.</h3>
 
 <p align="center">
 A free, local <b>Claude Code plugin</b> that saves tokens: it trims noisy output and keeps the full text,<br>
@@ -35,17 +35,11 @@ warns before a chat gets expensive, and saves your place for the next chat.
 
 ## Why
 
-Every message re-sends the whole chat to Claude. You pay again for a long test log, a big file read or a noisy build output on every step after it, and it pushes your chat towards its plan limit.
+Every message re-sends the whole chat to Claude, so a long log or build output is paid for again and again.
 
-TOKEN ZOMBIE trims that output as it happens, keeps the error lines it finds, and saves the full text so you can recall it.
+**TOKEN ZOMBIE shortens that output** and keeps the full text on your computer. You work as normal.
 
-<br>
-
-## In plain words
-
-Claude Code remembers your whole conversation and re-reads it on every step. Long outputs, such as test logs or build results, get re-read again and again. That is where limits and cost go.
-
-**TOKEN ZOMBIE shortens those outputs for you** and keeps the complete text safe on your computer. You work as normal. If Claude needs the full text, it fetches it back.
+<p align="center"><img src="docs/img/readme-cards.svg" width="900" alt="Trims output and saves the full text; warns before a chat gets expensive; writes a short note so the next chat carries on"></p>
 
 | At a glance | |
 |---|---|
@@ -69,6 +63,8 @@ Claude Code remembers your whole conversation and re-reads it on every step. Lon
 <br>
 
 ## Install
+
+<p align="center"><img src="docs/img/readme-install.svg" width="900" alt="Install in two lines, then run /token-zombie:tz status"></p>
 
 Paste into the Claude Code chat box:
 

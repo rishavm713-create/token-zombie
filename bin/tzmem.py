@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""tz mem index|search "q": local full-text memory over handoffs/*.md, HANDOFF.md, docs/*.md. On demand only, never run from a hook.
+"""tz mem index|search "q"|check: local full-text memory over handoffs/*.md, HANDOFF.md, docs/*.md. On demand only, never run from a hook.
 Chunker adapted from memsearch (MIT, Copyright Zilliz) chunker.py: ~1500 chars, 2-line overlap, sha256[:16] ids; see NOTICE.
 Store: ~/.claude/token-zombie/mem.db (sqlite FTS5; pure-python BM25 over the same table when FTS5 is missing)."""
 import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
-import glob, hashlib, math, os, re, sqlite3, sys
+import datetime, glob, hashlib, math, os, re, sqlite3, sys
 
 CHUNK, OVERLAP = 1500, 2
 SRC = ('HANDOFF.md', 'handoffs/*.md', 'handoffs/capture/*.md', 'docs/*.md')
@@ -140,12 +140,62 @@ def _snip(text, toks, n=200):
     return text.strip()[:n]
 
 
+LINK = re.compile(r'\]\(([^)\s]+)\)|`([^`\s]+/[^`\s]*\.[A-Za-z0-9]{1,5})`')
+OLD_DAYS, SHOW = 30, 15
+
+
+def check(root, today=None):
+    """Report only, changes nothing: {'missing': [..], 'repeated': [..], 'old': [..]} for the saved notes."""
+    root = os.path.abspath(root)
+    today = today or datetime.date.today()
+    fs = files(root) + sorted(glob.glob(os.path.join(root, 'handoffs', 'memory', '*.md')))
+    out, seen = {'missing': [], 'repeated': [], 'old': []}, {}
+    for f in fs:
+        rel = os.path.relpath(f, root).replace(os.sep, '/')
+        text = open(f, encoding='utf-8', errors='ignore').read()
+        for n, line in enumerate(text.splitlines(), 1):
+            for m in LINK.finditer(line):
+                t = (m.group(1) or m.group(2)).split('#')[0]
+                t = re.sub(r':\d+(-\d+)?$', '', t)
+                if not t or '://' in t or t.startswith(('mailto:', '$')) or any(c in t for c in '*<>{}|'):
+                    continue
+                t2 = os.path.expanduser(t)
+                if not any(os.path.exists(os.path.join(b, t2)) for b in (root, os.path.dirname(f))):
+                    out['missing'].append(f'{rel}:{n} -> {t}')
+            key = ' '.join(line.lower().split())
+            if len(key) >= 80:
+                first = seen.setdefault(key, f'{rel}:{n}')
+                if first != f'{rel}:{n}':
+                    out['repeated'].append(f'{rel}:{n} = {first}')
+        d = re.search(r'(\d{4})-(\d\d)-(\d\d)', os.path.basename(f))
+        if d:
+            try:
+                age = (today - datetime.date(*map(int, d.groups()))).days
+            except ValueError:
+                continue
+            if age > OLD_DAYS:
+                out['old'].append(f'{rel} ({age} days)')
+    return out
+
+
 def main(argv):
-    if not argv or argv[0] not in ('index', 'search'):
-        print('usage: tz mem index [DIR] | tz mem search "query" [-k N]'); return 2
+    if not argv or argv[0] not in ('index', 'search', 'check'):
+        print('usage: tz mem index [DIR] | tz mem search "query" [-k N] | tz mem check [DIR]'); return 2
     if argv[0] == 'index':
         f, n, g = index(argv[1] if len(argv) > 1 else os.getcwd())
         print(f'indexed {f} files: {n} new chunks, {g} stale removed -> {db_path()}'); return 0
+    if argv[0] == 'check':
+        r = check(argv[1] if len(argv) > 1 else os.getcwd())
+        for name, title in (('missing', 'points to a missing file'), ('repeated', 'repeated line'), ('old', 'older than %d days' % OLD_DAYS)):
+            if r[name]:
+                print(f'{title}: {len(r[name])}')
+                for x in r[name][:SHOW]:
+                    print('  ' + x)
+                if len(r[name]) > SHOW:
+                    print(f'  ... {len(r[name]) - SHOW} more')
+        if not any(r.values()):
+            print('notes look clean')
+        return 1 if any(r.values()) else 0
     k = 5
     if '-k' in argv:
         i = argv.index('-k'); k = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:]
