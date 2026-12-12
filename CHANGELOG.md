@@ -1,4 +1,12 @@
 # Changelog
+## v2.8.2 (2026-12-13)
+Security release. Please update.
+- A file in an opened project (such as `json.py` or an `aider/` folder) could run as you. Fixed.
+- A project could make hooks write or read files outside it through links. Fixed.
+- Handoff notes now redact recognised passwords and keys; the `tz_verify` tool no longer runs project code.
+- Hardened the command guard, web address check, skill checker, decoys and installer; pinned GitHub actions.
+- New `tz mem check` (report-only note health check), new README artwork and one-command install.
+
 ## v2.8.1 (2026-12-12)
 - Core rules upgraded with the merged reply and code rules; README and website list the rule set.
 - New `tz-compress-rules`: keep big output small without losing it.
