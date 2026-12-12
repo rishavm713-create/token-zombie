@@ -12,6 +12,15 @@ python3 bin/tzoss_caveman.py validate "$T/o.md" "$T/same.md" >/dev/null && ok ca
 python3 bin/tzoss_caveman.py validate "$T/o.md" "$T/lossy.md" >/dev/null && bad caveman-catches-loss || ok caveman-catches-loss
 python3 bin/tzoss_caveman.py detect "$T/o.md" | grep -q . && ok caveman-detect || bad caveman-detect
 python3 bin/tzoss_caveman.py rules | grep -qi caveman && ok caveman-rules || bad caveman-rules
+for t in caveman ponytail; do
+  n=$(python3 bin/tzoss_$t.py skills | wc -l); c=$(python3 bin/tzoss_$t.py commands | wc -l)
+  [ "$n" -ge 2 ] && [ "$c" -ge 2 ] && ok "$t lists skills and commands" || bad "$t lists skills and commands"
+  all=1; for s in $(python3 bin/tzoss_$t.py skills); do python3 bin/tzoss_$t.py skill "$s" | grep -q . || all=0; done
+  [ $all = 1 ] && ok "$t prints every skill" || bad "$t prints every skill"
+  python3 bin/tzoss_$t.py skill ../../x >/dev/null && bad "$t refuses unknown name" || ok "$t refuses unknown name"
+done
+for x in "https://github.com/a/b" ". --remote a/b" ". a/b"; do python3 bin/tzoss_repomix.py run $x >/dev/null 2>"$T/err"; grep -qE "refused" "$T/err" && ok "repomix refuses $x" || bad "repomix refuses $x"; done
+for x in "--use-doc . " "-p x" "http://example.com/a"; do python3 bin/tzoss_markitdown.py run $x >/dev/null 2>"$T/err"; grep -q refused "$T/err" && ok "markitdown refuses $x" || bad "markitdown refuses $x"; done
 python3 bin/tzoss_ponytail.py rules | grep -q . && ok ponytail-rules || bad ponytail-rules
 python3 bin/tzoss_ponytail.py map bin | grep -q . && ok ponytail-map || bad ponytail-map
 python3 bin/tzoss_repomix.py pack github/repo >/dev/null 2>&1 && bad repomix-refuses-remote || ok repomix-refuses-remote

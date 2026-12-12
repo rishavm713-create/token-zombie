@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """TZ adapter for DietrichGebert/ponytail (MIT). Local, no network, no model call.
   map [DIR]   codebase map (top-level functions/classes per folder, ~2000 chars; PONYTAIL_MAP_CHARS) via node
+  skills | skill NAME      list, or print, every upstream skill (unchanged)
+  commands | command NAME  list, or print, every upstream command (unchanged)
   rules       print ponytail's 'reuse first, write less' rules (OFF by default: nothing is injected)"""
 import tzutf8  # noqa: F401  Windows: UTF-8 stdio, not the code page (no-op elsewhere)
 import os, pathlib, shutil, subprocess, sys
+import tzoss_docs
 
 P = pathlib.Path(__file__).resolve().parent.parent / "third_party" / "ponytail"
 
@@ -12,6 +15,9 @@ def main(a):
     if not a or a[0] in ("-h", "--help"):
         print(__doc__)
         return 0
+    r = tzoss_docs.docs(P, a)
+    if r is not None:
+        return r
     if a[0] == "rules":
         print((P / "skills" / "ponytail" / "SKILL.md").read_text(encoding="utf-8"))
         return 0

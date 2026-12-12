@@ -14,7 +14,8 @@ LEAN = ('TOKEN ZOMBIE core rules (lean rules). Replies: answer first, terse; no 
         'and owner questions. Work: read code before editing it; never re-read a file or re-run a call whose result you have; batch '
         'independent calls; keep decisions made. Code: smallest complete change; reuse the codebase, stdlib and installed deps '
         '(`tz graph dup NAME`); no dead code, unused imports, unasked features or abstractions; match the style; fix root causes; '
-        'check security; test real changes until they pass. Bulk reading goes to a cheap subagent '
+        'check security; test real changes until they pass, and leave one small test for new logic. Before a bug fix find every caller. '
+        'No hedging or invented abbreviations; never delete a comment you were not asked to change. Full rules: skill tz-lean-rules. Bulk reading goes to a cheap subagent '
         '(haiku search, sonnet analysis). Advisor only for hard choices or repeated errors. Never answer '
         '"impossible": list workarounds (`tz findway ask "TASK" "BLOCKER"`). Big build: `tz buildflow plan`, build all, test once; '
         'parallel sessions never share a file. '
@@ -227,7 +228,12 @@ try:
         obs = ''
     tips = '\n\n'.join(x for x in (tips, obs) if x)
     facts = _facts(d)
-    if parts or pk or L or tips or facts or _plan(d, peek=True):
+    try:
+        import tzoss
+        extra = tzoss.start_text()  # '' unless the owner switched a tool on
+    except Exception:
+        extra = ''
+    if parts or pk or L or tips or facts or extra or _plan(d, peek=True):
         txt = (('TOKEN ZOMBIE start context. Use this; do not read the full HANDOFF.md unless the step needs a detail.\n'
                + '\n\n'.join(parts))[:CAP] if parts else '') + ('\n\n' + pk if pk else '')
         txt = _fit('\n\n'.join(x for x in (L, txt.strip(), tips, facts, _plan(d)) if x))
@@ -236,6 +242,8 @@ try:
             txt = tzslim.live(d, 'SessionStart', txt)
         except Exception:
             pass
+        if extra:
+            txt = (txt + '\n\n' + extra).strip()  # after the cap, so switched-on rules are never cut
         _o = {'hookSpecificOutput': {'hookEventName': 'SessionStart', 'additionalContext': txt}}
         if _vis():
             _o['systemMessage'] = _vis()

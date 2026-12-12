@@ -87,6 +87,9 @@ These projects are not all core runtime dependencies. Their state is described i
 | [Automattic/harper](https://github.com/Automattic/harper) | Idea-only reference for local text linting; no source copied. |
 | [run-llama/liteparse](https://github.com/run-llama/liteparse) | Idea-only reference for local document parsing; no source copied. |
 | claude-code-setup (exact repository URL not recorded in NOTICE) | Idea-only reference for `tz recommend`; exact upstream repository identity should be confirmed before this credit is treated as a canonical source link. |
+| [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman) and [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | Ideas behind `skills/tz-lean-rules` and the core rules, rewritten in TZ wording (Apache-2.0 and MIT). |
+| [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | Ideas behind `skills/tz-plan-files`, rewritten in TZ wording (MIT). |
+| [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill) | Ideas behind `skills/tz-build-blocks`, rewritten in TZ wording (MIT). |
 | Anthropic "Unhobbling Agent Harnesses" guidance (Dec 2026, as reported by press; original post not located) | Idea-only reference for the audit step in `skills/tz-lean-claudemd`; no text copied, no figures used. |
 | [Anthropic Claude Code documentation](https://docs.anthropic.com/en/docs/claude-code/overview) | Documentation and engineering-pattern references; no source code copied. |
 

@@ -10,4 +10,12 @@ python3 "$D/bin/tzoss.py" off llmlingua | grep -q "install removed\|llmlingua: o
 [ -d "$T/oss/md-venv" ] && [ -d "$T/oss/other" ]; ok other-installs-kept $?
 python3 "$D/bin/tzoss.py" off repomix >/dev/null; [ -f "$T/keep/precious" ] && [ -L "$T/oss/repomix" ]; ok symlink-target-untouched $?
 python3 "$D/bin/tzoss.py" off ctx >/dev/null; [ -d "$T/oss/other" ]; ok tool-without-install-ok $?
+# switched-on tools load at start; nothing is added by default; every tool's guides are readable
+S2="$T/st2"; mkdir -p "$S2"; st() { TZ_STATE="$S2" python3 -c "import sys;sys.path.insert(0,'$D/bin');import tzoss;print(tzoss.start_text())"; }
+[ -z "$(st)" ]; ok start-text-empty-by-default $?
+for n in $(python3 -c "import json;print(*[t['name'] for t in json.load(open('$D/catalog/oss-registry.json'))['tools']])"); do TZ_STATE="$S2" python3 "$D/bin/tzoss.py" on $n >/dev/null; done
+out=$(st); all=0; for n in graph mem headroom 100x sym; do echo "$out" | head -1 | grep -q "$n" || all=1; done
+ok start-text-names-on-tools $all  # caveman/ponytail/llmlingua: only one at a time
+for n in caveman ponytail; do TZ_STATE="$S2" python3 "$D/bin/tzoss.py" on $n >/dev/null; st | grep -q "^name: $n"; ok $n-rules-load-in-full $?; done
+[ -n "$(TZ_STATE="$S2" python3 "$D/bin/tzoss.py" run repomix skills)" ]; ok guides-for-vendored-tool $?
 rm -rf "$T"; echo "ossoff: pass $pass fail $fail"; [ $fail = 0 ]

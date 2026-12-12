@@ -44,6 +44,32 @@ def _on(st, t):
     return st.get(t['name'], t.get('default') == 'on')
 
 
+STYLE = ('caveman', 'ponytail')  # rules that change how Claude works: loaded in full while on
+ROOT = os.path.dirname(HERE)
+
+
+def _tools():
+    return {t['name']: t for t in json.load(open(REG, encoding='utf-8'))['tools']}
+
+
+def start_text():
+    """What SessionStart adds for tools the owner switched on. Empty when none are (the default)."""
+    try:
+        st, tools = _load(), _tools()
+        on = [n for n, t in tools.items() if _on(st, t)]
+        out = []
+        for n in on:
+            p = os.path.join(ROOT, tools[n].get('third_party') or '-', 'skills', n, 'SKILL.md')
+            if n in STYLE and os.path.isfile(p):
+                out.append(open(p, encoding='utf-8').read())
+        if on:
+            out.insert(0, 'TOKEN ZOMBIE tools switched on: ' + ', '.join(on)
+                          + '. Call one with `tz oss run NAME --help`; its full guides: `tz oss run NAME skills`.')
+        return '\n\n'.join(out)
+    except Exception:  # never break session start
+        return ''
+
+
 def main(argv=None):
     a = sys.argv[1:] if argv is None else list(argv)
     tools = {t['name']: t for t in json.load(open(REG, encoding='utf-8'))['tools']}
@@ -59,6 +85,11 @@ def main(argv=None):
             if not _on(st, tools[n]):
                 print(f"{n} is off. Enable with: tz oss on {n}", file=sys.stderr)
                 return 2
+            if tools[n].get('third_party'):
+                import tzoss_docs
+                r = tzoss_docs.docs(os.path.join(ROOT, tools[n]['third_party']), a[2:])
+                if r is not None:
+                    return r
             return subprocess.call([sys.executable, os.path.join(os.path.dirname(HERE), tools[n]['adapter'])] + a[2:])
         if cmd == 'on' and n in TRIMMERS:
             for o in TRIMMERS:
