@@ -12,4 +12,4 @@ license: MIT
 5. Judge rounds: a fresh reviewer (a second model if the owner allows the cost) runs the result and asks "is this ready to ship, be brutal". Fix, then a new reviewer checks the fixes.
 6. Rounds move from behaviour, to the interface, to a final ship test. Stop at a clean round or after 5.
 7. No second reviewer: challenge your own work in writing as a stranger would, and tell the user nobody else looked.
-8. The report says what was built, what was proven and how, and what is unproven.
+8. The report says what was built and what is unproven. What counts as proof: skill `tz-prove-the-work`.

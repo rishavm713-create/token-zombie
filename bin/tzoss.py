@@ -44,7 +44,7 @@ def _on(st, t):
     return st.get(t['name'], t.get('default') == 'on')
 
 
-STYLE = ('caveman', 'ponytail')  # rules that change how Claude works: loaded in full while on
+STYLE = ('caveman', 'ponytail')  # reply and code style tools, covered by skills/tz-lean-rules
 ROOT = os.path.dirname(HERE)
 
 
@@ -57,15 +57,13 @@ def start_text():
     try:
         st, tools = _load(), _tools()
         on = [n for n, t in tools.items() if _on(st, t)]
-        out = []
-        for n in on:
-            p = os.path.join(ROOT, tools[n].get('third_party') or '-', 'skills', n, 'SKILL.md')
-            if n in STYLE and os.path.isfile(p):
-                out.append(open(p, encoding='utf-8').read())
-        if on:
-            out.insert(0, 'TOKEN ZOMBIE tools switched on: ' + ', '.join(on)
-                          + '. Call one with `tz oss run NAME --help`; its full guides: `tz oss run NAME skills`.')
-        return '\n\n'.join(out)
+        if not on:
+            return ''
+        text = ('TOKEN ZOMBIE tools switched on: ' + ', '.join(on)
+                + '. Call one with `tz oss run NAME --help`; its full guides: `tz oss run NAME skills`.')
+        if set(on) & set(STYLE):  # their rules are already merged into TZ's own, so never loaded twice
+            text += ' Reply and code rules: skill tz-lean-rules.'
+        return text
     except Exception:  # never break session start
         return ''
 

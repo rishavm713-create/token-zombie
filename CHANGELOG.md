@@ -1,4 +1,8 @@
 # Changelog
+## Unreleased
+- New `tz-compress-rules`: keep big output small without losing it.
+- A switched-on caveman or ponytail no longer loads its own rules on top of TZ's merged set.
+
 ## v2.8.0 (2026-12-12)
 - New rule sets: `tz-lean-rules` (short replies and lean code in one), `tz-plan-files` (plans that survive /clear), `tz-build-blocks` (checked blocks and judge rounds); key points added to the core rules.
 - A tool you switch on is now announced at chat start (caveman and ponytail load their rules). Nothing is added by default.
