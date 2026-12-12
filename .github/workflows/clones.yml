@@ -1,5 +1,5 @@
 name: clones
-# Daily: save GitHub's 14-day clone data into docs/clones.json (running total), then redeploy the site.
+# Daily: save GitHub's 14-day clone data into docs/clones.json on the `stats` branch (running total), then redeploy the site.
 # Needs repo secret TRAFFIC_TOKEN: a fine-grained token for this repo with "Administration: read".
 on:
   schedule: [{cron: '17 3 * * *'}]
@@ -12,6 +12,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # The numbers live on the `stats` branch: main is protected and rejects bot pushes.
+      - name: restore saved numbers
+        run: |
+          git fetch -q origin stats || exit 0
+          for f in clones.json clones-badge.json; do git show FETCH_HEAD:docs/$f > docs/$f; done
       - env:
           GH_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
         run: gh api repos/${{ github.repository }}/traffic/clones | python3 .github/scripts/clones.py
@@ -20,8 +25,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp docs/clones.json docs/clones-badge.json "$RUNNER_TEMP/"
+          if git fetch -q origin stats; then git switch -qf --detach FETCH_HEAD; else git switch -qf --orphan stats; fi
+          mkdir -p docs
+          cp "$RUNNER_TEMP/clones.json" "$RUNNER_TEMP/clones-badge.json" docs/
           git add docs/clones.json docs/clones-badge.json
           git diff --cached --quiet && exit 0
-          git commit -m "chore: update clone count"
-          git push
-          gh workflow run pages.yml
+          git commit -qm "chore: update clone count"
+          git push -q origin HEAD:refs/heads/stats
+          gh workflow run pages.yml --ref main
