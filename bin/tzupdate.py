@@ -131,7 +131,7 @@ def _copy_over(src, dst):
         for f in fn:
             rel = os.path.relpath(os.path.join(dp, f), dst)
             s = os.path.join(src, rel)
-            if os.path.isfile(s):
+            if os.path.isfile(s) and not os.path.islink(s) and not os.path.islink(os.path.join(dp, f)):
                 shutil.copy2(s, os.path.join(dp, f)); n += 1
     return n
 

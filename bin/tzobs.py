@@ -65,6 +65,7 @@ def strip_tags(text):
 
 def redact(text):
     """Replace credential-looking strings; tzgate's patterns plus unquoted and URL forms."""
+    text = re.sub(r'(?i)\b((?:password|passwd|api[ _-]?key|secret|token) (?:is|:) *)\S+', r'\1<redacted>', text)
     for pat in EXTRA_SECRETS + [p for p, _ in tzgate.SECRETS]:
         text = re.sub(pat, '<redacted>', text)
     return text

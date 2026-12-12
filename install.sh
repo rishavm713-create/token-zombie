@@ -108,6 +108,8 @@ try:
     tmp = path + '.tz-tmp'  # atomic: write temp, verify it parses, then replace
     json.dump(s, open(tmp, 'w'), indent=2)
     assert json.load(open(tmp)) == s
+    if os.path.exists(path):
+        shutil.copymode(path, tmp)  # settings can hold keys: keep owner-only
     if os.environ.get('TZ_INSTALL_CRASH'):
         os._exit(9)
     ctmp = conf_p + '.tz-tmp'

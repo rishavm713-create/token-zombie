@@ -88,7 +88,13 @@ def scan(s):
 
     while i < n:
         ch = s[i]
-        if ch == '\\':
+        if ch == '#' and (i == 0 or s[i - 1] in ' \t\n;&|('):  # a comment may hold an unmatched quote
+            j = s.find('\n', i)
+            i = n if j < 0 else j
+        elif ch == '<' and s[i + 1:i + 2] not in ('<', '(', '&', '>') and s[i - 1:i] != '<':
+            buf.append(' < ')  # `cat<.env`
+            i += 1
+        elif ch == '\\':
             if s[i + 1:i + 2] == '\n':
                 buf.append(' ')
             else:
@@ -258,7 +264,7 @@ def _home():
 def _secret(tok):
     """rule-id when tok names a credentials file, else None. Templates like .env.example are allowed."""
     for t in {tok, tok.split('=', 1)[-1]}:
-        t = t.lstrip('@')
+        t = re.sub(r'^-[A-Za-z](?=@)', '', t).lstrip('@')  # the @file form of a curl data flag
         if not t or re.search(r'\s', t) or '://' in t:
             continue
         h = _home()
@@ -266,7 +272,11 @@ def _secret(tok):
         if t.startswith('~'):
             t = os.path.expanduser(t)
         base = os.path.basename(t.rstrip('/'))
+        if base.lower().startswith('.env'):
+            base = base.lower()  # macOS and Windows open .ENV as .env
         if base == '.env' or (base.startswith('.env.') and not base.endswith(ENV_OK)):
+            return 'secret.basename.env'
+        if re.fullmatch(r'\.e(n(v)?)?\*', base):
             return 'secret.basename.env'
         if base in SECRET_BASE:
             return 'secret.basename.' + base.lstrip('.')
@@ -325,6 +335,8 @@ def _rm_target(t, cwd, at=''):
     c = _real(cwd)
     if os.path.dirname(p) == p:  # / or a drive root such as D:/
         return B('rm.root-or-home' if glob else 'rm.root', 'rm -r on the filesystem root.')
+    if p in (h + '/.claude', h + '/Documents', h + '/Desktop'):
+        return B('rm.root-or-home', 'rm -r on a whole personal folder.')
     if p == h or h.startswith(p + '/'):
         return B('rm.root-or-home', 'rm -r on the home directory or a parent of it.')
     if '.git' in p.split('/'):
@@ -361,6 +373,8 @@ def _git(a, ctx):
         L, S, P, dd = _opts(rest, GL[sub])
     else:
         L, S, P, dd = _opts(rest, set())
+    if (sub == 'update-ref' and '-d' in rest) or sub == 'filter-branch':
+        return B('git.ref-rewrite', 'rewrites or deletes git refs.')
     if sub == 'reset':
         if 'hard' in L:
             return B('git.reset-hard', "git reset --hard destroys uncommitted changes. Use 'git stash' first.")
@@ -485,9 +499,25 @@ def run(t, ctx):
         if not t:
             return None
         c, a = os.path.basename(t[0]), t[1:]
+        if c == 'find' and a and a[0].rstrip('/') in ('', '~', '$HOME', os.path.expanduser('~')) and (
+                '-delete' in a or any(x in ('-exec', '-execdir') and [os.path.basename(y) for y in a[i + 1:i + 2]] == ['rm'] for i, x in enumerate(a))):
+            return B('find.bulk-delete', 'find deletes across your whole home or disk.')
+        if c == 'trap' and len(a) > 1:
+            return _text(a[0], ctx)
+        if c == 'alias':
+            for x in a:
+                v = _text(x.partition('=')[2], ctx) if '=' in x else None
+                if v:
+                    return v
+            return None
+        if c in ('watch', 'arch'):
+            t = _skip_opts(a, {'-n'})
+            continue
         if c in ('sudo', 'doas'):
             t = _skip_opts(a, {'-u', '-g', '-h', '-p', '-C', '-r', '-t', '-T', '-U', '-D'})
         elif c == 'env':
+            if '-S' in a[:-1]:
+                return _text(a[a.index('-S') + 1], ctx)
             i = 0
             while i < len(a) and (a[i].startswith('-') or '=' in a[i]):
                 k, eq, val = a[i].partition('=')
@@ -606,6 +636,8 @@ def _builtin(c, a, t, ctx, hard):
             return None
         if ci + 1 >= len(a):
             return B('xargs.shell-dynamic', 'xargs feeding a shell runs unchecked input.') if ctx.get('xargs') else None
+        while ci + 2 < len(a) and a[ci + 1][:1] in ('-', '+'):  # bash -c -x 'cmd', sh -c -- 'cmd'
+            ci += 1
         return _eval_text(a[ci + 1], ctx)
     if c == 'eval':
         return _eval_text(' '.join(a), ctx)
@@ -781,6 +813,11 @@ RAW = re.compile(r'\brm\s+(-\S+\s+)*-\w*[rR]|\brm\s+--recursive|\bgit\s+(reset\s
 def analyze(cmd, cwd=None):
     """(ok, reason, rule_id), or None when unparseable and the raw text shows nothing dangerous."""
     cwd = cwd or os.getcwd()
+    words = 1
+    for group in re.findall(r'(?<!\$)\{([^{}]*,[^{}]*)\}', cmd):
+        words *= group.count(',') + 1
+    if words > 256 and re.search(r'\brm\b', cmd):  # expanding it all would outlast the hook's time limit
+        return (False, 'rm with too many brace combinations to check.', 'rm.brace-flood')
     try:
         v = analyze_text(cmd, cwd)
     except ParseError:

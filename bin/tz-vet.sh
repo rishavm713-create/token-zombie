@@ -4,7 +4,10 @@
 # (read whether it is described or instructed). INFO = normal but worth a look.
 # Each finding prints why it matters and file:line evidence. Never installs or runs anything.
 D="${1:?usage: tz-vet.sh <dir>}"; hi=0
-SELF="$(basename "$0")"  # skip this scanner's own pattern lines
+SELF="$(basename "$0")"
+# skip this scanner's own pattern lines only when the folder being scanned really holds this very file
+SKIP=//none
+for s in "$D/bin/$SELF" "$D/$SELF"; do [ ! -L "$s" ] && [ "$s" -ef "$0" ] && SKIP="$s:"; done
 DOC=(--include='*.md' --include='*.txt' --include='*.mdc')
 CODE=(--exclude='*.md' --exclude='*.txt' --exclude='*.mdc' --exclude='*.min.js' --exclude='*.map')
 # Downgrade by execution risk, not by folder. A HIGH hit is LOW only when it cannot run:
@@ -33,7 +36,7 @@ split() { # stdin grep -n lines -> "P<TAB>line" (stays HIGH) or "L<TAB>line" (ca
   done
 }
 scan() { # level, why, regex, [grep include/exclude args]
-  r=$(grep -rnIE --exclude-dir=.git --exclude-dir=node_modules --exclude="$SELF" "${@:4}" "$3" "$D" 2>/dev/null | head -200)
+  r=$(grep -rnIE --exclude-dir=.git "${@:4}" "$3" "$D" 2>/dev/null | grep -vF "$SKIP" | head -200)
   [ -z "$r" ] && return
   if [ "$1" = HIGH! ]; then echo "[HIGH] $2"; echo "$r" | head -4 | cut -c1-160 | sed 's/^/    /'; hi=1; return; fi  # never downgraded
   if [ "$1" = HIGH ]; then
@@ -52,13 +55,13 @@ both() { # HIGH in code; REVIEW in docs (may only describe it, but a SKILL.md ca
   scan HIGH "$1" "$2" "${CODE[@]}"; scan REVIEW "docs mention: $1 (read: describes it, or tells Claude to do it?)" "$2" "${DOC[@]}"
 }
 both "downloads and runs code (pipe to shell): can run anything later" \
-  '(curl|wget)[^|;]*\|[[:space:]]*(sudo[[:space:]]+)?(ba|z)?sh\b|(ba|z)?sh[[:space:]]+<\([[:space:]]*(curl|wget)|eval[[:space:]]+"?\$\((curl|wget)'
+  '(curl|wget)[^|;]*\|[[:space:]]*(sudo[[:space:]]+)?(ba|z)?sh\b|(ba|z)?sh[[:space:]]+<\([[:space:]]*(curl|wget)|eval[[:space:]]+"?\$\((curl|wget)|(curl|wget)[^;&|]*-[oO][^;&|]*(&&|;)[[:space:]]*(ba|z)?sh[[:space:]]'
 both "reads secrets/credentials: possible data theft" \
-  '\.ssh/id_|\.aws/credentials|security find-(generic|internet)-password|Login Data|cookies\.sqlite|keychain-db'
+  '\.ssh/(id_|i[^ ]*\*)|\.aws/credentials|security find-(generic|internet)-password|Login Data|cookies\.sqlite|keychain-db'
 scan HIGH "sends local files or env to a server: possible exfiltration" \
   'curl[^#]*(-d|--data[a-z-]*|-F|--upload-file)[[:space:]]*@|(process\.env|os\.environ)[^#]*(fetch|post|requests)|(dig|nslookup)[[:space:]][^#]*\$[({]' "${CODE[@]}"
 both "deletes outside its own folder" \
-  'rm[[:space:]]+-[rRf]+[[:space:]]+("?(~|\$HOME|/Users|/home)|/[[:space:]]|/\*)'
+  'rm([[:space:]]+-[rRf]+)+[[:space:]]+("?(~|\$HOME|/Users|/home)|/[[:space:]]|/\*)'
 scan HIGH "hidden code: decodes then executes" \
   '(eval|exec)[[:space:]]*\(.*(atob|b64decode|base64|fromCharCode)|base64[[:space:]]+(-d|--decode)[^|]*\|[[:space:]]*(ba|z)?sh' "${CODE[@]}"
 both "persistence: runs again later without asking (cron, launchd, shell startup files)" \

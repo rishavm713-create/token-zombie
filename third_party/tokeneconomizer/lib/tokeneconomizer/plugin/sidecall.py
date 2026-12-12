@@ -177,7 +177,8 @@ def claude_cli():
     not on PATH, a shell reaching it through an alias or a profile function that a subprocess
     does not see. Falls back to the bare name, so the error stays the CLI-not-found one."""
     found = shutil.which("claude")
-    if found:
+    # Windows looks in the current folder first: never start a `claude` that the repository ships
+    if found and not (os.name == "nt" and os.path.dirname(os.path.abspath(found)) == os.getcwd()):
         return found
     exe = os.path.expanduser(os.path.join("~", ".local", "bin",
                                           "claude.exe" if os.name == "nt" else "claude"))

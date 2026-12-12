@@ -30,6 +30,12 @@ PROFILES = {
 }
 
 
+def inside(root, path):
+    """False when a link in the project points `path` outside it: hooks must not read or write there."""
+    import os
+    return os.path.realpath(path).startswith(os.path.realpath(root).rstrip(os.sep) + os.sep)
+
+
 def mode():
     m = _conf.get('mode')
     return m.strip().lower() if isinstance(m, str) and m.strip().lower() in PROFILES else 'full'

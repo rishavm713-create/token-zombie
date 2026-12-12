@@ -38,7 +38,7 @@ GEN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "repomap_gen.py")
 HEADER = ("# Repository map\n"
           "Ranked key files and symbols (signatures only) of this repository. Consult it to "
           "find where things are before searching.\n\n")
-PROBE = "import aider.repomap"
+PROBE = "import sys;sys.path.pop(0);import aider.repomap"  # never import from the repository
 REFRESH_TIMEOUT_S = 900
 
 

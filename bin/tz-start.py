@@ -189,13 +189,13 @@ try:
     if last:
         parts.append(last)
     master = os.path.join(cwd, 'HANDOFF.md')
-    if os.path.isfile(master):
+    if os.path.isfile(master) and _tzl.inside(cwd, master):
         parts.append(f'## {master} (top block only)\n' + head(master, TOP, True))
-    daily = sorted((p for p in glob.glob(os.path.join(cwd, 'handoffs', '*.md')) if os.path.basename(p) not in ('MASTER.md', 'STATE.md')), key=os.path.getmtime)
+    daily = sorted((p for p in glob.glob(os.path.join(cwd, 'handoffs', '*.md')) if os.path.basename(p) not in ('MASTER.md', 'STATE.md') and _tzl.inside(cwd, p)), key=os.path.getmtime)
     if daily:
         parts.append(f'## {daily[-1]} (newest handoff)\n' + head(daily[-1], DAILY, False))
     st = os.path.join(cwd, 'handoffs', 'STATE.md')
-    if os.path.isfile(st):  # known facts first: a fresh chat reuses them instead of re-exploring
+    if os.path.isfile(st) and _tzl.inside(cwd, st):  # known facts first: a fresh chat reuses them instead of re-exploring
         parts.append('## handoffs/STATE.md (known facts; `tz find WORDS` searches notes + code)\n' + head(st, 25, False))
     try:  # active task pack (<=2k tok), when handoffs/tasks has one
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -263,7 +263,7 @@ try:
             pass
     if d.get('source') != 'resume' and os.environ.get('TZ_FRESH_BG') != '0':  # panel's fresh-chat number; detached, never delays start
         import subprocess
-        subprocess.Popen([sys.executable, '-c', 'import sys; sys.path.insert(0, sys.argv[1]); import tzopt, tzusage; tzopt.fresh_file(); tzusage.record(); import os, tzmemsearch; h = os.path.join(os.getcwd(), "handoffs"); os.path.isdir(h) and tzmemsearch.main(["index", h])',
+        subprocess.Popen([sys.executable, '-c', 'import sys; sys.path[0] = sys.argv[1]; import tzopt, tzusage; tzopt.fresh_file(); tzusage.record(); import os, tzmemsearch; h = os.path.join(os.getcwd(), "handoffs"); os.path.isdir(h) and tzmemsearch.main(["index", h])',
                           os.path.dirname(os.path.abspath(__file__))], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
 except Exception:
     sys.exit(0)

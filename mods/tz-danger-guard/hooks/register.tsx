@@ -2,8 +2,8 @@ import type { Register } from 'claude-code'
 
 // Safe defaults for unattended runs. /danger off pauses it for this repo.
 const BAD: [RegExp, string][] = [
-  [/\brm\s+-[a-z]*r[a-z]*f?[a-z]*\s+(\/|~|\$HOME)(\s|$)/, 'rm -rf on root/home'],
-  [/git\s+push\b[^|;&]*(--force\b|-f\b)/, 'force push'],
+  [/\brm\s+(-[a-zA-Z]+\s+)*-[a-zA-Z]*r[a-zA-Z]*\s+(-[a-zA-Z-]*\s+)*["']?(\/|~|\$HOME)\/?\*?["']?(\s|$)/, 'rm -rf on root/home'],
+  [/git\s+push\b[^|;&]*(--force\b|-f\b|\s\+\S)/, 'force push'],
   [/git\s+reset\s+--hard\s+origin/, 'hard reset to origin'],
   [/\bdrop\s+(table|database)\b/i, 'DROP'],
   [/\bmkfs\b|\bdd\s+if=.*of=\/dev\//, 'disk wipe'],

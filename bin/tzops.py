@@ -31,6 +31,7 @@ RULES = [
     (r'\bgit\s+reflog\s+(expire|delete)\b', 'reflog expire/delete removes recovery points'),
     (r'\bgit\s+worktree\s+remove\s+.*(--force|-f)\b', 'forced worktree removal'),
     (r'\bfind\b.*-exec\s+rm\s+-\w*[rR]', 'find -exec rm -r removes files in bulk'),
+    (r'\bgit\s+(update-ref\s+-d|filter-branch)\b', 'rewrites or deletes git refs'),
     (r'\brsync\b.*--delete', 'rsync --delete removes destination files'),
     (r'\bshred\b', 'shred destroys file contents'),
     (r'\b(diskutil\s+(erase|partition|apfs\s+delete)\w*|wipefs\s+-[ao]|sgdisk\b|parted\b.*(mklabel|rm|mkpart))', 'erases or repartitions a disk'),

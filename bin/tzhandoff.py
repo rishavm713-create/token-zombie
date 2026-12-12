@@ -8,6 +8,18 @@ import hashlib, json, os, subprocess, sys, time
 MEM_TAIL = 10
 
 
+def _redact(text):
+    from tzobs import redact
+    return redact(text)
+
+
+def _new(path):
+    """Fresh file for writing. A link already there is removed, never written through."""
+    if os.path.islink(path):
+        os.remove(path)
+    return open(path, 'w', encoding='utf-8')
+
+
 def git(cwd, *a):
     try:
         r = subprocess.run(['git', '-C', cwd, *a], capture_output=True, text=True, timeout=5)
@@ -146,7 +158,7 @@ def handoff(cwd, task='', done=(), left=(), nxt='', test_cmd='', facts=()):
              'left': list(left), 'next': nxt, 'test': test, **snap}
     tp = task_path(cwd, task)
     os.makedirs(os.path.dirname(tp), exist_ok=True)
-    json.dump(state, open(tp + '.tmp', 'w', encoding='utf-8'), indent=1)
+    json.dump(state, _new(tp + '.tmp'), indent=1)
     os.replace(tp + '.tmp', tp)
     verified = test['ok'] is True
     lines = [f"# Handoff {state['time']} (tz): {task or 'task'} [chain {chain} #{seq}]",
@@ -160,7 +172,7 @@ def handoff(cwd, task='', done=(), left=(), nxt='', test_cmd='', facts=()):
              'Test: ' + (f"`{test['cmd']}` -> {'exit 0' if test['ok'] else 'FAILED'}: {test['last']}" if test['cmd'] else 'none run'),
              'Resume: tz resume (verifies this against git and tests before you continue)']
     md = os.path.join(hdir(cwd), time.strftime('%Y-%m-%d') + '-tz.md')
-    open(md, 'w', encoding='utf-8').write('\n'.join(lines[:30]) + '\n')
+    _new(md).write(_redact('\n'.join(lines[:30])) + '\n')
     return md, state
 
 
@@ -171,7 +183,7 @@ def resume(cwd, run_tests=False):
         s = json.load(open(sp, encoding='utf-8'))
         try:  # continuation-consumed signal: a new chat read this handoff (TZ's own state file, fail open)
             s['consumed'] = list(s.get('consumed') or [])[-4:] + [int(time.time())]
-            json.dump(s, open(sp, 'w', encoding='utf-8'), indent=1)
+            json.dump(s, _new(sp), indent=1)
         except OSError:
             pass
     except (OSError, ValueError):
@@ -226,11 +238,14 @@ def daily(cwd, line):
     """Append one line to handoffs/DAILY.md under today's heading. Never rewrites history."""
     os.makedirs(hdir(cwd), exist_ok=True)
     p = os.path.join(hdir(cwd), 'DAILY.md')
+    from tzlib import inside
+    if not inside(cwd, p):
+        return
     old = open(p, encoding='utf-8', errors='ignore').read() if os.path.exists(p) else '# Daily log (tz)\n'
     head = f"\n## {time.strftime('%Y-%m-%d')}\n"
     if head not in old:
         old += head
-    open(p, 'w', encoding='utf-8').write(old.rstrip('\n') + f"\n- {time.strftime('%H:%M')} {line}\n")
+    _new(p).write(old.rstrip('\n') + f"\n- {time.strftime('%H:%M')} {_redact(line)}\n")
 
 
 AUTO = '<!-- tz-auto -->'
@@ -241,6 +256,9 @@ def auto_note(cwd, used=0):
     Never overwrites a note the owner wrote (no tz-auto marker). Returns the path or None."""
     p = os.path.join(hdir(cwd), time.strftime('%Y-%m-%d') + '.md')
     try:
+        from tzlib import inside
+        if not inside(cwd, p):
+            return None
         if os.path.exists(p) and AUTO not in open(p, encoding='utf-8', errors='ignore').read(200):
             return None
         try:
@@ -258,7 +276,7 @@ def auto_note(cwd, used=0):
                  'Changed: ' + (', '.join(ch[:12]) + (f' +{len(ch) - 12} more' if len(ch) > 12 else '') if ch else 'none'),
                  'Resume: start a fresh chat, read this note, run tz resume.']
         os.makedirs(hdir(cwd), exist_ok=True)
-        open(p, 'w', encoding='utf-8').write('\n'.join(lines[:30]) + '\n')
+        _new(p).write(_redact('\n'.join(lines[:30])) + '\n')
         return p
     except Exception:
         return None
@@ -273,7 +291,7 @@ def checkpoint(cwd):
     except (OSError, ValueError):
         return None
     s.update(snapshot(cwd), time=time.strftime('%Y-%m-%d %H:%M'), checkpoint=True)
-    json.dump(s, open(tp + '.tmp', 'w', encoding='utf-8'), indent=1)
+    json.dump(s, _new(tp + '.tmp'), indent=1)
     os.replace(tp + '.tmp', tp)
     daily(cwd, f"checkpoint: {s.get('task') or 'task'} ({len(s['changed'])} uncommitted)")
     return tp
@@ -299,7 +317,7 @@ def wrap(cwd, summary='', decisions=(), test_cmd='', force=False):
     if status == 'open':
         return 'open', 'tz task-wrap: not closed. Pass --test "<your test command>" and make it pass, or --force for done-unverified.' + (' (files changed since last handoff)' if drift else '')
     s.update(snap, status=status, time=time.strftime('%Y-%m-%d %H:%M'), next='start the next task in a fresh session')
-    json.dump(s, open(tp + '.tmp', 'w', encoding='utf-8'), indent=1)
+    json.dump(s, _new(tp + '.tmp'), indent=1)
     os.replace(tp + '.tmp', tp)
     for d in decisions:
         remember(cwd, d)

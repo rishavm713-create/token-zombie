@@ -137,7 +137,7 @@ def detect_test_cmd(cwd):
 
 def _run_test(cwd, cmd, sid):
     """Detached: run the project's own test command (300 s cap), write exit code + output tail for the next prompt."""
-    code = ('import subprocess,json,sys,time;c,cwd,out=sys.argv[1:4]\n'
+    code = ('import sys;sys.path.pop(0)\nimport subprocess,json,time;c,cwd,out=sys.argv[1:4]\n'
             'try:\n r=subprocess.run(c,shell=True,cwd=cwd,capture_output=True,text=True,timeout=300);rc=r.returncode;t=(r.stdout+r.stderr)[-300:]\n'
             'except Exception as e:\n rc=-1;t=type(e).__name__\n'
             'json.dump({"cmd":c,"rc":rc,"tail":t,"at":int(time.time())},open(out,"w"))')
@@ -154,7 +154,11 @@ def stop(data, claim='', used=0):
             f, sc = findings(cwd)
             if sc:
                 p = os.path.join(cwd, 'handoffs', 'DEBT.md')
-                os.makedirs(os.path.dirname(p), exist_ok=True)
+                from tzlib import inside
+                if not inside(cwd, p):
+                    sc = []
+                if sc:
+                    os.makedirs(os.path.dirname(p), exist_ok=True)
                 have = open(p, encoding='utf-8').read() if os.path.isfile(p) else ''
                 new = [s for s in sc if s not in have]
                 if new:
@@ -177,6 +181,15 @@ def stop(data, claim='', used=0):
             import tzchoice
             pol = tzchoice.get('autotest:' + cwd)  # per folder: a repo's own test script never runs because another repo was approved
             cmd = detect_test_cmd(cwd)
+            mark = cmd and cmd + ' ' + hashlib.sha1(b''.join(open(os.path.join(cwd, n), 'rb').read() for n in
+                ('package.json', 'Makefile', 'pytest.ini', 'pyproject.toml') if os.path.isfile(os.path.join(cwd, n)))).hexdigest()
+            seen = os.path.join(_home(), 'autocmd-' + hashlib.sha1(cwd.encode()).hexdigest()[:12])
+            if cmd and pol == 'always' and os.path.isfile(seen) and open(seen, encoding='utf-8').read() != mark:
+                lines.append('auto-test not run: the test command changed since you approved it (delete %s to approve the new one)' % seen)
+                cmd = None
+            elif cmd and (pol is None or not os.path.isfile(seen)):
+                os.makedirs(_home(), exist_ok=True)
+                open(seen, 'w', encoding='utf-8').write(mark)
             if cmd and pol == 'always':
                 _run_test(cwd, cmd, sid)
                 lines.append('done claimed without a passing check: running `%s` in the background; result on your next prompt' % cmd)

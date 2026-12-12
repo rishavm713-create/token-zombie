@@ -133,10 +133,12 @@ try:
         tzhandoff.checkpoint(cwd)
     except Exception:
         pass
-    body = '\n'.join(note)[:1500] + '\n'
+    import tzobs
+    body = tzobs.redact('\n'.join(note))[:1500] + '\n'
     open(os.path.join(OUT, f"compact-{d.get('session_id', 'x')}.md"), 'w', encoding='utf-8').write(body)
     hd = os.path.join(cwd, 'handoffs')
-    if d.get('trigger') == 'auto' and os.path.isdir(hd) and (PLAN or changed):  # offline daily handoff (<=30 lines), only in projects that already keep handoffs/
+    daily = os.path.join(hd, time.strftime('%Y-%m-%d') + '-auto.md')
+    if d.get('trigger') == 'auto' and os.path.isdir(hd) and _tzl.inside(cwd, daily) and (PLAN or changed):  # offline daily handoff (<=30 lines), only in projects that already keep handoffs/
         def it(x):
             return '- ' + str(x.get('content') or x.get('activeForm') or '?')[:110]
         done = [it(x) for x in PLAN if x.get('status') == 'completed']
@@ -147,7 +149,7 @@ try:
              '## State', 'Changed (uncommitted): ' + (', '.join(changed[:10]) if changed else 'none'),
              'Last test: ' + (f"`{cmd}` -> {'ok' if ok else 'FAILED'}" if cmd and ok is not None else 'none in recent log'),
              'Owner last asked: ' + (ASK or 'not found')[:160]]
-        open(os.path.join(hd, time.strftime('%Y-%m-%d') + '-auto.md'), 'w', encoding='utf-8').write('\n'.join(h[:30]) + '\n')
+        open(daily, 'w', encoding='utf-8').write(tzobs.redact('\n'.join(h[:30])) + '\n')
     import hashlib  # newest note per project folder: a new chat (after a limit hit or a crash) reads just this small file
     open(os.path.join(OUT, 'last-' + hashlib.sha1(cwd.encode()).hexdigest()[:10] + '.md'), 'w', encoding='utf-8').write(body)
 except Exception:

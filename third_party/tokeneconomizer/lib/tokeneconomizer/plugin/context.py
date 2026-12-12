@@ -1,5 +1,7 @@
 """`LiveContext`: everything one hook call or CLI command needs about where it is running."""
 import os
+if os.name == "nt":  # never run a program the repository ships under a system name
+    os.environ.setdefault("NoDefaultCurrentDirectoryInExePath", "1")
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -84,7 +86,10 @@ class LiveContext:
                                     else "")
         # It reads session logs and the agents' output, which are UTF-8 whatever the locale.
         env["PYTHONUTF8"] = "1"
-        cmd = [sys.executable, "-m", "tokeneconomizer.plugin.cli", *argv,
+        # not -m: that puts the repository first on sys.path, so its files would run
+        boot = ("import sys,runpy;sys.path[0]=sys.argv.pop(1);"
+                "runpy.run_module('tokeneconomizer.plugin.cli',run_name='__main__',alter_sys=True)")
+        cmd = [sys.executable, "-c", boot, core, *argv,
                "--host", self.host.name, "--cwd", self.repo.root]
         self.store.ensure()
         if os.name == "nt":
