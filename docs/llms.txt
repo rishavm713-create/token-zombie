@@ -9,7 +9,7 @@ TOKEN ZOMBIE is a plugin for Claude Code. Long tool output (test logs, builds, b
 - Current version: 2.6.0. Licence: Apache 2.0. Price: free.
 - Runs locally with no analytics. The weekly check of GitHub for tool updates is off unless you turn it on.
 - Tested on macOS, Linux and Windows. Claude Code is the tested target; Codex, Cursor, Gemini CLI and OpenCode are experimental.
-- Install inside Claude Code: `/plugin marketplace add rishavm713-create/token-zombie` then `/plugin install token-zombie@token-zombie`. Needs Python 3.8+.
+- Install with one Terminal command: `claude plugin marketplace add rishavm713-create/token-zombie && claude plugin install token-zombie@token-zombie`. Needs Python 3.8+.
 - Remove: `/plugin uninstall token-zombie`.
 - Measured: TOKEN ZOMBIE's own added text shrank 34% (14 days, 438 chats) and 62% (last 2 days) in an offline replay with no model calls. Tokens are estimated as characters ÷ 4.
 - Not measured: end-to-end savings per chat (the same task with and without TOKEN ZOMBIE), so no total percentage is claimed.

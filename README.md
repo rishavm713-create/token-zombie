@@ -46,7 +46,7 @@ Every message re-sends the whole chat to Claude, so a long log or build output i
 | **What it is** | A free plugin for Claude Code |
 | **Cost** | Free and open source (Apache 2.0) |
 | **Where it runs** | On your own computer; no account, nothing sent to the author |
-| **Setup** | Two lines, about a minute |
+| **Setup** | One command, about a minute |
 | **Works on** | macOS, Linux and Windows |
 
 <details>
@@ -64,20 +64,22 @@ Every message re-sends the whole chat to Claude, so a long log or build output i
 
 ## Install
 
-<p align="center"><img src="docs/img/readme-install.svg" width="900" alt="Install in two lines, then run /token-zombie:tz status"></p>
+> [!TIP]
+> **Install in one command.** Paste it into your Terminal:
+> ```bash
+> claude plugin marketplace add rishavm713-create/token-zombie && claude plugin install token-zombie@token-zombie
+> ```
 
-Paste into the Claude Code chat box:
+<p align="center"><img src="docs/img/readme-install.svg" width="900" alt="Install in one command, then run /token-zombie:tz status"></p>
+
+<details>
+<summary>Inside the Claude Code chat instead</summary>
+
+The chat box takes one command at a time:
 
 ```text
 /plugin marketplace add rishavm713-create/token-zombie
 /plugin install token-zombie@token-zombie
-```
-
-<details>
-<summary>From a terminal instead</summary>
-
-```bash
-claude plugin marketplace add rishavm713-create/token-zombie && claude plugin install token-zombie@token-zombie
 ```
 </details>
 
@@ -88,7 +90,7 @@ claude plugin marketplace add rishavm713-create/token-zombie && claude plugin in
 
 ## Quick start
 
-1. **Install** with the two lines above, then restart Claude Code.
+1. **Install** with the command above, then restart Claude Code.
 2. **Check it** by running `/token-zombie:tz status`. You should see chat size and usage, with anything unmeasured marked unknown.
 3. **Work as normal.** Trimming, warnings and the safety checks run on their own. When Claude needs the full text of something trimmed, it runs `tz recall` itself, or you can.
 4. **Something wrong?** Run `tz doctor`: one screen, with a fix line for every warning.
