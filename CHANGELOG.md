@@ -1,4 +1,11 @@
 # Changelog
+## Unreleased
+- New rule sets: `tz-lean-rules` (short replies and lean code in one), `tz-plan-files` (plans that survive /clear), `tz-build-blocks` (checked blocks and judge rounds); key points added to the core rules.
+- A tool you switch on is now announced at chat start (caveman and ponytail load their rules). Nothing is added by default.
+- `tz oss run NAME skills` reads a tool's bundled guides; repomix and markitdown `run` pass local-only options through.
+- Audit step added to `tz-lean-claudemd`; Freehand listed as a related project.
+- Clone counts now live on the `stats` branch so the protected `main` stays clean.
+
 ## v2.7.0 (2026-12-11)
 - Optional tools are all OFF by default.
 - Safety guard also checks Gemini `run_shell_command` and Cursor `Shell` commands, joins list commands, and blocks commands that are not text (issue #73). Live Gemini and Cursor behaviour is untested.
