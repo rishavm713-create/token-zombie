@@ -13,5 +13,6 @@ Own wording. Sources: handoffs/39-claude-code-tricks-2026-12-06.md, harness-engi
 6. When Claude missed something, ask "why couldn't you find that without me telling you?" and fix the instructions.
 7. Run `/doctor` if this install has it (UNVERIFIED) and read what it proposes; never accept edits blind.
 8. Propose edits as a diff; apply to the owner's global file only with a backup copy.
+9. Also try Anthropic's own audit if your Claude Code has it: `/doctor prompt-audit` (CLAUDE.md, skills) and `/claude-api harness-audit` (hooks, agent code). Their idea: drop rules written for older models (repeat-checks after every step, forced sub-agents, step-by-step recipes); keep security limits, real project facts and one final check. Read each proposed diff first. Cost figures seen in third-party summaries are UNVERIFIED; measure on your own task.
 How to test: run on a file with an ALL-CAPS NEVER line and a line describing a visible folder layout; both must be flagged.
 Chat suggestion: "CLAUDE.md is long: say 'trim rules' and I will show a diff to approve."
