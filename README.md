@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/img/readme-hero.svg" width="900" alt="TOKEN ZOMBIE: stop paying for tokens Claude Code wastes. A free plugin that runs on your own computer."></p>
+<p align="center"><img src="docs/img/hero.gif" width="900" alt="TOKEN ZOMBIE: trim the output, keep the full text, start fresh on time. Turning 3D panels."></p>
 
-<h3 align="center">Trim the output. Keep the full text. Start fresh on time.</h3>
+<h3 align="center">Stop paying for tokens Claude Code wastes.</h3>
 
 <p align="center">
 A free, local <b>Claude Code plugin</b> that saves tokens: it trims noisy output and keeps the full text,<br>
@@ -17,6 +17,7 @@ warns before a chat gets expensive, and saves your place for the next chat.
 </p>
 
 <p align="center">
+<a href="#watch">Watch</a> &nbsp;·&nbsp;
 <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
 <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
 <a href="#features">Features</a> &nbsp;·&nbsp;
@@ -24,14 +25,23 @@ warns before a chat gets expensive, and saves your place for the next chat.
 <a href="#automatic-vs-optional">Automatic vs optional</a> &nbsp;·&nbsp;
 <a href="#compatibility">Compatibility</a> &nbsp;·&nbsp;
 <a href="#troubleshooting">Troubleshooting</a> &nbsp;·&nbsp;
+<a href="#the-maker">Maker</a> &nbsp;·&nbsp;
 <a href="docs/CREDITS.md">Credits</a> &nbsp;·&nbsp;
 <a href="https://rishavm713-create.github.io/token-zombie/">Website</a> &nbsp;·&nbsp;
 <a href="CHANGELOG.md">Changelog</a>
 </p>
 
-<p align="center"><a href="https://rishavm713-create.github.io/token-zombie/#video"><img src="docs/media/tz-launch2.gif" width="900" alt="TOKEN ZOMBIE in 46 seconds: hit the Claude limit, why it happens, a 1,201-line log trimmed to 9 lines, the bar above your prompt, measured savings, one-command install"></a><br><sub>Full-quality video with sound on the <a href="https://rishavm713-create.github.io/token-zombie/#video">website</a></sub></p>
+## Sound familiar?
 
-<br>
+| You right now | What changes |
+|---|---|
+| **A long log or build output, paid for again on every message** | It is shortened; the full text stays on your computer |
+| **A chat that got expensive before you noticed** | A warning before that happens |
+| **A new chat, and you explain everything again** | A short handoff note: done, left, next step |
+
+## Watch
+
+<p align="center"><a href="docs/img/trailer.mp4"><img src="docs/img/trailer.gif" width="900" alt="Short trailer: the Claude limit, a long log trimmed, the bar above the prompt, measured savings, one-command install"></a><br><sub><a href="docs/img/trailer.mp4">MP4 version</a> · <a href="https://rishavm713-create.github.io/token-zombie/#video">TOKEN ZOMBIE in 46 seconds, full quality with sound</a></sub></p>
 
 ## Why
 
@@ -90,6 +100,9 @@ The chat box takes one command at a time:
 
 ## Updates
 
+<details>
+<summary>Auto-update is on by default: how to turn it off</summary>
+
 **Auto-update is on for everyone** (from version 2.8.3). It runs silently in the background once a day; the new version is used after a restart.
 
 **To turn auto-update off**, run this in the Claude Code chat box:
@@ -105,6 +118,8 @@ To turn it back on: `/token-zombie:tz selfupdate on`
 ```bash
 claude plugin marketplace update token-zombie && claude plugin update token-zombie@token-zombie
 ```
+
+</details>
 
 ## Quick start
 
@@ -186,6 +201,9 @@ Core hooks and local storage run on your computer. Core output trimming makes no
 
 ## One rule set, built in
 
+<details>
+<summary>Short replies and lean code, in the core rules</summary>
+
 Short replies and lean code are part of the core rules, so there is nothing else to install.
 
 | Rules | What they do | When they load |
@@ -197,6 +215,8 @@ Short replies and lean code are part of the core rules, so there is nothing else
 | `tz-compress-rules` | Keeps big output small and recoverable | Large output |
 
 Ideas come from open-source projects, rewritten in our own words and listed in [credits](docs/CREDITS.md).
+
+</details>
 
 ## Automatic vs optional
 
@@ -212,7 +232,8 @@ There is nothing to run. After install, these happen through Claude Code's hooks
 | Note for the next chat if this one ended unfinished | When a new chat starts in the same folder |
 | Your yes/no decisions saved to project memory | When Claude finishes a reply |
 
-**Optional commands:**
+<details>
+<summary><b>Optional commands</b></summary>
 
 | Command | What it does |
 |---|---|
@@ -225,8 +246,7 @@ There is nothing to run. After install, these happen through Claude Code's hooks
 | `tz doctor` | One-screen health check, with a fix line for every warning |
 | `tz do <job>` | One entry point for every TZ job (`tz do` lists them) |
 
-<details>
-<summary>Example output</summary>
+**Example output**
 
 ```text
 $ tz web fetch page.html --q "what is the retry limit"
@@ -239,6 +259,7 @@ Done (UNVERIFIED): form built
 Left: validation
 NEXT ACTION: add email check
 ```
+
 </details>
 
 Full list: [All features](docs/ALL-FEATURES.md) · [Full guide](docs/REFERENCE.md)
@@ -269,6 +290,9 @@ The automatic Bash hook only trims output longer than 12,000 characters. On the 
 
 ## How TOKEN ZOMBIE compares
 
+<details>
+<summary>Scope comparison with related projects</summary>
+
 These projects solve adjacent problems. This is a scope comparison, not a performance ranking; each project has its own benchmarks and supported environments.
 
 | Project | Primary focus | Where TOKEN ZOMBIE differs |
@@ -285,6 +309,8 @@ These projects solve adjacent problems. This is a scope comparison, not a perfor
 **Choose the tool for the job.** If you need a cross-agent proxy or reversible compression layer, evaluate RTK, Headroom, Context Mode and LeanCTX directly. If durable searchable session memory is the main requirement, evaluate Claude-Mem. If you need multi-agent usage reports, evaluate ccusage. If you need a portable snapshot of a codebase, use Repomix. TOKEN ZOMBIE's focus is the local Claude Code workflow: reduce noisy context, preserve the source, and make the next step easier to continue.
 
 See the dated [competitive review](docs/COMPETITIVE-REVIEW-2026-12-11.md) for scope notes and the [upstream audit](docs/UPSTREAM-AUDIT-2026-12-11.md) for provenance.
+
+</details>
 
 ## Compatibility
 
@@ -349,4 +375,6 @@ New here? Start with the [tutorial](docs/TUTORIAL.md), the [roadmap](docs/ROADMA
 
 ---
 
-<sub>A [SUTRA INTELLIGENCE](https://github.com/rishavm713-create/sutra-intelligence-site) product &nbsp;·&nbsp; Created by [Rishav Mishra](https://github.com/rishavm713-create) &nbsp;·&nbsp; [Portfolio](https://rishavm713-create.github.io/) &nbsp;·&nbsp; [EditSutra](https://editsutra.github.io/)</sub>
+<p align="center">TOKEN ZOMBIE is one of the <a href="https://rishavm713-create.github.io/sutra-intelligence-site/">Sutra Intelligence</a> products · Created by <a href="https://github.com/rishavm713-create">Rishav Mishra</a> · <a href="https://rishavm713-create.github.io/">Portfolio</a></p>
+
+<p align="center"><a href="https://rishavm713-create.github.io/sutra-intelligence-site/">Sutra Intelligence</a> · <a href="https://github.com/rishavm713-create/file-sutra">FileSutra</a> · <a href="https://editsutra.github.io/">EditSutra</a> · <a href="https://github.com/rishavm713-create/clientsutra">ClientSutra</a> · <a href="https://github.com/rishavm713-create/jobsutra">JobSutra</a> · <a href="https://github.com/rishavm713-create/websutra">WebSutra</a></p>
