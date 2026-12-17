@@ -77,7 +77,7 @@ FEATURES = {'banner': 1,           # one visible 'Token Zombie is on' line at se
             'project_map': 1,     # SessionStart: detached incremental refresh of the project map cache (tzgraph); no LLM
             'tool_auto_update': 0,  # opt-in: apply a passing vendored update without asking (runs new outside code)
             'tool_update': 0,     # off by default (downloads from GitHub). SessionStart: daily detached tool-version check; safe auto-update with rollback, else one tz choice (tzupdate)
-            'paste_block': 1,     # BLOCKS a very large pasted prompt after saving it to handoffs/paste-<time>.md
+            'paste_block': 0,     # BLOCKS a very large pasted prompt after saving it to handoffs/paste-<time>.md
             'small_msgs': 1,      # several short prompts in a row: send one full message
             'archive_advice': 1,  # once per chat at a task end: offer the app's auto-archive setting (asks first)
             'model_advice': 1,    # mechanical task on a big model

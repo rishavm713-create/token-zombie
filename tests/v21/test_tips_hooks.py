@@ -71,7 +71,7 @@ _, c = prompt('s6', 'hello there', small, {'TZ_FEAT_PASTE_WARN': '0'})
 ok('quiet on a plain prompt', 'paste' not in c.lower())
 # paste block (opt-in), small messages, archive offer
 o, _ = prompt('s8', 'row\n' * 12000, small)
-ok('paste block on by default', o.get('decision') == 'block')
+ok('paste block off by default (owner 2026-12-17)', o.get('decision') != 'block')
 o, _ = prompt('s8b', 'row\n' * 12000, small, {'TZ_FEAT_PASTE_BLOCK': '1'})
 pf = [f for f in os.listdir(os.path.join(PROJ, 'handoffs')) if f.startswith('paste-')] if os.path.isdir(os.path.join(PROJ, 'handoffs')) else []
 ok('paste block saves then blocks', o.get('decision') == 'block' and pf and 'read ' in o.get('reason', ''))
