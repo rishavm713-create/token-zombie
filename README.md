@@ -355,6 +355,15 @@ TOKEN ZOMBIE credits every open-source project it uses or learned from, with its
 
 <br>
 
+## Star history
+
+<a href="https://star-history.com/#rishavm713-create/token-zombie&Date"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=rishavm713-create/token-zombie&type=Date&theme=dark">
+<img alt="Star history chart for rishavm713-create/token-zombie" src="https://api.star-history.com/svg?repos=rishavm713-create/token-zombie&type=Date" width="600">
+</picture></a>
+
+The chart is drawn by star-history.com from GitHub's own star data and refreshes on its own. Nothing here is edited by hand.
+
 ## Privacy
 
 TOKEN ZOMBIE reads your Claude Code chats **on your own computer** and sends no analytics to its author. **The plugin updates itself:** once a day it downloads the newest version from GitHub, used after your next restart ([how to turn it off](#updates)). The weekly check for tool updates is off unless you turn it on. Some commands you run yourself use the internet. The [privacy notice](docs/legal/PRIVACY.md) lists what is stored and where.
