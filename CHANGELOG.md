@@ -1,4 +1,9 @@
 # Changelog
+## v2.8.4 (2026-12-21)
+- Security hardening for the HOL Guard scanner: no high or medium findings in our own code (local scan 91/A, was 84/B). Dashboard and companion token handling now use standard URL parsing; test fixtures no longer hold secret-looking literals; added a lockfile and a pinned scanner workflow with Dependabot.
+- Fixed a test that began failing when its fixture date aged out, and the README credit footer test; CI is green again on macOS, Linux and Windows.
+- Directory fields (icon, documentation, support, privacy, terms, keywords) added to the plugin manifest; Star History chart in the README.
+
 ## v2.8.3 (2026-12-13)
 - The plugin now updates itself: on by default, once a day in the background, used after a restart. Turn it off with `/token-zombie:tz selfupdate off`.
 - On an older copy, update once by hand: `claude plugin marketplace update token-zombie && claude plugin update token-zombie@token-zombie`.
