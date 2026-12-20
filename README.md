@@ -13,6 +13,8 @@ warns before a chat gets expensive, and saves your place for the next chat.
 <img src="https://img.shields.io/badge/tests-4%2C000%2B-2ea44f?style=flat-square" alt="4,000+ tests">
 <img src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-tested-2ea44f?style=flat-square" alt="Tested on macOS, Linux and Windows">
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue?style=flat-square" alt="Apache 2.0"></a>
+<img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square" alt="PRs welcome">
+<a href="https://github.com/rishavm713-create/token-zombie/commits/main"><img src="https://img.shields.io/github/last-commit/rishavm713-create/token-zombie?style=flat-square&label=last%20commit" alt="Last commit"></a>
 <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/made%20with-Claude%20Code-D97757?style=flat-square" alt="Made with Claude Code"></a>
 </p>
 
@@ -354,6 +356,15 @@ TOKEN ZOMBIE credits every open-source project it uses or learned from, with its
 **What does it save?** Your own number: run `tz gain`. What we have measured so far is in [Measured, not promised](#measured-not-promised).
 
 <br>
+
+## Star history
+
+<a href="https://star-history.com/#rishavm713-create/token-zombie&Date"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=rishavm713-create/token-zombie&type=Date&theme=dark">
+<img alt="Star history chart for rishavm713-create/token-zombie" src="https://api.star-history.com/svg?repos=rishavm713-create/token-zombie&type=Date" width="600">
+</picture></a>
+
+The chart is drawn by star-history.com from GitHub's own star data and refreshes on its own. Nothing here is edited by hand.
 
 ## Privacy
 

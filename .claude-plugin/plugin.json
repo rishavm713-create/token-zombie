@@ -33,5 +33,21 @@
     "tz-session-monitor",
     "tz-subagent-model",
     "tz-theme-switcher"
+  ],
+  "homepage": "https://rishavm713-create.github.io/token-zombie/",
+  "repository": "https://github.com/rishavm713-create/token-zombie",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/rishavm713-create/token-zombie#readme",
+  "supportUrl": "https://github.com/rishavm713-create/token-zombie/issues",
+  "privacyPolicyUrl": "https://github.com/rishavm713-create/token-zombie/blob/main/docs/legal/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/rishavm713-create/token-zombie/blob/main/docs/legal/TERMS.md",
+  "keywords": [
+    "claude-code",
+    "tokens",
+    "token-saver",
+    "context",
+    "handoff",
+    "hooks",
+    "local-first"
   ]
 }
