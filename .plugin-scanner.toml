@@ -1,0 +1,5 @@
+[scanner]
+# third_party/ holds unmodified upstream projects (licences and source tags in NOTICE).
+# The Token Zombie hooks never import or run them, and each is scanned in its own upstream
+# repository. First-party code is still scanned in full. See docs/HOL-SECURITY-REMEDIATION.md.
+ignore_paths = ["third_party/*"]

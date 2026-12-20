@@ -33,7 +33,7 @@ PAGE = """<!doctype html>
 </main><script>
 const token=new URLSearchParams(location.search).get('token');
 const fmt=n=>{if(n===null||n===undefined||!Number.isFinite(Number(n)))return '—';n=Number(n);return n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':Math.round(n).toLocaleString()};
-async function refresh(){try{const r=await fetch('/status.json?token='+encodeURIComponent(token||''),{cache:'no-store'});if(!r.ok)throw Error('offline');const s=await r.json();
+async function refresh(){try{const r=await fetch('/status.json?'+new URLSearchParams({token:token||''}),{cache:'no-store'});if(!r.ok)throw Error('offline');const s=await r.json();
 
 document.getElementById('agents').textContent=fmt(s.agents_running??s.agent_count);
 document.getElementById('skills').textContent=fmt(s.skills_used??s.skill_count);
