@@ -13,6 +13,8 @@ warns before a chat gets expensive, and saves your place for the next chat.
 <img src="https://img.shields.io/badge/tests-4%2C000%2B-2ea44f?style=flat-square" alt="4,000+ tests">
 <img src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-tested-2ea44f?style=flat-square" alt="Tested on macOS, Linux and Windows">
 <a href="LICENSE"><img src="https://img.shields.io/badge/licence-Apache%202.0-blue?style=flat-square" alt="Apache 2.0"></a>
+<img src="https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square" alt="PRs welcome">
+<a href="https://github.com/rishavm713-create/token-zombie/commits/main"><img src="https://img.shields.io/github/last-commit/rishavm713-create/token-zombie?style=flat-square&label=last%20commit" alt="Last commit"></a>
 <a href="https://claude.com/claude-code"><img src="https://img.shields.io/badge/made%20with-Claude%20Code-D97757?style=flat-square" alt="Made with Claude Code"></a>
 </p>
 
