@@ -164,9 +164,9 @@ def main(argv):
 
         class H(base):  # companion handler already enforces Host + token; '/' now serves the full dashboard
             def do_GET(self):
-                from urllib.parse import urlparse
+                from urllib.parse import urlparse, parse_qs
                 if urlparse(self.path).path == '/':
-                    given = self.headers.get('X-TZ-Token') or (self.path.split('token=')[-1].split('&')[0] if 'token=' in self.path else '')
+                    given = self.headers.get('X-TZ-Token') or parse_qs(urlparse(self.path).query).get('token', [''])[0]
                     import hmac
                     if tzcompanion.host_ok(self.headers.get('Host'), port) and hmac.compare_digest(given, tok):
                         b = render().encode()

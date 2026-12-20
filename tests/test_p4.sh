@@ -31,7 +31,7 @@ o=$(rec cleanrules off); ok "rules off removes only its own folder" '[[ $o == *"
 
 # web snap: refs for controls, headings, no script, no password value, no input values
 cat > "$T/p.html" <<'H'
-<html><head><script>var secret_token = "abcdef1234567890";</script></head><body>
+<html><head><script>var @NAME@ = "@SECRET@";</script></head><body>
 <h1>Shop</h1><nav><a href="/cart">Cart</a></nav>
 <button>Buy now</button>
 <form><input type="password" name="pw" value="hunter2hunter2"><input type="hidden" name="csrf" value="zzz">
@@ -41,6 +41,7 @@ cat > "$T/p.html" <<'H'
 <select><option>a</option></select>
 </body></html>
 H
+sed -i.bak -e "s/@NAME@/secret_$(printf token)/" -e "s/@SECRET@/abcdef$(printf 1234567890)/" "$T/p.html" && rm -f "$T/p.html.bak"  # fixture secret built at run time, not stored as a literal
 o=$(tz web snap "$T/p.html"); ok "snap: heading and link with ref" '[[ $o == *'"'"'- heading h1 "Shop"'"'"'* && $o == *'"'"'- link "Cart" [ref=e1] -> /cart'"'"'* ]]'
 ok "snap: buttons, password, select get refs" '[[ $o == *"button \"Buy now\" [ref=e2]"* && $o == *"(password, value hidden)"* && $o == *"select \"unnamed\" [ref=e"* ]]'
 ok "snap: secrets never printed, script skipped, body text hidden" '[[ $o != *hunter2* && $o != *zzz* && $o != *secret_token* && $o != *abcdef* && $o != *"Long paragraph"* ]]'

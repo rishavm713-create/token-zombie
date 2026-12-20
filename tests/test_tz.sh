@@ -192,10 +192,11 @@ st2() { HOME="$S" python3 "$Z/bin/tz-status.py" --startup "$@"; }
 # 12. dynamic usage: skill + MCP used in only one project is not "unused"; snapshots; history line; speed
 mkdir -p "$S/.claude/projects/-q"
 python3 - "$S" <<'PY'
-import json, sys
+import json, sys, datetime as dt
 S = sys.argv[1]; L = lambda o: json.dumps(o) + '\n'
+TS = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).strftime('%Y-%m-%dT%H:%M:%SZ')  # relative: a fixed date ages out of --history 30
 with open(f'{S}/.claude/projects/-q/bbbb2222.jsonl', 'w') as f:
-    f.write(L({'type': 'assistant', 'timestamp': '2026-11-20T10:00:00Z', 'message': {'role': 'assistant', 'model': 'm', 'usage': {'input_tokens': 2, 'cache_read_input_tokens': 30000, 'cache_creation_input_tokens': 20000}, 'content': [{'type': 'tool_use', 'name': 'mcp__demo-mcp__razor', 'input': {'skill': 'demo-skill'}}]}}))
+    f.write(L({'type': 'assistant', 'timestamp': TS, 'message': {'role': 'assistant', 'model': 'm', 'usage': {'input_tokens': 2, 'cache_read_input_tokens': 30000, 'cache_creation_input_tokens': 20000}, 'content': [{'type': 'tool_use', 'name': 'mcp__demo-mcp__razor', 'input': {'skill': 'demo-skill'}}]}}))
     f.write('{"x":"\\"name\\":\\"mcp__demo-mcp__razor\\"","name":"mcp__demo-mcp__razor","skill":"demo-skill"}\n')
 PY
 o=$(st2 20); ok "startup: per-project median shown" '[[ $o == *"per project median (MEASURED)"* ]]'
