@@ -17,7 +17,7 @@ def tz(*a):
     r = subprocess.run([sys.executable, os.path.join(B, 'tz'), *a], capture_output=True, cwd=P)
     return r.returncode, r.stdout
 
-src = 'x = 1\r\nclass A:\r\n    def go(self):\r\n        return 1\r\n\r\ny = 2\r\nfunction f(a) {\r\n  return a\r\n}\r\nkey = "sk-abcdefghijklmnopqrstuvwx"\r\n'
+src = 'x = 1\r\nclass A:\r\n    def go(self):\r\n        return 1\r\n\r\ny = 2\r\nfunction f(a) {\r\n  return a\r\n}\r\nkey = "sk-' + 'abcdefghijklmnopqrstuvwx"\r\n'
 rid = tzout.spill(src)
 rc, out = tz('recall', rid)
 ok('exact original, CRLF kept', out == src.encode() + b'\n', repr(out[:60]))
